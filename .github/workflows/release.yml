@@ -6,13 +6,19 @@ on:
   release:
     types: [ published ]
 
+permissions:
+  contents: write
+
 jobs:
   build:
-    uses: ryderbelserion/ryderbelserion/.github/workflows/build.yml@main
+    if: github.repository_owner == 'ryderbelserion'
+
+    uses: ryderbelerion/ryderbelserion/.github/workflows/build.yml@main
 
     with:
-      branch: main
       publish: modrinth
+      status: "release"
+      branch: main
 
     secrets:
       webhook: ${{ secrets.BUILD_WEBHOOK }}

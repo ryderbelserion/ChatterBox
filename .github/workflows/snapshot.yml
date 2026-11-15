@@ -4,12 +4,31 @@ on:
   workflow_dispatch:
 
   push:
+    paths-ignore:
+      - 'gradle/wrapper/**'
+      - '.github/**'
+      - '.idea/icon.png'
+
+      - 'changelog.md'
+      - 'README.md'
+      - 'LICENSE'
+
+      - '.gitignore'
+
+      - 'gradlew.bat'
+      - 'gradlew'
+
     branches:
       - main
 
+permissions:
+  contents: write
+
 jobs:
   build:
-    uses: ryderbelserion/ryderbelserion/.github/workflows/build.yml@main
+    if: github.repository_owner == 'ryderbelserion'
+
+    uses: ryderbelerion/ryderbelserion/.github/workflows/build.yml@main
 
     with:
       platforms: modrinth
