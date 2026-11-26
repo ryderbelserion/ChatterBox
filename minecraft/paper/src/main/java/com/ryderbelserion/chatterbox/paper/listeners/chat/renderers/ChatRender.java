@@ -33,7 +33,7 @@ public class ChatRender implements ChatRenderer {
 
         resolvers.add(message(player, message.message()));
 
-        this.renderedMessage = fusion.asComponent(player, value, map, resolvers);
+        this.renderedMessage = fusion.asComponent(value, map, resolvers.toArray(TagResolver[]::new));
     }
 
     @Override

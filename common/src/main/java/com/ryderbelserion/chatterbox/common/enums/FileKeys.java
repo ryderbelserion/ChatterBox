@@ -2,12 +2,10 @@ package com.ryderbelserion.chatterbox.common.enums;
 
 import com.ryderbelserion.chatterbox.common.ChatterBoxPlugin;
 import com.ryderbelserion.chatterbox.api.ChatterBoxProvider;
-import com.ryderbelserion.fusion.files.FileException;
+import com.ryderbelserion.fusion.api.exceptions.FusionException;
 import com.ryderbelserion.fusion.files.FileManager;
-import com.ryderbelserion.fusion.files.types.configurate.JsonCustomFile;
-import com.ryderbelserion.fusion.files.types.configurate.YamlCustomFile;
+import com.ryderbelserion.fusion.files.types.YamlCustomFile;
 import org.jetbrains.annotations.NotNull;
-import org.spongepowered.configurate.BasicConfigurationNode;
 import org.spongepowered.configurate.CommentedConfigurationNode;
 import java.nio.file.Path;
 import java.util.Optional;
@@ -17,8 +15,9 @@ public enum FileKeys {
     discord("config.yml", "discord"),
     alerts("alerts.yml", "discord"),
 
-    server("server.json"),
+    server("server.yml"),
     config("config.yml"),
+    //traffic("traffic.yml"),
     chat("chat.yml");
 
     private final ChatterBoxPlugin plugin = (ChatterBoxPlugin) ChatterBoxProvider.getInstance();
@@ -39,29 +38,15 @@ public enum FileKeys {
         this.folder = this.path;
     }
 
-    public @NotNull final BasicConfigurationNode getJsonConfig() {
-        return getJsonCustomFile().getConfiguration();
-    }
-
-    public JsonCustomFile getJsonCustomFile() {
-        @NotNull final Optional<JsonCustomFile> customFile = this.fileManager.getJsonFile(this.location);
-
-        if (customFile.isEmpty()) {
-            throw new FileException("Could not find custom file for " + this.location);
-        }
-
-        return customFile.get();
-    }
-
     public @NotNull final CommentedConfigurationNode getYamlConfig() {
-        return getYamlCustomFile().getConfiguration();
+        return getYamlCustomFile().getConfig();
     }
 
     public @NotNull final YamlCustomFile getYamlCustomFile() {
         @NotNull final Optional<YamlCustomFile> customFile = this.fileManager.getYamlFile(this.location);
 
         if (customFile.isEmpty()) {
-            throw new FileException("Could not find custom file for " + this.location);
+            throw new FusionException("Could not find custom file for " + this.location);
         }
 
         return customFile.get();

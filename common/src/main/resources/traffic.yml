@@ -1,0 +1,101 @@
+# All options related to join/quit events.
+traffic:
+  # All settings related to the join message.
+  join-message:
+    # Should we override the join message?
+    toggle: true
+    # Title Settings
+    title:
+      # Should we send the fancy title?
+      toggle: false
+      # The top text
+      header: "Player has joined!"
+      # The bottom text
+      footer: "{player}"
+      # Handles the delays
+      delay:
+        # How long should it show for?
+        duration: 5
+        # Handles the fade out
+        fade:
+          # How long should it take to fade out?
+          out: 1
+          # How long should it take to fade in?
+          in: 1
+    # Available Placeholders: {player}, {prefix}, {suffix}
+    # This is the message sent in chat when a player joins.
+    output: "<dark_gray>[<green>+</green>]</dark_gray> {player}"
+    # Per group formats (requires LuckPerms as we check the group name)
+    groups:
+      # The name of the group must match the "group" in LuckPerms
+      owner:
+        # Title Settings
+        title:
+          # Should we send the fancy title?
+          toggle: false
+          # The top text
+          header: "The owner has joined!"
+          # The bottom text
+          footer: "{player}"
+          # Handles the delays
+          delay:
+            # How long should it show for?
+            duration: 5
+            # Handles the fade out
+            fade:
+              # How long should it take to fade out?
+              out: 1
+              # How long should it take to fade in?
+              in: 1
+        # Available Placeholders: {player}, {prefix}, {suffix}
+        # This is the message sent in chat when a player joins.
+        output: "<dark_gray>[<yellow>+</yellow>]</dark_gray> {player}"
+  # All settings related to the quit message
+  quit-message:
+    # Should we override the quit message?
+    toggle: true
+    # Title Settings
+    title:
+      # Should it be a fancy title?
+      toggle: false
+      # The top text
+      header: "Player has quit!"
+      # The bottom text
+      footer: "{player}"
+      # Handles the delays
+      delay:
+        # How long should it show for?
+        duration: 5
+        # Handles the fade out
+        fade:
+          # How long should it take to fade out?
+          out: 1
+          # How long should it take to fade in?
+          in: 1
+    # Available Placeholders: {player}, {prefix}, {suffix}
+    output: "<dark_gray>[<red>-</red>]</dark_gray> {player}"
+    # Per group formats (requires LuckPerms as we check the group name)
+    groups:
+      # The name of the group must match the "group" in LuckPerms
+      owner:
+        # Title Settings
+        title:
+          # Should we send the fancy title?
+          toggle: false
+          # The top text
+          header: "The owner has left!"
+          # The bottom text
+          footer: "{player}"
+          # Handles the delays
+          delay:
+            # How long should it show for?
+            duration: 5
+            # Handles the fade out
+            fade:
+              # How long should it take to fade out?
+              out: 1
+              # How long should it take to fade in?
+              in: 1
+        # Available Placeholders: {player}, {prefix}, {suffix}
+        # This is the message sent in chat when a player quits.
+        output: "<dark_gray>[<yellow>-</yellow>]</dark_gray> {player}"

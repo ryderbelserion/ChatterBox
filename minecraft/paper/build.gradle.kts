@@ -23,8 +23,4 @@ tasks {
 
         minecraftVersion(libs.versions.minecraft.get())
     }
-
-    build {
-        dependsOn(shadowJar)
-    }
 }

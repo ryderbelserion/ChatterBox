@@ -7,17 +7,17 @@ import com.ryderbelserion.chatterbox.api.constants.Support;
 import com.ryderbelserion.chatterbox.common.ChatterBoxPlugin;
 import com.ryderbelserion.chatterbox.api.user.IUser;
 import com.ryderbelserion.chatterbox.common.api.adapters.GroupAdapter;
-import com.ryderbelserion.fusion.core.api.FusionKey;
-import com.ryderbelserion.fusion.core.api.FusionProvider;
-import com.ryderbelserion.fusion.core.api.registry.mods.ModRegistry;
+import com.ryderbelserion.fusion.api.FusionProvider;
+import com.ryderbelserion.fusion.api.objects.FusionKey;
 import com.ryderbelserion.fusion.hytale.FusionHytale;
+import com.ryderbelserion.fusion.kyori.api.mods.ModRegistry;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import java.util.UUID;
 
 public class HytaleUserAdapter extends IUser {
 
-    private final FusionHytale fusion = (FusionHytale) FusionProvider.getInstance();
+    private final FusionHytale fusion = (FusionHytale) FusionProvider.api();
 
     private final ModRegistry registry = this.fusion.getModRegistry();
 

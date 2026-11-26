@@ -1,10 +1,10 @@
 package com.ryderbelserion.chatterbox.paper.listeners;
 
 import com.ryderbelserion.chatterbox.common.api.discord.DiscordManager;
-import com.ryderbelserion.chatterbox.common.configs.discord.DiscordConfig;
-import com.ryderbelserion.chatterbox.common.configs.discord.features.alerts.PlayerAlertConfig;
+import com.ryderbelserion.chatterbox.common.configs.types.discord.DiscordConfig;
+import com.ryderbelserion.chatterbox.common.configs.types.discord.features.alerts.PlayerAlertConfig;
 import com.ryderbelserion.chatterbox.common.enums.FileKeys;
-import com.ryderbelserion.chatterbox.common.managers.ConfigManager;
+import com.ryderbelserion.chatterbox.common.configs.ConfigManager;
 import com.ryderbelserion.chatterbox.paper.ChatterBox;
 import com.ryderbelserion.chatterbox.paper.api.ChatterBoxPaper;
 import com.ryderbelserion.chatterbox.paper.api.registry.PaperUserRegistry;

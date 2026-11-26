@@ -1,11 +1,11 @@
-package com.ryderbelserion.chatterbox.common.configs.discord.features.alerts;
+package com.ryderbelserion.chatterbox.common.configs.types.discord.features.alerts;
 
 import com.ryderbelserion.chatterbox.api.ChatterBoxProvider;
 import com.ryderbelserion.chatterbox.common.ChatterBoxPlugin;
 import com.ryderbelserion.discord.api.embeds.Embed;
 import com.ryderbelserion.discord.api.enums.alerts.PlayerAlert;
 import com.ryderbelserion.discord.api.utils.RoleUtils;
-import com.ryderbelserion.fusion.core.api.FusionProvider;
+import com.ryderbelserion.fusion.api.FusionProvider;
 import com.ryderbelserion.fusion.core.utils.StringUtils;
 import com.ryderbelserion.fusion.kyori.FusionKyori;
 import net.dv8tion.jda.api.entities.Guild;
@@ -30,7 +30,7 @@ public class PlayerAlertConfig {
 
     private final ChatterBoxPlugin plugin = (ChatterBoxPlugin) ChatterBoxProvider.getInstance();
 
-    private final FusionKyori fusion = (FusionKyori) FusionProvider.getInstance();
+    private final FusionKyori fusion = (FusionKyori) FusionProvider.api();
 
     private final Map<String, List<String>> channels = new HashMap<>();
     private final CommentedConfigurationNode configuration;

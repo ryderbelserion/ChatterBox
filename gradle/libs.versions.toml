@@ -4,29 +4,30 @@ hytale = "+" # https://hytale.com
 log4j2 = "2.25.4" # https://github.com/apache/logging-log4j2
 
 ## Paper API
-paperweight = "2.0.0-beta.21" # https://github.com/PaperMC/paperweight
+paperweight = "2.0.0-beta.24" # https://github.com/PaperMC/paperweight
 adventure = "5.2.0" # https://github.com/KyoriPowered/adventure
-run-paper = "3.0.2" # https://github.com/jpenilla/run-task
+run-paper = "3.1.0" # https://github.com/jpenilla/run-task
 velocity = "3.5.0-SNAPSHOT" # https://github.com/PaperMC/Velocity
-paper = "26.1.2.build.+" # https://github.com/PaperMC/Paper
+paper = "26.3.build.+" # https://github.com/PaperMC/Paper
 
 ## Fabric API
-fabric-loader = "0.19.2" # https://fabricmc.net/develop/
-fabric-loom = "1.16-SNAPSHOT" # https://fabricmc.net/develop/
-fabric-api = "0.150.0+26.1.2" # https://fabricmc.net/develop/
+fabric-loader = "0.20.1" # https://fabricmc.net/develop/
+fabric-loom = "1.19-SNAPSHOT" # https://fabricmc.net/develop/
+fabric-api = "0.167.0+26.3" # https://fabricmc.net/develop/
 
 ## Minecraft API
-minecraft = "26.1.2" # https://minecraft.net
+minecraft = "26.3" # https://minecraft.net
 
 ## Other API
-fusion = "4.44.0" # https://github.com/ryderbelserion/Fusion
+fusion = "4.72.0" # https://github.com/ryderbelserion/Fusion
 
 ## Metrics API
 bstats = "3.2.1" # https://bstats.org/docs
 
 ## Database API
-hikari = "7.0.2" # https://github.com/brettwooldridge/HikariCP
-postgres = "42.7.8" # https://github.com/postgres/postgres
+hikari = "7.1.0" # https://github.com/brettwooldridge/HikariCP
+postgres = "42.7.14" # https://github.com/postgres/postgres
+mariadb = "3.5.11" # https://mariadb.com
 
 ## LuckPerms API
 luckperms = "5.4" # https://github.com/LuckPerms/LuckPerms
@@ -39,9 +40,9 @@ jda = "6.4.1" # https://github.com/discord-jda/JDA
 fix-javadoc = "1.19" # https://github.com/mfnalex/gradle-fix-javadoc-plugin
 curseforge = "1.1.26" # https://github.com/Darkhax/CurseForgeGradle
 minotaur = "2.9.0" # https://github.com/modrinth/minotaur
-feather = "0.6.1" # https://github.com/ryderbelserion/Feather
+feather = "0.10.0" # https://github.com/ryderbelserion/Feather
 hangar = "0.1.4" # https://github.com/HangarMC/hangar-publish-plugin
-shadow = "9.6.0" # https://github.com/GradleUp/shadow
+shadow = "9.6.1" # https://github.com/GradleUp/shadow
 
 [plugins]
 # https://github.com/mfnalex/gradle-fix-javadoc-plugin
@@ -77,9 +78,10 @@ log4j2 = { group = "org.apache.logging.log4j", name = "log4j-core", version.ref 
 # https://github.com/GradleUp/shadow
 shadow = { module = "com.gradleup.shadow:shadow-gradle-plugin", version.ref = "shadow" }
 
-# https://github.com/postgres/postgres
-postgres = { module = "'org.postgresql:postgresql", version.ref = "postgres" }
-
+# https://mariadb.com/docs/connectors/mariadb-connector-j/about-mariadb-connector-j
+mariadb = { module = "org.mariadb.jdbc:mariadb-java-client", version.ref = "mariadb" }
+# https://www.postgresql.org
+postgres = { module = "org.postgresql:postgresql", version.ref = "postgres" }
 # https://github.com/brettwooldridge/HikariCP
 hikari-cp = { module = "com.zaxxer:HikariCP", version.ref = "hikari" }
 
@@ -140,4 +142,11 @@ paper = [
 
     "run-velocity",
     "run-paper"
+]
+
+databases = [
+    "postgres",
+    "mariadb",
+
+    "hikari-cp"
 ]

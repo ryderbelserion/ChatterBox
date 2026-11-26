@@ -4,7 +4,6 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.ryderbelserion.chatterbox.api.enums.Platform;
 import com.ryderbelserion.chatterbox.common.ChatterBoxPlugin;
 import com.ryderbelserion.chatterbox.velocity.ChatterBox;
-import com.ryderbelserion.chatterbox.velocity.api.registry.VelocityContextRegistry;
 import com.ryderbelserion.chatterbox.velocity.api.registry.VelocityUserRegistry;
 import com.ryderbelserion.chatterbox.velocity.api.registry.adapters.VelocitySenderAdapter;
 import com.ryderbelserion.chatterbox.velocity.commands.BaseCommand;
@@ -36,15 +35,12 @@ public class ChatterBoxVelocity extends ChatterBoxPlugin<CommandSource, Schedule
         this.server = this.instance.getServer();
     }
 
-    private VelocityContextRegistry contextRegistry;
     private VelocitySenderAdapter userAdapter;
     private VelocityUserRegistry userRegistry;
 
     @Override
     public void init() {
         super.init();
-
-        this.contextRegistry = new VelocityContextRegistry();
 
         this.userRegistry = new VelocityUserRegistry();
         this.userRegistry.init();
@@ -83,11 +79,6 @@ public class ChatterBoxVelocity extends ChatterBoxPlugin<CommandSource, Schedule
         commandManager.register(commandManager.metaBuilder(brigadier).build(), brigadier);
 
         this.instance.getFactory().make(this.instance, 30926);
-    }
-
-    @Override
-    public @NotNull final VelocityContextRegistry getContextRegistry() {
-        return this.contextRegistry;
     }
 
     @Override

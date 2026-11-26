@@ -1,5 +1,6 @@
 package com.ryderbelserion.chatterbox.hytale.api;
 
+import com.hypixel.hytale.protocol.packets.interface_.EventTitleStyle;
 import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.command.system.CommandSender;
@@ -10,7 +11,6 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.util.EventTitleUtil;
 import com.ryderbelserion.chatterbox.api.enums.Platform;
 import com.ryderbelserion.chatterbox.hytale.ChatterBox;
-import com.ryderbelserion.chatterbox.hytale.api.registry.HytaleContextRegistry;
 import com.ryderbelserion.chatterbox.hytale.api.registry.HytaleUserRegistry;
 import com.ryderbelserion.chatterbox.hytale.api.registry.adapters.HytaleSenderAdapter;
 import com.ryderbelserion.chatterbox.common.ChatterBoxPlugin;
@@ -26,7 +26,6 @@ import java.util.function.Consumer;
 
 public class ChatterBoxHytale extends ChatterBoxPlugin<IMessageReceiver, Runnable> {
 
-    private HytaleContextRegistry contextRegistry;
     private HytaleSenderAdapter userAdapter;
     private HytaleUserRegistry userRegistry;
 
@@ -42,8 +41,6 @@ public class ChatterBoxHytale extends ChatterBoxPlugin<IMessageReceiver, Runnabl
     public void init() {
         super.init();
 
-        this.contextRegistry = new HytaleContextRegistry();
-
         this.userRegistry = new HytaleUserRegistry();
         this.userRegistry.init();
 
@@ -57,11 +54,6 @@ public class ChatterBoxHytale extends ChatterBoxPlugin<IMessageReceiver, Runnabl
         super.post();
 
         new Metrics(this.plugin, 30926);
-    }
-
-    @Override
-    public @NotNull final HytaleContextRegistry getContextRegistry() {
-        return this.contextRegistry;
     }
 
     @Override
@@ -160,7 +152,7 @@ public class ChatterBoxHytale extends ChatterBoxPlugin<IMessageReceiver, Runnabl
                                 reference,
                                 header,
                                 footer,
-                                true,
+                                EventTitleStyle.Major,
                                 null,
                                 duration,
                                 fadeIn,
@@ -198,7 +190,7 @@ public class ChatterBoxHytale extends ChatterBoxPlugin<IMessageReceiver, Runnabl
                         player,
                         header,
                         footer,
-                        true,
+                        EventTitleStyle.Major,
                         null,
                         duration,
                         fadeIn,

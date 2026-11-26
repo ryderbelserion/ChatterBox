@@ -1,8 +1,8 @@
-package com.ryderbelserion.chatterbox.common.configs.discord;
+package com.ryderbelserion.chatterbox.common.configs.types.discord;
 
-import com.ryderbelserion.chatterbox.common.configs.discord.features.PresenceConfig;
-import com.ryderbelserion.chatterbox.common.configs.discord.features.ServerConfig;
-import com.ryderbelserion.chatterbox.common.configs.discord.features.alerts.PlayerAlertConfig;
+import com.ryderbelserion.chatterbox.common.configs.types.discord.features.PresenceConfig;
+import com.ryderbelserion.chatterbox.common.configs.types.discord.features.ServerConfig;
+import com.ryderbelserion.chatterbox.common.configs.types.discord.features.alerts.PlayerAlertConfig;
 import com.ryderbelserion.chatterbox.common.enums.FileKeys;
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.configurate.CommentedConfigurationNode;
@@ -27,6 +27,7 @@ public class DiscordConfig {
 
         this.isServerAlertsEnabled = config.node("root", "alerts", "server").getBoolean(true);
         this.isPlayerAlertsEnabled = config.node("root", "alerts", "player").getBoolean(true);
+
         this.timezone = timezone;
         this.token = config.node("root", "token").getString("");
 

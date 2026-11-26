@@ -2,64 +2,82 @@ import utils.convertList
 import utils.updateMarkdown
 
 plugins {
-    id("curseforge-plugin")
     id("modrinth-plugin")
+    id("hangar-plugin")
 
-    `java-plugin`
+    `shadow-plugin`
 }
 
-val git = feather.getBuilder()
+dependencies {
+    implementation(project(":chatterbox-velocity"))
+    implementation(project(":chatterbox-paper"))
+}
 
-// https://github.com/granny/Pl3xMap/blob/0547bbba3f0b7468db17983412e95bf59a1a0b7d/build.gradle.kts#L10
 tasks {
+    shadowJar {
+        exclude("META-INF/**")
+
+        minimize {
+            exclude(dependency("com.ryderbelserion.fusion:.*"))
+        }
+
+        listOf(
+            "com.ryderbelserion.fusion",
+            "org.spongepowered",
+            //"org.apache",
+            //"org.slf4j",
+
+            //"com.neovisionaries",
+            //"com.fasterxml",
+            "com.google",
+
+            //"google.protobuf",
+            "io.leangen",
+            //"gnu.trove",
+
+            //"org.jetbrains",
+            "org.jspecify",
+            //"org.intellij",
+
+            //"net.dv8tion",
+            "org.bstats",
+
+            //"okhttp3",
+            //"kotlin",
+            //"javax",
+            //"okio"
+        ).forEach { relocate(it, "libs.$it") }
+    }
+
     jar {
-        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+        enabled = false
 
-        subprojects {
-            dependsOn(project.tasks.build)
-        }
+        dependsOn(shadowJar)
+    }
 
-        archiveClassifier = ""
-
-        val files = subprojects.filter { it.name != "chatterbox-hytale" && it.name != "chatterbox-common" && it.name != "chatterbox-api" }.mapNotNull {
-            val file = it.tasks.jar.get().archiveFile
-
-            if (file.isPresent) {
-                zipTree(file.get().asFile)
-            } else {
-                null
-            }
-        }
-
-        from(files) {
-            exclude("META-INF/MANIFEST.MF")
-        }
-
-        doFirst {
-            files.forEach { file ->
-                file.matching { include("META-INF/MANIFEST.MF") }.files.forEach {
-                    manifest.from(it)
-                }
-            }
-        }
+    build {
+        dependsOn(shadowJar)
     }
 }
 
-tasks.register("puzzle") {
-    description = "Builds all jar files!"
-    group = "chatterbox"
-
-    dependsOn(tasks.jar)
-
-    dependsOn(rootProject.project(":chatterbox-hytale").tasks.build)
-}
+val git = feather.builder
 
 val releaseType = rootProject.ext.get("release_type").toString()
 val color = rootProject.property("${releaseType.lowercase()}_color").toString()
 val isRelease = releaseType.equals("release", true)
+val isWebhookEnabled: Boolean = System.getenv().getOrDefault("is_webhook_enabled", "true").lowercase() == "true"
+
+val lines = rootProject.ext.get("mc_changelog").toString()
+val result: String = if (lines.length > 1024) {
+    listOf(
+        "Click the download links above!"
+    ).convertList()
+} else {
+    lines
+}
 
 feather {
-    workingDirectory = rootProject.rootDir.toPath()
+    targetDirectory = rootProject.rootDir.toPath()
 
     val origin = git.getNewestCommit(rootProject.property("repository_owner").toString(),rootProject.name, git.utils.getRemoteCommitHash())
 
@@ -67,6 +85,8 @@ feather {
         webhook {
             group(rootProject.name.lowercase())
             task("release-build")
+
+            isEnabled(isWebhookEnabled)
 
             if (System.getenv("BUILD_WEBHOOK") != null) {
                 post(System.getenv("BUILD_WEBHOOK"))
@@ -87,7 +107,7 @@ feather {
                 embed {
                     color(color)
 
-                    title("A new $releaseType version of ${rootProject.name} is ready!")
+                    title("The next version of ${rootProject.name} is ready!")
 
                     if (isRelease) {
                         content("<@&${rootProject.property("discord_role_id").toString()}>")
@@ -112,40 +132,7 @@ feather {
 
                         field(
                             ":hammer: Changelog",
-                            rootProject.ext.get("mc_changelog").toString().updateMarkdown()
-                        )
-                    }
-                }
-            }
-        }
-
-        webhook {
-            group(rootProject.name.lowercase())
-            task("jenkins-build")
-
-            if (System.getenv("BUILD_WEBHOOK") != null) {
-                post(System.getenv("BUILD_WEBHOOK"))
-            }
-
-            username(rootProject.property("mascot_name").toString())
-
-            avatar(rootProject.property("mascot_avatar").toString())
-
-            embeds {
-                embed {
-                    color(color)
-
-                    title("${rootProject.name} (Build #${rootProject.ext.get("build_number")})")
-
-                    fields {
-                        field(
-                            ":hammer: Changelog",
-                            rootProject.ext.get("mc_changelog").toString().updateMarkdown()
-                        )
-
-                        field(
-                            ":link: Build Link",
-                            System.getenv("BUILD_URL") ?: "N/A",
+                            result.updateMarkdown()
                         )
                     }
                 }
@@ -155,6 +142,8 @@ feather {
         webhook {
             group(rootProject.name.lowercase())
             task("failed-build")
+
+            isEnabled(isWebhookEnabled)
 
             if (System.getenv("BUILD_WEBHOOK") != null) {
                 post(System.getenv("BUILD_WEBHOOK"))

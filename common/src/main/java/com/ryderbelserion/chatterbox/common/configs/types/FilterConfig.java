@@ -1,13 +1,13 @@
-package com.ryderbelserion.chatterbox.common.configs;
+package com.ryderbelserion.chatterbox.common.configs.types;
 
 import com.ryderbelserion.chatterbox.api.ChatterBoxProvider;
 import com.ryderbelserion.chatterbox.common.ChatterBoxPlugin;
-import com.ryderbelserion.fusion.core.api.enums.Level;
+import com.ryderbelserion.fusion.api.enums.Level;
 import com.ryderbelserion.fusion.core.utils.StringUtils;
 import com.ryderbelserion.fusion.kyori.FusionKyori;
 import org.apache.logging.log4j.spi.StandardLevel;
 import org.jetbrains.annotations.NotNull;
-import org.spongepowered.configurate.BasicConfigurationNode;
+import org.spongepowered.configurate.CommentedConfigurationNode;
 import org.spongepowered.configurate.serialize.SerializationException;
 import java.util.List;
 
@@ -17,21 +17,25 @@ public class FilterConfig {
 
     private final FusionKyori fusion = this.plugin.getFusion();
 
-    private StandardLevel level = StandardLevel.INFO;
     private final List<String> messages;
+    private final StandardLevel level;
     private final boolean isEnabled;
     private final boolean useRegex;
 
-    public FilterConfig(@NotNull final BasicConfigurationNode configuration) {
+    public FilterConfig(@NotNull final CommentedConfigurationNode configuration) {
         this.isEnabled = configuration.node("enabled").getBoolean(false);
         this.messages = StringUtils.getStringList(configuration.node("blocked"), List.of());
         this.useRegex = configuration.node("use-regex").getBoolean(false);
 
+        StandardLevel index = StandardLevel.INFO;
+
         try {
-            this.level = configuration.node("minimum-level").get(StandardLevel.class, StandardLevel.INFO);
+            index = configuration.node("minimum-level").get(StandardLevel.class, StandardLevel.INFO);
         } catch (final SerializationException exception) {
-            this.fusion.log(Level.WARNING, "Failed to fetch minimum log level from server.json, Defaulting to INFO level.");
+            this.fusion.log(Level.warn, "Failed to fetch minimum log level from server.json, Defaulting to INFO level.");
         }
+
+        this.level = index;
     }
 
     public @NotNull final List<String> getMessages() {

@@ -6,16 +6,12 @@ import com.ryderbelserion.chatterbox.paper.api.ChatterBoxPaper;
 import com.ryderbelserion.chatterbox.paper.api.registry.adapters.PaperUserAdapter;
 import com.ryderbelserion.chatterbox.api.user.IUser;
 import com.ryderbelserion.chatterbox.common.ChatterBoxPlugin;
-import com.ryderbelserion.fusion.core.api.enums.Level;
+import com.ryderbelserion.fusion.api.enums.Level;
 import com.ryderbelserion.fusion.files.FileManager;
-import com.ryderbelserion.fusion.files.enums.FileAction;
-import com.ryderbelserion.fusion.files.enums.FileType;
 import com.ryderbelserion.fusion.paper.FusionPaper;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
-import org.spongepowered.configurate.BasicConfigurationNode;
-import org.spongepowered.configurate.serialize.SerializationException;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -41,7 +37,7 @@ public class PaperUserRegistry implements IUserRegistry<Player> {
             try {
                 Files.createDirectory(this.userPath);
             } catch (final IOException exception) {
-                this.fusion.log(Level.WARNING, "Could not create %s directory".formatted(this.userPath));
+                this.fusion.log(Level.warn, "Could not create %s directory".formatted(this.userPath));
             }
         }
 
@@ -55,7 +51,7 @@ public class PaperUserRegistry implements IUserRegistry<Player> {
 
         final UUID uuid = player.getUniqueId();
 
-        final Path file = this.userPath.resolve("%s.json".formatted(uuid));
+        /*final Path file = this.userPath.resolve("%s.json".formatted(uuid)); //todo() switch to sqlite
 
         final boolean hasPlayedBefore = Files.exists(file);
 
@@ -63,7 +59,7 @@ public class PaperUserRegistry implements IUserRegistry<Player> {
             try {
                 Files.createFile(file);
             } catch (final IOException exception) {
-                this.fusion.log(Level.WARNING, "Could not create %s directory".formatted(file));
+                this.fusion.log(Level.warn, "Could not create %s directory".formatted(file));
             }
         }
 
@@ -85,7 +81,7 @@ public class PaperUserRegistry implements IUserRegistry<Player> {
             }
 
             action.save();
-        });
+        });*/
 
         final PaperUserAdapter user = new PaperUserAdapter(player);
 

@@ -7,7 +7,7 @@ import com.ryderbelserion.chatterbox.hytale.api.ChatterBoxHytale;
 import com.ryderbelserion.chatterbox.common.ChatterBoxPlugin;
 import com.ryderbelserion.chatterbox.api.user.IUser;
 import com.ryderbelserion.chatterbox.hytale.api.registry.adapters.HytaleUserAdapter;
-import com.ryderbelserion.fusion.core.api.enums.Level;
+import com.ryderbelserion.fusion.api.enums.Level;
 import com.ryderbelserion.fusion.files.FileManager;
 import com.ryderbelserion.fusion.files.enums.FileAction;
 import com.ryderbelserion.fusion.files.enums.FileType;
@@ -41,7 +41,7 @@ public class HytaleUserRegistry implements IUserRegistry<PlayerRef> {
             try {
                 Files.createDirectory(this.userPath);
             } catch (final IOException exception) {
-                this.fusion.log(Level.WARNING, "Could not create %s directory".formatted(this.userPath));
+                this.fusion.log(Level.warn, "Could not create %s directory".formatted(this.userPath));
             }
         }
 
@@ -54,7 +54,7 @@ public class HytaleUserRegistry implements IUserRegistry<PlayerRef> {
         final String locale = player.getLanguage();
         final UUID uuid = player.getUuid();
 
-        final Path file = this.userPath.resolve("%s.json".formatted(uuid));
+        /*final Path file = this.userPath.resolve("%s.json".formatted(uuid)); //todo() sqlite support
 
         final boolean hasPlayedBefore = Files.exists(file);
 
@@ -62,7 +62,7 @@ public class HytaleUserRegistry implements IUserRegistry<PlayerRef> {
             try {
                 Files.createFile(file);
             } catch (final IOException exception) {
-                this.fusion.log(Level.WARNING, "Could not create %s directory".formatted(file));
+                this.fusion.log(Level.warn, "Could not create %s directory".formatted(file));
             }
         }
 
@@ -84,7 +84,7 @@ public class HytaleUserRegistry implements IUserRegistry<PlayerRef> {
             }
 
             action.save();
-        });
+        });*/
 
         final HytaleUserAdapter user = new HytaleUserAdapter(player);
 

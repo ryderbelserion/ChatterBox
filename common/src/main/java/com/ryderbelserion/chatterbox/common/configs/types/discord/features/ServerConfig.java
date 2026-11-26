@@ -1,8 +1,8 @@
-package com.ryderbelserion.chatterbox.common.configs.discord.features;
+package com.ryderbelserion.chatterbox.common.configs.types.discord.features;
 
 import com.ryderbelserion.discord.api.embeds.Embed;
 import com.ryderbelserion.discord.api.enums.Environment;
-import com.ryderbelserion.fusion.core.api.FusionProvider;
+import com.ryderbelserion.fusion.api.FusionProvider;
 import com.ryderbelserion.fusion.core.utils.StringUtils;
 import com.ryderbelserion.fusion.kyori.FusionKyori;
 import net.dv8tion.jda.api.entities.Guild;
@@ -22,7 +22,7 @@ import java.util.Map;
 
 public class ServerConfig {
 
-    private final FusionKyori fusion = (FusionKyori) FusionProvider.getInstance();
+    private final FusionKyori fusion = (FusionKyori) FusionProvider.api();
 
     private final CommentedConfigurationNode configuration;
 

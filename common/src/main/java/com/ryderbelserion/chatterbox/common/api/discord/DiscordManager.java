@@ -1,12 +1,12 @@
 package com.ryderbelserion.chatterbox.common.api.discord;
 
 import com.ryderbelserion.chatterbox.common.ChatterBoxPlugin;
-import com.ryderbelserion.chatterbox.common.configs.discord.features.ServerConfig;
-import com.ryderbelserion.chatterbox.common.managers.ConfigManager;
+import com.ryderbelserion.chatterbox.common.configs.types.discord.features.ServerConfig;
+import com.ryderbelserion.chatterbox.common.configs.ConfigManager;
 import com.ryderbelserion.chatterbox.common.api.discord.objects.DiscordBot;
 import com.ryderbelserion.discord.api.enums.Environment;
-import com.ryderbelserion.chatterbox.common.configs.discord.DiscordConfig;
-import com.ryderbelserion.fusion.core.api.enums.Level;
+import com.ryderbelserion.chatterbox.common.configs.types.discord.DiscordConfig;
+import com.ryderbelserion.fusion.api.enums.Level;
 import com.ryderbelserion.fusion.kyori.FusionKyori;
 import net.dv8tion.jda.api.entities.Guild;
 import net.dv8tion.jda.api.requests.GatewayIntent;
@@ -44,13 +44,13 @@ public class DiscordManager {
         final String token = config.getToken();
 
         if (token.isBlank()) {
-            this.fusion.log(Level.WARNING, "Bot Token not provided! We are not starting the bot.");
+            this.fusion.log(Level.warn, "Bot Token not provided! We are not starting the bot.");
 
             return;
         }
 
         if (this.bot != null) {
-            this.fusion.log(Level.WARNING, "Bot is already in use! We are not starting the bot again.");
+            this.fusion.log(Level.warn, "Bot is already in use! We are not starting the bot again.");
 
             return;
         }

@@ -15,8 +15,4 @@ tasks {
     runVelocity {
         velocityVersion(libs.versions.velocity.get())
     }
-
-    build {
-        dependsOn(shadowJar)
-    }
 }

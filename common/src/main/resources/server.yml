@@ -1,0 +1,13 @@
+# All settings related to the server.
+settings:
+  # All settings related to log filters.
+  log-filter:
+    # What should be the minimum level be?
+    minimum-level: "INFO"
+    # Should we use regex?
+    use-regex: false
+    # Should this be enabled?
+    enabled: false
+    # A list of messages to remove from Console.
+    blocked:
+      - "your_message_to_fitler"

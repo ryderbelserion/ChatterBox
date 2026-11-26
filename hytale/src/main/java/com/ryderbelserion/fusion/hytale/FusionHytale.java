@@ -6,9 +6,8 @@ import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.plugin.PluginBase;
 import com.hypixel.hytale.server.core.plugin.PluginManager;
 import com.hypixel.hytale.server.core.receiver.IMessageReceiver;
-import com.ryderbelserion.fusion.core.api.FusionKey;
-import com.ryderbelserion.fusion.core.api.enums.Level;
-import com.ryderbelserion.fusion.files.FileManager;
+import com.ryderbelserion.fusion.api.enums.Level;
+import com.ryderbelserion.fusion.api.objects.FusionKey;
 import com.ryderbelserion.fusion.hytale.utils.ColorUtils;
 import com.ryderbelserion.fusion.kyori.FusionKyori;
 import org.jetbrains.annotations.NotNull;
@@ -18,12 +17,12 @@ import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
 
-public class FusionHytale extends FusionKyori<IMessageReceiver, FileManager> {
+public class FusionHytale extends FusionKyori<IMessageReceiver> {
 
     private final HytaleLogger logger;
 
     public FusionHytale(@NotNull final HytaleLogger logger, @NotNull final Path path) {
-        super(new FileManager(path), path);
+        super(path);
 
         this.logger = logger;
     }
@@ -37,34 +36,44 @@ public class FusionHytale extends FusionKyori<IMessageReceiver, FileManager> {
     }
 
     @Override
-    public String papi(@Nullable final IMessageReceiver sender, @NotNull final String message) {
+    public @NonNull String papi(@Nullable final IMessageReceiver sender, @NotNull final String message) {
         return message;
     }
 
     @Override
-    public void log(@NotNull final Level level, @NotNull final String message, @NotNull final Exception exception, @NotNull final Object... objects) {
+    public void log(final boolean isVerbose, @NonNull final Level level, @NonNull final String message, @NonNull final Exception exception, @NonNull final Object @NonNull ... args) {
         if (!this.isVerbose()) return;
 
-        final String format = message.formatted(objects);
+        final String format = message.formatted(args);
 
         switch (level) {
-            case WARNING -> this.logger.atWarning().log(format, exception);
-            case ERROR -> this.logger.atSevere().log(format, exception);
-            case INFO -> this.logger.atInfo().log(format, exception);
+            case warn -> this.logger.atWarning().log(format, exception);
+            case error -> this.logger.atSevere().log(format, exception);
+            case info -> this.logger.atInfo().log(format, exception);
         }
     }
 
     @Override
-    public void log(@NotNull final Level level, @NotNull final String message, @NotNull final Object... objects) {
-        if (!this.isVerbose()) return;
+    public void log(@NotNull final Level level, @NotNull final String message, @NotNull final Exception exception, @NotNull final Object @NonNull ... args) {
+       log(isVerbose(), level, message, exception, args);
+    }
 
-        final String format = message.formatted(objects);
+    @Override
+    public void log(final boolean isVerbose, @NonNull final Level level, @NonNull final String message, @NonNull final Object @NonNull ... args) {
+        if (!isVerbose) return;
+
+        final String format = message.formatted(args);
 
         switch (level) {
-            case WARNING -> this.logger.atWarning().log(format);
-            case ERROR -> this.logger.atSevere().log(format);
-            case INFO -> this.logger.atInfo().log(format);
+            case warn -> this.logger.atWarning().log(format);
+            case error -> this.logger.atSevere().log(format);
+            case info -> this.logger.atInfo().log(format);
         }
+    }
+
+    @Override
+    public void log(@NotNull final Level level, @NotNull final String message, @NotNull final Object @NonNull ... args) {
+        log(isVerbose(), level, message, args);
     }
 
     @Override
@@ -72,6 +81,11 @@ public class FusionHytale extends FusionKyori<IMessageReceiver, FileManager> {
         final PluginBase plugin = PluginManager.get().getPlugin(PluginIdentifier.fromString(key.getValue()));
 
         return plugin != null && plugin.isEnabled();
+    }
+
+    @Override
+    public boolean isModReady(@NonNull final String key) { // not used for hytale
+        return isModReady(FusionKey.key("", ""));
     }
 
     @Override

@@ -11,18 +11,18 @@ import com.ryderbelserion.chatterbox.common.api.adapters.sender.ISenderAdapter;
 import com.ryderbelserion.chatterbox.common.api.discord.DiscordManager;
 import com.ryderbelserion.chatterbox.common.api.adapters.filter.types.RegexFilterAdapter;
 import com.ryderbelserion.chatterbox.common.api.adapters.filter.types.SimpleFilterAdapter;
-import com.ryderbelserion.chatterbox.common.configs.FilterConfig;
-import com.ryderbelserion.chatterbox.common.configs.ServerConfig;
+import com.ryderbelserion.chatterbox.common.configs.types.FilterConfig;
+import com.ryderbelserion.chatterbox.common.configs.types.ServerConfig;
 import com.ryderbelserion.chatterbox.common.enums.messages.Messages;
 import com.ryderbelserion.chatterbox.common.groups.LuckPermsSupport;
-import com.ryderbelserion.chatterbox.common.managers.ConfigManager;
-import com.ryderbelserion.chatterbox.common.configs.discord.DiscordConfig;
-import com.ryderbelserion.fusion.core.api.FusionKey;
-import com.ryderbelserion.fusion.core.api.enums.Level;
+import com.ryderbelserion.chatterbox.common.configs.ConfigManager;
+import com.ryderbelserion.chatterbox.common.configs.types.discord.DiscordConfig;
+import com.ryderbelserion.fusion.api.enums.Level;
+import com.ryderbelserion.fusion.api.objects.FusionKey;
 import com.ryderbelserion.fusion.core.api.registry.message.MessageRegistry;
-import com.ryderbelserion.fusion.core.api.registry.mods.ModRegistry;
 import com.ryderbelserion.fusion.files.enums.FileType;
 import com.ryderbelserion.fusion.kyori.FusionKyori;
+import com.ryderbelserion.fusion.kyori.api.mods.ModRegistry;
 import org.apache.logging.log4j.core.Logger;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -141,7 +141,7 @@ public abstract class ChatterBoxPlugin<S, R> extends ChatterBox<S> {
     @Override
     public void loadMessages() {
         this.messageRegistry.init(action -> {
-            final List<Path> paths = this.fileManager.getFilesByPath(this.dataPath.resolve("locale"), ".yml", 1);
+            final List<Path> paths = this.fileManager.getFilesByPath(this.dataPath.resolve("locale"), List.of(".yml"), 1);
 
             paths.add(this.dataPath.resolve("messages.yml")); // add to list
 
@@ -149,11 +149,11 @@ public abstract class ChatterBoxPlugin<S, R> extends ChatterBox<S> {
 
             for (final Path path : paths) {
                 this.fileManager.getYamlFile(path).ifPresentOrElse(file -> {
-                    final String fileName = file.getFileName();
+                    final String fileName = file.getName();
 
                     final FusionKey key = FusionKey.key(ChatterBox.namespace, fileName.equalsIgnoreCase("messages.yml") ? "default" : fileName.toLowerCase());
 
-                    final CommentedConfigurationNode configuration = file.getConfiguration();
+                    final CommentedConfigurationNode configuration = file.getConfig();
 
                     for (final Messages message : Messages.values()) {
                         switch (platform) {
@@ -162,7 +162,7 @@ public abstract class ChatterBoxPlugin<S, R> extends ChatterBox<S> {
                             default -> message.addKey(action, configuration, key);
                         }
                     }
-                }, () -> this.fusion.log(Level.INFO, "Path %s not found in cache.".formatted(path)));
+                }, () -> this.fusion.log(Level.warn, "Path %s not found in cache.".formatted(path)));
             }
         });
     }
@@ -247,6 +247,16 @@ public abstract class ChatterBoxPlugin<S, R> extends ChatterBox<S> {
         }
 
         return placeholders;
+    }
+
+    @Override
+    public final int queryTime() {
+        return this.configManager.queryTime();
+    }
+
+    @Override
+    public final int timeout() {
+        return this.configManager.timeout();
     }
 
     public @NotNull final DiscordManager getDiscordManager() {

@@ -3,7 +3,7 @@ package com.ryderbelserion.chatterbox.api.user;
 import com.ryderbelserion.chatterbox.api.ChatterBox;
 import com.ryderbelserion.chatterbox.api.adapters.IGroupAdapter;
 import com.ryderbelserion.chatterbox.api.enums.user.UserState;
-import com.ryderbelserion.fusion.core.api.FusionKey;
+import com.ryderbelserion.fusion.api.objects.FusionKey;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import java.util.ArrayList;

@@ -3,7 +3,6 @@ package com.ryderbelserion.chatterbox.paper.api;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.ryderbelserion.chatterbox.paper.ChatterBox;
 import com.ryderbelserion.chatterbox.api.enums.Platform;
-import com.ryderbelserion.chatterbox.paper.api.registry.PaperContextRegistry;
 import com.ryderbelserion.chatterbox.paper.api.registry.PaperUserRegistry;
 import com.ryderbelserion.chatterbox.paper.api.registry.adapters.PaperSenderAdapter;
 import com.ryderbelserion.chatterbox.paper.commands.BaseCommand;
@@ -45,15 +44,12 @@ public class ChatterBoxPaper extends ChatterBoxPlugin<CommandSender, FoliaSchedu
         this.server = this.plugin.getServer();
     }
 
-    private PaperContextRegistry contextRegistry;
     private PaperSenderAdapter userAdapter;
     private PaperUserRegistry userRegistry;
 
     @Override
     public void init() {
         super.init();
-
-        this.contextRegistry = new PaperContextRegistry();
 
         this.userRegistry = new PaperUserRegistry();
         this.userRegistry.init();
@@ -89,11 +85,6 @@ public class ChatterBoxPaper extends ChatterBoxPlugin<CommandSender, FoliaSchedu
         });
 
         new Metrics(this.plugin, 30926);
-    }
-
-    @Override
-    public @NotNull final PaperContextRegistry getContextRegistry() {
-        return this.contextRegistry;
     }
 
     @Override
