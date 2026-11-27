@@ -4,7 +4,7 @@ import com.ryderbelserion.chatterbox.api.configs.types.ServerConfig;
 import com.ryderbelserion.chatterbox.api.configs.types.traffic.TrafficConfig;
 import com.ryderbelserion.chatterbox.api.configs.types.keys.DatabaseKeys;
 import com.ryderbelserion.chatterbox.api.configs.types.keys.RootKeys;
-import com.ryderbelserion.chatterbox.common.enums.FileKeys;
+import com.ryderbelserion.chatterbox.api.enums.FileKeys;
 import com.ryderbelserion.chatterbox.api.configs.types.discord.DiscordConfig;
 import com.ryderbelserion.fusion.config.ConfigBuilder;
 import com.ryderbelserion.fusion.config.properties.PropertyManager;

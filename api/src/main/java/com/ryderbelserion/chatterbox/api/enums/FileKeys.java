@@ -52,7 +52,7 @@ public enum FileKeys {
         return customFile.get();
     }
 
-    public final CommentedConfigurationNode getConfiguration() {
+    public final CommentedConfigurationNode getConfig() {
         return getYamlCustomFile().getConfig();
     }
 

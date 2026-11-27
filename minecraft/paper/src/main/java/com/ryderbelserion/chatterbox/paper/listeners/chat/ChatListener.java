@@ -62,7 +62,7 @@ public class ChatListener implements Listener {
             return;
         }
 
-        final CommentedConfigurationNode configuration = FileKeys.chat.getYamlConfig();
+        final CommentedConfigurationNode configuration = FileKeys.chat.getConfig();
 
         if (!configuration.node("chat", "format", "toggle").getBoolean(true)) return;
 

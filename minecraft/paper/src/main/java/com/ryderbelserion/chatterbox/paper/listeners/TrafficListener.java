@@ -41,7 +41,7 @@ public class TrafficListener implements Listener {
             alertConfig.sendDiscord(player, this.discordManager.getGuild(), PlayerAlert.JOIN_ALERT, placeholders);
         }
 
-        final CommentedConfigurationNode config = FileKeys.config.getYamlConfig();
+        final CommentedConfigurationNode config = FileKeys.config.getConfig();
 
         this.platform.sendMessageOfTheDay(config, player, placeholders);
 

@@ -3,7 +3,7 @@ package com.ryderbelserion.chatterbox.velocity.commands.player;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import com.ryderbelserion.chatterbox.api.enums.Permissions;
-import com.ryderbelserion.chatterbox.common.enums.FileKeys;
+import com.ryderbelserion.chatterbox.api.enums.FileKeys;
 import com.ryderbelserion.chatterbox.common.enums.messages.Messages;
 import com.ryderbelserion.chatterbox.velocity.api.ChatterBoxCommand;
 import com.ryderbelserion.fusion.velocity.commands.context.VelocityCommandContext;
@@ -31,7 +31,7 @@ public class HubCommand extends ChatterBoxCommand {
             return;
         }
 
-        final CommentedConfigurationNode config = FileKeys.config.getYamlConfig();
+        final CommentedConfigurationNode config = FileKeys.config.getConfig();
 
         final String serverName = config.node("root", "hub", "server").getString("");
 

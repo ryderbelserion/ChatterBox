@@ -48,7 +48,7 @@ public class PostConnectListener implements EventListener<PlayerConnectEvent> {
 
             final Map<String, String> placeholders = new HashMap<>(this.platform.getPlaceholders(user, playerName));
 
-            final CommentedConfigurationNode config = FileKeys.config.getYamlConfig();
+            final CommentedConfigurationNode config = FileKeys.config.getConfig();
 
             this.platform.sendMessageOfTheDay(config, player, placeholders); // send motd
 
@@ -93,7 +93,7 @@ public class PostConnectListener implements EventListener<PlayerConnectEvent> {
         });
 
         registry.registerGlobal(AddPlayerToWorldEvent.class, event -> {
-            final CommentedConfigurationNode config = FileKeys.config.getYamlConfig();
+            final CommentedConfigurationNode config = FileKeys.config.getConfig();
 
             if (config.node("root", "traffic", "join-message", "toggle").getBoolean(true)) {
                 event.setBroadcastJoinMessage(false);
@@ -102,7 +102,7 @@ public class PostConnectListener implements EventListener<PlayerConnectEvent> {
         });
 
         registry.registerGlobal(RemovedPlayerFromWorldEvent.class, event -> {
-            final CommentedConfigurationNode config = FileKeys.config.getYamlConfig();
+            final CommentedConfigurationNode config = FileKeys.config.getConfig();
 
             if (config.node("root", "traffic", "quit-message", "toggle").getBoolean(true)) {
                 event.setBroadcastLeaveMessage(false);

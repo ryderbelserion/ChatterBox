@@ -3,7 +3,7 @@ package com.ryderbelserion.chatterbox.velocity.api.registry.adapters;
 import com.ryderbelserion.chatterbox.common.ChatterBoxPlugin;
 import com.ryderbelserion.chatterbox.common.api.adapters.sender.ISenderAdapter;
 import com.ryderbelserion.chatterbox.common.configs.ConfigManager;
-import com.ryderbelserion.chatterbox.common.enums.FileKeys;
+import com.ryderbelserion.chatterbox.api.enums.FileKeys;
 import com.ryderbelserion.chatterbox.velocity.api.ChatterBoxVelocity;
 import com.ryderbelserion.chatterbox.velocity.api.registry.VelocityUserRegistry;
 import com.ryderbelserion.fusion.api.objects.FusionKey;
@@ -87,7 +87,7 @@ public class VelocitySenderAdapter extends ISenderAdapter<Component, CommandSour
     public Component getComponent(@NotNull final CommandSource sender, @NotNull final FusionKey id, @NotNull final Map<String, String> placeholders) {
         final Map<String, String> map = new HashMap<>(placeholders);
 
-        final CommentedConfigurationNode configuration = FileKeys.config.getYamlConfig();
+        final CommentedConfigurationNode configuration = FileKeys.config.getConfig();
 
         final String prefix = configuration.node("root", "prefix").getString(" <gold>ChatterBox <reset>");
 
@@ -130,7 +130,7 @@ public class VelocitySenderAdapter extends ISenderAdapter<Component, CommandSour
 
         final Map<String, String> map = new HashMap<>(placeholders);
 
-        final CommentedConfigurationNode configuration = FileKeys.config.getYamlConfig();
+        final CommentedConfigurationNode configuration = FileKeys.config.getConfig();
 
         final String prefix = configuration.node("root", "prefix").getString(" <gold>ChatterBox <reset>");
 

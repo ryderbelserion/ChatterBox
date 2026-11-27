@@ -55,7 +55,7 @@ public class ChatListener implements EventListener<PlayerChatEvent> {
                 return;
             }
 
-            final CommentedConfigurationNode config = FileKeys.chat.getYamlConfig();
+            final CommentedConfigurationNode config = FileKeys.chat.getConfig();
 
             final String content = event.getContent();
             final UUID uuid = player.getUuid();

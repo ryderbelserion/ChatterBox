@@ -83,7 +83,7 @@ public class HytaleSenderAdapter extends ISenderAdapter<Message, IMessageReceive
     public Message getComponent(@NotNull final IMessageReceiver sender, @NotNull final FusionKey id, @NotNull final Map<String, String> placeholders) {
         final Map<String, String> map = new HashMap<>(placeholders);
 
-        final CommentedConfigurationNode configuration = FileKeys.config.getYamlConfig();
+        final CommentedConfigurationNode configuration = FileKeys.config.getConfig();
 
         final String prefix = configuration.node("root", "prefix").getString(" <gold>ChatterBox <reset>");
 
@@ -126,7 +126,7 @@ public class HytaleSenderAdapter extends ISenderAdapter<Message, IMessageReceive
 
         final Map<String, String> map = new HashMap<>(placeholders);
 
-        final CommentedConfigurationNode configuration = FileKeys.config.getYamlConfig();
+        final CommentedConfigurationNode configuration = FileKeys.config.getConfig();
 
         final String prefix = configuration.node("root", "prefix").getString(" <gold>ChatterBox <reset>");
 

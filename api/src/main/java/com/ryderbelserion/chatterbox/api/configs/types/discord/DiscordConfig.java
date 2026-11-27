@@ -3,7 +3,7 @@ package com.ryderbelserion.chatterbox.api.configs.types.discord;
 import com.ryderbelserion.chatterbox.api.configs.types.discord.features.PresenceConfig;
 import com.ryderbelserion.chatterbox.api.configs.types.discord.features.ServerConfig;
 import com.ryderbelserion.chatterbox.api.configs.types.discord.features.alerts.PlayerAlertConfig;
-import com.ryderbelserion.chatterbox.common.enums.FileKeys;
+import com.ryderbelserion.chatterbox.api.enums.FileKeys;
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.configurate.CommentedConfigurationNode;
 import java.util.Collections;
@@ -23,7 +23,7 @@ public class DiscordConfig {
     private final CommentedConfigurationNode config;
 
     public DiscordConfig(@NotNull final String timezone) {
-        final CommentedConfigurationNode config = FileKeys.discord.getYamlConfig();
+        final CommentedConfigurationNode config = FileKeys.discord.getConfig();
 
         this.isServerAlertsEnabled = config.node("root", "alerts", "server").getBoolean(true);
         this.isPlayerAlertsEnabled = config.node("root", "alerts", "player").getBoolean(true);
@@ -50,7 +50,7 @@ public class DiscordConfig {
 
         this.servers.clear();
 
-        final CommentedConfigurationNode alerts = FileKeys.alerts.getYamlConfig();
+        final CommentedConfigurationNode alerts = FileKeys.alerts.getConfig();
 
         if (this.isServerAlertsEnabled && alerts.hasChild("alerts", "server")) {
             final CommentedConfigurationNode server = alerts.node("alerts", "server");
