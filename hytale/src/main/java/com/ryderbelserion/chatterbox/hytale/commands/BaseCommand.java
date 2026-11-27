@@ -1,7 +1,7 @@
 package com.ryderbelserion.chatterbox.hytale.commands;
 
 import com.hypixel.hytale.server.core.command.system.basecommands.AbstractCommandCollection;
-import com.ryderbelserion.chatterbox.api.enums.Permissions;
+import com.ryderbelserion.chatterbox.api.enums.server.ServerPermissions;
 import com.ryderbelserion.chatterbox.hytale.commands.subs.MotdCommand;
 import com.ryderbelserion.chatterbox.hytale.commands.subs.admin.BroadcastCommand;
 import com.ryderbelserion.chatterbox.hytale.commands.subs.admin.ReloadCommand;
@@ -21,6 +21,6 @@ public class BaseCommand extends AbstractCommandCollection {
 
         addSubCommand(new MotdCommand());
 
-        requirePermission(Permissions.use.getPermissionNode());
+        requirePermission(ServerPermissions.use.getPermissionNode());
     }
 }

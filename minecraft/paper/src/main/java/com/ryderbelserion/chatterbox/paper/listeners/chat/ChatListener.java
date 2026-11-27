@@ -1,19 +1,19 @@
 package com.ryderbelserion.chatterbox.paper.listeners.chat;
 
-import com.ryderbelserion.chatterbox.api.enums.Permissions;
+import com.ryderbelserion.chatterbox.api.enums.server.ServerPermissions;
 import com.ryderbelserion.chatterbox.api.enums.server.ServerState;
 import com.ryderbelserion.chatterbox.api.enums.user.UserState;
-import com.ryderbelserion.chatterbox.common.api.adapters.ServerAdapter;
-import com.ryderbelserion.chatterbox.common.api.discord.DiscordManager;
-import com.ryderbelserion.chatterbox.common.configs.types.discord.DiscordConfig;
-import com.ryderbelserion.chatterbox.common.configs.types.discord.features.alerts.PlayerAlertConfig;
+import com.ryderbelserion.chatterbox.common.adapters.ServerAdapter;
+import com.ryderbelserion.chatterbox.common.discord.DiscordManager;
+import com.ryderbelserion.chatterbox.api.configs.types.discord.DiscordConfig;
+import com.ryderbelserion.chatterbox.api.configs.types.discord.features.alerts.PlayerAlertConfig;
 import com.ryderbelserion.chatterbox.common.enums.messages.Messages;
-import com.ryderbelserion.chatterbox.common.configs.ConfigManager;
+import com.ryderbelserion.chatterbox.api.configs.ConfigManager;
 import com.ryderbelserion.chatterbox.paper.ChatterBox;
-import com.ryderbelserion.chatterbox.paper.api.ChatterBoxPaper;
+import com.ryderbelserion.chatterbox.paper.api.ChatterBoxPlatform;
 import com.ryderbelserion.chatterbox.paper.api.registry.PaperUserRegistry;
-import com.ryderbelserion.chatterbox.common.api.adapters.GroupAdapter;
-import com.ryderbelserion.chatterbox.common.enums.FileKeys;
+import com.ryderbelserion.chatterbox.common.adapters.GroupAdapter;
+import com.ryderbelserion.chatterbox.api.enums.FileKeys;
 import com.ryderbelserion.chatterbox.paper.listeners.chat.renderers.ChatRender;
 import com.ryderbelserion.discord.api.enums.alerts.PlayerAlert;
 import com.ryderbelserion.fusion.paper.FusionPaper;
@@ -33,7 +33,7 @@ public class ChatListener implements Listener {
 
     private final FusionPaper fusion = this.plugin.getFusion();
 
-    private final ChatterBoxPaper platform = this.plugin.getPlatform();
+    private final ChatterBoxPlatform platform = this.plugin.getPlatform();
 
     private final ServerAdapter serverAdapter = this.platform.getServerAdapter();
 
@@ -47,7 +47,7 @@ public class ChatListener implements Listener {
     public void onMuteChat(AsyncChatEvent event) {
         final Player player = event.getPlayer();
 
-        if (this.serverAdapter.hasState(ServerState.chat_muted) && !Permissions.mute_chat_bypass.hasPermission(player)) {
+        if (this.serverAdapter.hasState(ServerState.chat_muted) && !ServerPermissions.mute_chat_bypass.hasPermission(player)) {
             Messages.cannot_speak_while_muted.sendMessage(player);
 
             event.setCancelled(true);
@@ -58,7 +58,7 @@ public class ChatListener implements Listener {
     public void onPlayerChat(AsyncChatEvent event) {
         final Player player = event.getPlayer();
 
-        if (this.serverAdapter.hasState(ServerState.chat_muted) && !Permissions.mute_chat_bypass.hasPermission(player)) {
+        if (this.serverAdapter.hasState(ServerState.chat_muted) && !ServerPermissions.mute_chat_bypass.hasPermission(player)) {
             return;
         }
 
@@ -107,7 +107,7 @@ public class ChatListener implements Listener {
     public void onDiscordChat(AsyncChatEvent event) {
         final Player player = event.getPlayer();
 
-        if (this.serverAdapter.hasState(ServerState.chat_muted) && !Permissions.mute_chat_bypass.hasPermission(player)) {
+        if (this.serverAdapter.hasState(ServerState.chat_muted) && !ServerPermissions.mute_chat_bypass.hasPermission(player)) {
             return;
         }
 
@@ -118,7 +118,7 @@ public class ChatListener implements Listener {
                 return;
             }
 
-            final DiscordConfig config = this.configManager.getDiscord();
+            final DiscordConfig config = this.configManager.getDiscordConfig();
 
             if (config.isEnabled() && config.isPlayerAlertsEnabled()) {
                 final PlayerAlertConfig alertConfig = config.getAlertConfig();

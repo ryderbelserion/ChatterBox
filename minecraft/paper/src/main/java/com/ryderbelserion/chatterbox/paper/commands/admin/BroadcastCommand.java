@@ -5,7 +5,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.tree.LiteralCommandNode;
-import com.ryderbelserion.chatterbox.api.enums.Permissions;
+import com.ryderbelserion.chatterbox.api.enums.server.ServerPermissions;
 import com.ryderbelserion.chatterbox.common.enums.messages.Messages;
 import com.ryderbelserion.chatterbox.paper.api.ChatterBoxCommand;
 import com.ryderbelserion.fusion.kyori.permissions.PermissionContext;
@@ -46,7 +46,7 @@ public class BroadcastCommand extends ChatterBoxCommand {
     @Override
     public @NotNull final List<PermissionContext> getPermissions() {
         return List.of(
-                Permissions.broadcast.getContext(),
+                ServerPermissions.broadcast.getContext(),
 
                 new PermissionContext(
                         "chatterbox.broadcast",

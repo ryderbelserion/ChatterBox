@@ -2,7 +2,7 @@ package com.ryderbelserion.chatterbox.paper.commands.admin;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.tree.LiteralCommandNode;
-import com.ryderbelserion.chatterbox.api.enums.Permissions;
+import com.ryderbelserion.chatterbox.api.enums.server.ServerPermissions;
 import com.ryderbelserion.chatterbox.common.enums.messages.Messages;
 import com.ryderbelserion.chatterbox.paper.api.ChatterBoxCommand;
 import com.ryderbelserion.fusion.kyori.permissions.PermissionContext;
@@ -36,7 +36,7 @@ public class ReloadCommand extends ChatterBoxCommand {
     @Override
     public @NotNull final List<PermissionContext> getPermissions() {
         return List.of(
-                Permissions.reload.getContext(),
+                ServerPermissions.reload.getContext(),
 
                 new PermissionContext(
                         "chatterbox.reload",

@@ -4,7 +4,7 @@ import com.hypixel.hytale.server.core.command.system.CommandContext;
 import com.hypixel.hytale.server.core.command.system.arguments.system.RequiredArg;
 import com.hypixel.hytale.server.core.command.system.arguments.types.ArgTypes;
 import com.hypixel.hytale.server.core.command.system.basecommands.CommandBase;
-import com.ryderbelserion.chatterbox.api.enums.Permissions;
+import com.ryderbelserion.chatterbox.api.enums.server.ServerPermissions;
 import com.ryderbelserion.chatterbox.common.enums.messages.Messages;
 import com.ryderbelserion.chatterbox.hytale.ChatterBox;
 import com.ryderbelserion.chatterbox.hytale.api.ChatterBoxHytale;
@@ -25,7 +25,7 @@ public class BroadcastCommand extends CommandBase {
     public BroadcastCommand() {
         super("broadcast", "Broadcasts a message to the server!", false);
 
-        requirePermission(Permissions.broadcast.getPermissionNode());
+        requirePermission(ServerPermissions.broadcast.getPermissionNode());
 
         this.message = withRequiredArg("message", "The message to broadcast to the server!", ArgTypes.GREEDY_STRING);
     }

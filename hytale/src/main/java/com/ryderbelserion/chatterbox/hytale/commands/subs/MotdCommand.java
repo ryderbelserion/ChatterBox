@@ -3,7 +3,7 @@ package com.ryderbelserion.chatterbox.hytale.commands.subs;
 import com.hypixel.hytale.server.core.command.system.CommandContext;
 import com.hypixel.hytale.server.core.command.system.CommandSender;
 import com.hypixel.hytale.server.core.command.system.basecommands.CommandBase;
-import com.ryderbelserion.chatterbox.api.enums.Permissions;
+import com.ryderbelserion.chatterbox.api.enums.server.ServerPermissions;
 import com.ryderbelserion.chatterbox.common.enums.messages.Messages;
 import com.ryderbelserion.chatterbox.hytale.ChatterBox;
 import com.ryderbelserion.chatterbox.hytale.api.ChatterBoxHytale;
@@ -27,7 +27,7 @@ public class MotdCommand extends CommandBase {
     public MotdCommand() {
         super("motd", "Shows the message of the day!", false);
 
-        requirePermission(Permissions.motd.getPermissionNode());
+        requirePermission(ServerPermissions.motd.getPermissionNode());
     }
 
     @Override

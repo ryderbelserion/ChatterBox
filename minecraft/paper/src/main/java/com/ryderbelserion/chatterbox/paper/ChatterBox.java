@@ -1,6 +1,6 @@
 package com.ryderbelserion.chatterbox.paper;
 
-import com.ryderbelserion.chatterbox.paper.api.ChatterBoxPaper;
+import com.ryderbelserion.chatterbox.paper.api.ChatterBoxPlatform;
 import com.ryderbelserion.chatterbox.paper.listeners.TrafficListener;
 import com.ryderbelserion.chatterbox.paper.listeners.chat.ChatListener;
 import com.ryderbelserion.chatterbox.paper.listeners.staff.StaffListener;
@@ -16,7 +16,7 @@ public class ChatterBox extends JavaPlugin {
 
     private static ChatterBox instance;
 
-    private ChatterBoxPaper platform;
+    private ChatterBoxPlatform platform;
     private FusionPaper fusion;
 
     @Override
@@ -26,7 +26,7 @@ public class ChatterBox extends JavaPlugin {
         this.fusion = new FusionPaper(this);
         this.fusion.init();
 
-        this.platform = new ChatterBoxPaper(this, this.fusion);
+        this.platform = new ChatterBoxPlatform(this, this.fusion);
         this.platform.init();
 
         final PluginManager pluginManager = getServer().getPluginManager();
@@ -52,7 +52,7 @@ public class ChatterBox extends JavaPlugin {
         server.getAsyncScheduler().cancelTasks(this);
     }
 
-    public @NotNull final ChatterBoxPaper getPlatform() {
+    public @NotNull final ChatterBoxPlatform getPlatform() {
         return this.platform;
     }
 

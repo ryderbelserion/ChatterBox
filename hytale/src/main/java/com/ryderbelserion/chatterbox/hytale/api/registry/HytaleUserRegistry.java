@@ -1,27 +1,24 @@
 package com.ryderbelserion.chatterbox.hytale.api.registry;
 
 import com.hypixel.hytale.server.core.universe.PlayerRef;
-import com.ryderbelserion.chatterbox.api.registry.IUserRegistry;
+import com.ryderbelserion.chatterbox.api.registry.AbstractUserRegistry;
 import com.ryderbelserion.chatterbox.hytale.ChatterBox;
 import com.ryderbelserion.chatterbox.hytale.api.ChatterBoxHytale;
 import com.ryderbelserion.chatterbox.common.ChatterBoxPlugin;
-import com.ryderbelserion.chatterbox.api.user.IUser;
+import com.ryderbelserion.chatterbox.api.user.AbstractUser;
 import com.ryderbelserion.chatterbox.hytale.api.registry.adapters.HytaleUserAdapter;
 import com.ryderbelserion.fusion.api.enums.Level;
 import com.ryderbelserion.fusion.files.FileManager;
-import com.ryderbelserion.fusion.files.enums.FileAction;
-import com.ryderbelserion.fusion.files.enums.FileType;
 import com.ryderbelserion.fusion.hytale.FusionHytale;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
-import org.spongepowered.configurate.BasicConfigurationNode;
-import org.spongepowered.configurate.serialize.SerializationException;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
 
-public class HytaleUserRegistry implements IUserRegistry<PlayerRef> {
+public class HytaleUserRegistry implements AbstractUserRegistry<PlayerRef> {
 
     private final ChatterBox instance = ChatterBox.getInstance();
 
@@ -108,7 +105,7 @@ public class HytaleUserRegistry implements IUserRegistry<PlayerRef> {
     }
 
     @Override
-    public @NotNull final IUser getConsole() {
+    public @NotNull final AbstractUser getConsole() {
         return this.users.get(ChatterBoxPlugin.CONSOLE_UUID);
     }
 }

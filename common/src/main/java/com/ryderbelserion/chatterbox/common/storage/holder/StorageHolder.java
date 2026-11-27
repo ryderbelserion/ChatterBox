@@ -34,13 +34,6 @@ public class StorageHolder extends AbstractStorageHolder {
     }
 
     @Override
-    public StorageHolder post() {
-        this.factory.post();
-
-        return this;
-    }
-
-    @Override
     public StorageHolder save() {
         this.factory.save();
 

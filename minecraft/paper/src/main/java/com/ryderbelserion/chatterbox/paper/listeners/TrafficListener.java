@@ -1,35 +1,24 @@
 package com.ryderbelserion.chatterbox.paper.listeners;
 
-import com.ryderbelserion.chatterbox.common.api.discord.DiscordManager;
-import com.ryderbelserion.chatterbox.common.configs.types.discord.DiscordConfig;
-import com.ryderbelserion.chatterbox.common.configs.types.discord.features.alerts.PlayerAlertConfig;
-import com.ryderbelserion.chatterbox.common.enums.FileKeys;
-import com.ryderbelserion.chatterbox.common.configs.ConfigManager;
+import com.ryderbelserion.chatterbox.common.discord.DiscordManager;
+import com.ryderbelserion.chatterbox.api.configs.ConfigManager;
 import com.ryderbelserion.chatterbox.paper.ChatterBox;
-import com.ryderbelserion.chatterbox.paper.api.ChatterBoxPaper;
+import com.ryderbelserion.chatterbox.paper.api.ChatterBoxPlatform;
 import com.ryderbelserion.chatterbox.paper.api.registry.PaperUserRegistry;
-import com.ryderbelserion.chatterbox.paper.api.registry.adapters.PaperUserAdapter;
-import com.ryderbelserion.discord.api.enums.alerts.PlayerAlert;
-import com.ryderbelserion.fusion.core.utils.StringUtils;
 import com.ryderbelserion.fusion.paper.FusionPaper;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.spongepowered.configurate.CommentedConfigurationNode;
-import java.util.HashMap;
-import java.util.Map;
 
 public class TrafficListener implements Listener {
-
-    private final static String default_message = "<dark_gray>[<green>+</green>]</dark_gray> {player}";
 
     private final ChatterBox plugin = ChatterBox.getInstance();
 
     private final FusionPaper fusion = this.plugin.getFusion();
 
-    private final ChatterBoxPaper platform = this.plugin.getPlatform();
+    private final ChatterBoxPlatform platform = this.plugin.getPlatform();
 
     private final PaperUserRegistry userRegistry = this.platform.getUserRegistry();
 
@@ -39,10 +28,10 @@ public class TrafficListener implements Listener {
 
     @EventHandler
     public void onPlayerJoin(final PlayerJoinEvent event) {
-        final Player player = event.getPlayer();
+        /*final Player player = event.getPlayer();
 
         final PaperUserAdapter user = this.userRegistry.addUser(player);
-        final DiscordConfig discordConfig = this.configManager.getDiscord();
+        final DiscordConfig discordConfig = this.configManager.getDiscordConfig();
 
         final Map<String, String> placeholders = new HashMap<>(this.platform.getPlaceholders(user, user.getUsername()));
 
@@ -56,74 +45,47 @@ public class TrafficListener implements Listener {
 
         this.platform.sendMessageOfTheDay(config, player, placeholders);
 
-        if (config.node("root", "traffic", "join-message", "toggle").getBoolean(true)) {
+        final TrafficConfig traffic = this.configManager.getTrafficConfig();
+
+        if (traffic.isJoinModuleEnabled()) {
             final String group = placeholders.getOrDefault("{group}", "").toLowerCase();
 
-            if (group.isBlank() || !config.hasChild("root", "traffic", "join-message", "groups", group, "title")) {  // this is sent if the group is not found.
-                final CommentedConfigurationNode configuration = config.node("root", "traffic", "join-message", "title");
-
-                if (configuration.node("toggle").getBoolean(false)) {
-                    event.joinMessage(null); // yeet join message if sending title
-
-                    this.platform.sendTitle(
-                            player,
-                            true,
-                            configuration.node("header").getString("Player has joined!"),
-                            configuration.node("footer").getString("{player}"),
-                            configuration.node("delay", "duration").getInt(5),
-                            configuration.node("fade", "in").getInt(1),
-                            configuration.node("fade", "out").getInt(1),
-                            placeholders
-                    );
+            traffic.getJoinGroup(group).ifPresent(index -> {
+                if (!index.isEnabled()) {
+                    event.joinMessage(this.fusion.asComponent(player, index.getOutput(), placeholders));
 
                     return;
                 }
 
-                final CommentedConfigurationNode node = config.node("root", "traffic", "join-message", "output");
+                event.joinMessage(null);
 
-                final String output = node.isList() ? StringUtils.toString(StringUtils.getStringList(node, default_message)) : node.getString(default_message);
+                final TitleConfig titleConfig = index.getTitle();
 
-                event.joinMessage(this.fusion.asComponent(player, output, placeholders));
-
-                return;
-            }
-
-            final CommentedConfigurationNode configuration = config.node("root", "traffic", "join-message", "groups", group, "title");
-
-            if (config.node("root", "traffic", "join-message", "title", "toggle").getBoolean(false)) { // the title is sent if the group is found, and the toggle is true.
-                event.joinMessage(null); // yeet join message if sending title
-
-                this.platform.sendTitle(
-                        player,
-                        true,
-                        configuration.node("header").getString("Player has joined!"),
-                        configuration.node("footer").getString("{player}"),
-                        configuration.node("delay", "duration").getInt(5),
-                        configuration.node("fade", "in").getInt(1),
-                        configuration.node("fade", "out").getInt(1),
-                        placeholders
-                );
-
-                return;
-            }
-
-            final CommentedConfigurationNode node = config.node("root", "traffic", "join-message", "groups", group, "output"); // send this if the toggle for title is false.
-
-            final String output = node.isList() ? StringUtils.toString(StringUtils.getStringList(node, default_message)) : node.getString(default_message);
-
-            event.joinMessage(this.fusion.asComponent(player, output, placeholders));
-        }
+                if (titleConfig.isTitleEnabled()) {
+                    this.platform.sendTitle(
+                            player,
+                            true,
+                            titleConfig.getHeader(),
+                            titleConfig.getFooter(),
+                            titleConfig.getDuration(),
+                            titleConfig.getFadeIn(),
+                            titleConfig.getFadeOut(),
+                            placeholders
+                    );
+                }
+            });
+        }*/
     }
 
     @EventHandler
     public void onPlayerQuit(final PlayerQuitEvent event) {
         final Player player = event.getPlayer();
 
-        final PaperUserAdapter user = this.userRegistry.removeUser(player.getUniqueId());
+        /*final PaperUserAdapter user = this.userRegistry.removeUser(player.getUniqueId());
 
         final Map<String, String> placeholders = new HashMap<>(this.platform.getPlaceholders(user, user.getUsername()));
 
-        final DiscordConfig discordConfig = this.configManager.getDiscord();
+        final DiscordConfig discordConfig = this.configManager.getDiscordConfig();
 
         if (discordConfig.isEnabled() && discordConfig.isPlayerAlertsEnabled()) {
             final PlayerAlertConfig alertConfig = discordConfig.getAlertConfig();
@@ -131,60 +93,35 @@ public class TrafficListener implements Listener {
             alertConfig.sendDiscord(player, this.discordManager.getGuild(), PlayerAlert.QUIT_ALERT, placeholders);
         }
 
-        final CommentedConfigurationNode config = FileKeys.config.getYamlConfig();
+        final TrafficConfig traffic = this.configManager.getTrafficConfig();
 
-        if (config.node("root", "traffic", "quit-message", "toggle").getBoolean(true)) {
+        if (traffic.isQuitModuleEnabled()) {
             final String group = placeholders.getOrDefault("{group}", "").toLowerCase();
 
-            if (group.isBlank() || !config.hasChild("root", "traffic", "quit-message", "groups", group, "title")) { // this is sent if the group is not found.
-                final CommentedConfigurationNode configuration = config.node("root", "traffic", "quit-message", "title");
-
-                if (configuration.node("toggle").getBoolean(false)) {
-                    this.platform.sendTitle(
-                            player,
-                            true,
-                            configuration.node("header").getString("Player has quit!"),
-                            configuration.node("footer").getString("{player}"),
-                            configuration.node("delay", "duration").getInt(5),
-                            configuration.node("fade", "in").getInt(1),
-                            configuration.node("fade", "out").getInt(1),
-                            placeholders
-                    );
+            traffic.getExitGroup(group).ifPresent(index -> {
+                if (!index.isEnabled()) {
+                    event.quitMessage(this.fusion.asComponent(player, index.getOutput(), placeholders));
 
                     return;
                 }
 
-                final CommentedConfigurationNode node = config.node("root", "traffic", "quit-message", "output");
+                event.quitMessage(null);
 
-                final String output = node.isList() ? StringUtils.toString(StringUtils.getStringList(node, default_message)) : node.getString(default_message);
+                final TitleConfig titleConfig = index.getTitle();
 
-                event.quitMessage(this.fusion.asComponent(player, output, placeholders));
-
-                return;
-            }
-
-            final CommentedConfigurationNode configuration = config.node("root", "traffic", "quit-message", "groups", group, "title");
-
-            if (config.node("root", "traffic", "quit-message", "title", "toggle").getBoolean(false)) { // the title is sent if the group is found, and the toggle is true.
-                this.platform.sendTitle(
-                        player,
-                        true,
-                        configuration.node("header").getString("Player has quit!"),
-                        configuration.node("footer").getString("{player}"),
-                        configuration.node("delay", "duration").getInt(5),
-                        configuration.node("fade", "in").getInt(1),
-                        configuration.node("fade", "out").getInt(1),
-                        placeholders
-                );
-
-                return;
-            }
-
-            final CommentedConfigurationNode node = config.node("root", "traffic", "quit-message", "groups", group, "output"); // send this if the toggle for title is false.
-
-            final String output = node.isList() ? StringUtils.toString(StringUtils.getStringList(node, default_message)) : node.getString(default_message);
-
-            event.quitMessage(this.fusion.asComponent(player, output, placeholders));
-        }
+                if (titleConfig.isTitleEnabled()) {
+                    this.platform.sendTitle(
+                            player,
+                            true,
+                            titleConfig.getHeader(),
+                            titleConfig.getFooter(),
+                            titleConfig.getDuration(),
+                            titleConfig.getFadeIn(),
+                            titleConfig.getFadeOut(),
+                            placeholders
+                    );
+                }
+            });
+        }*/
     }
 }

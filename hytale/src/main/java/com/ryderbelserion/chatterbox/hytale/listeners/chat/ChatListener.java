@@ -6,15 +6,15 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.ryderbelserion.chatterbox.api.enums.server.ServerState;
 import com.ryderbelserion.chatterbox.common.api.adapters.ServerAdapter;
 import com.ryderbelserion.chatterbox.common.api.discord.DiscordManager;
-import com.ryderbelserion.chatterbox.common.configs.types.discord.DiscordConfig;
-import com.ryderbelserion.chatterbox.common.configs.types.discord.features.alerts.PlayerAlertConfig;
+import com.ryderbelserion.chatterbox.api.configs.types.discord.DiscordConfig;
+import com.ryderbelserion.chatterbox.api.configs.types.discord.features.alerts.PlayerAlertConfig;
 import com.ryderbelserion.chatterbox.common.enums.messages.Messages;
-import com.ryderbelserion.chatterbox.common.configs.ConfigManager;
+import com.ryderbelserion.chatterbox.api.configs.ConfigManager;
 import com.ryderbelserion.chatterbox.hytale.ChatterBox;
 import com.ryderbelserion.chatterbox.hytale.api.ChatterBoxHytale;
 import com.ryderbelserion.chatterbox.hytale.api.registry.HytaleUserRegistry;
 import com.ryderbelserion.chatterbox.common.api.adapters.GroupAdapter;
-import com.ryderbelserion.chatterbox.common.enums.FileKeys;
+import com.ryderbelserion.chatterbox.api.enums.FileKeys;
 import com.ryderbelserion.chatterbox.hytale.api.listeners.EventListener;
 import com.ryderbelserion.chatterbox.hytale.api.registry.adapters.HytaleSenderAdapter;
 import com.ryderbelserion.discord.api.enums.alerts.PlayerAlert;
@@ -80,7 +80,7 @@ public class ChatListener implements EventListener<PlayerChatEvent> {
                 event.setFormatter((_, _) -> this.fusion.asMessage(player, reference.get(), placeholders));
             }
 
-            final DiscordConfig discordConfig = this.configManager.getDiscord();
+            final DiscordConfig discordConfig = this.configManager.getDiscordConfig();
 
             if (discordConfig.isEnabled() && discordConfig.isPlayerAlertsEnabled()) {
                 final PlayerAlertConfig alertConfig = discordConfig.getAlertConfig();

@@ -1,16 +1,20 @@
 package com.ryderbelserion.chatterbox.common.storage;
 
 import com.ryderbelserion.chatterbox.common.ChatterBoxPlugin;
-import com.ryderbelserion.chatterbox.common.configs.ConfigManager;
+import com.ryderbelserion.chatterbox.api.configs.ConfigManager;
+import com.ryderbelserion.chatterbox.api.configs.types.keys.DatabaseKeys;
 import com.ryderbelserion.chatterbox.common.storage.holder.StorageHolder;
+import com.ryderbelserion.chatterbox.common.storage.impl.file.SqliteFactory;
+import com.ryderbelserion.chatterbox.common.storage.impl.sql.types.MariadbFactory;
+import com.ryderbelserion.chatterbox.common.storage.impl.sql.types.PostgresFactory;
 import com.ryderbelserion.fusion.config.properties.PropertyManager;
 import java.util.HashMap;
 import java.util.Map;
 
 public class StorageManager {
 
-    private final ChatterBoxPlugin plugin;
     private final ConfigManager configManager;
+    private final ChatterBoxPlugin plugin;
 
     public StorageManager(final ChatterBoxPlugin plugin) {
         this.plugin = plugin;

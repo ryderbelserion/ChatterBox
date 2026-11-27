@@ -1,7 +1,7 @@
 package com.ryderbelserion.chatterbox.paper.commands;
 
 import com.mojang.brigadier.tree.LiteralCommandNode;
-import com.ryderbelserion.chatterbox.api.enums.Permissions;
+import com.ryderbelserion.chatterbox.api.enums.server.ServerPermissions;
 import com.ryderbelserion.chatterbox.paper.api.ChatterBoxCommand;
 import com.ryderbelserion.fusion.kyori.permissions.PermissionContext;
 import com.ryderbelserion.fusion.paper.builders.commands.context.PaperCommandContext;
@@ -24,7 +24,7 @@ public class BaseCommand extends ChatterBoxCommand {
     @Override
     public @NotNull final List<PermissionContext> getPermissions() {
         return List.of(
-                Permissions.use.getContext(),
+                ServerPermissions.use.getContext(),
 
                 new PermissionContext(
                         "chatterbox.use",

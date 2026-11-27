@@ -8,6 +8,8 @@ root:
   prefix: " <gold>ChatterBox <reset>"
   # The name of the server.
   server-name: "global"
+  # The timezone for the plugin.
+  timezone: "America/New_York"
 
   # Settings related to CompletableFutures
   futures:
@@ -27,7 +29,6 @@ root:
     connection:
       # Define the address and port for the database.
       #  - The standard DB engine port is used by default
-      #    (MySQL: 3306, PostgreSQL: 5432, MongoDB: 27017)
       #  - Specify as host:port if differs
       address: 127.0.0.1
 
@@ -115,105 +116,3 @@ root:
     toggle: false
     # The time to wait in seconds before sending the message of the day.
     delay: 0
-
-  # All options related to join/quit events.
-  traffic:
-    # All settings related to the join message.
-    join-message:
-      # Should we override the join message?
-      toggle: true
-      # Title Settings
-      title:
-        # Should it be a fancy title?
-        toggle: false
-        # The top text
-        header: "Player has joined!"
-        # The bottom text
-        footer: "{player}"
-        # Handles the delays
-        delay:
-          # How long should it show for?
-          duration: 5
-          # Handles the fade out
-          fade:
-            # How long should it take to fade out?
-            out: 1
-            # How long should it take to fade in?
-            in: 1
-      # Available Placeholders: {player}, {prefix}, {suffix}
-      # If use-titles is true, this is the header.
-      output: "<dark_gray>[<green>+</green>]</dark_gray> {player}"
-      # Per group formats (requires LuckPerms as we check the group name)
-      groups:
-        # The name of the group must match the "group" in LuckPerms
-        owner:
-          # Title Settings
-          title:
-            # The top text
-            header: "The owner has joined!"
-            # The bottom text
-            footer: "{player}"
-            # Handles the delays
-            delay:
-              # How long should it show for?
-              duration: 5
-              # Handles the fade out
-              fade:
-                # How long should it take to fade out?
-                out: 1
-                # How long should it take to fade in?
-                in: 1
-          # Available Placeholders: {player}, {prefix}, {suffix}
-          # If use-titles is true, this is the header.
-          output: "<dark_gray>[<yellow>+</yellow>]</dark_gray> {player}"
-          # If use-titles is true, this is the footer.
-          footer: "{player}"
-    # All settings related to the quit message
-    quit-message:
-      # Should we override the quit message?
-      toggle: true
-      # Title Settings
-      title:
-        # Should it be a fancy title?
-        toggle: false
-        # The top text
-        header: "Player has quit!"
-        # The bottom text
-        footer: "{player}"
-        # Handles the delays
-        delay:
-          # How long should it show for?
-          duration: 5
-          # Handles the fade out
-          fade:
-            # How long should it take to fade out?
-            out: 1
-            # How long should it take to fade in?
-            in: 1
-      # Available Placeholders: {player}, {prefix}, {suffix}
-      output: "<dark_gray>[<red>-</red>]</dark_gray> {player}"
-      # Per group formats (requires LuckPerms as we check the group name)
-      groups:
-        # The name of the group must match the "group" in LuckPerms
-        owner:
-          # Title Settings
-          title:
-            # The top text
-            header: "The owner has left!"
-            # The bottom text
-            footer: "{player}"
-            # Handles the delays
-            delay:
-              # How long should it show for?
-              duration: 5
-              # Handles the fade out
-              fade:
-                # How long should it take to fade out?
-                out: 1
-                # How long should it take to fade in?
-                in: 1
-          # Available Placeholders: {player}, {prefix}, {suffix}
-          # If use-titles is true, this is the header.
-          output: "<dark_gray>[<yellow>-</yellow>]</dark_gray> {player}"
-          # If use-titles is true, this is the footer.
-          footer: "{player}"

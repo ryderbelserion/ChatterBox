@@ -9,7 +9,6 @@ plugins {
 }
 
 dependencies {
-    implementation(project(":chatterbox-velocity"))
     implementation(project(":chatterbox-paper"))
 }
 

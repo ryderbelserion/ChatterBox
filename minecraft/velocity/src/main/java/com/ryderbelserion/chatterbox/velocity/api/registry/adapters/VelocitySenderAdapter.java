@@ -2,6 +2,7 @@ package com.ryderbelserion.chatterbox.velocity.api.registry.adapters;
 
 import com.ryderbelserion.chatterbox.common.ChatterBoxPlugin;
 import com.ryderbelserion.chatterbox.common.api.adapters.sender.ISenderAdapter;
+import com.ryderbelserion.chatterbox.common.configs.ConfigManager;
 import com.ryderbelserion.chatterbox.common.enums.FileKeys;
 import com.ryderbelserion.chatterbox.velocity.api.ChatterBoxVelocity;
 import com.ryderbelserion.chatterbox.velocity.api.registry.VelocityUserRegistry;
@@ -28,11 +29,12 @@ public class VelocitySenderAdapter extends ISenderAdapter<Component, CommandSour
 
     private final VelocityUserRegistry userRegistry;
     private final MessageRegistry messageRegistry;
+    private final ConfigManager configManager;
     private final FusionVelocity fusion;
     private final ProxyServer server;
 
     public VelocitySenderAdapter(@NotNull final ChatterBoxVelocity platform) {
-        super();
+        super(platform);
 
         this.userRegistry = platform.getUserRegistry();
 

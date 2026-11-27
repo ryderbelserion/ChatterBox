@@ -7,25 +7,24 @@ import com.hypixel.hytale.server.core.event.events.player.RemovedPlayerFromWorld
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.ryderbelserion.chatterbox.common.api.discord.DiscordManager;
-import com.ryderbelserion.chatterbox.common.configs.types.discord.DiscordConfig;
-import com.ryderbelserion.chatterbox.common.configs.types.discord.features.alerts.PlayerAlertConfig;
-import com.ryderbelserion.chatterbox.common.configs.ConfigManager;
+import com.ryderbelserion.chatterbox.api.configs.types.discord.DiscordConfig;
+import com.ryderbelserion.chatterbox.api.configs.types.discord.features.alerts.PlayerAlertConfig;
+import com.ryderbelserion.chatterbox.api.configs.ConfigManager;
+import com.ryderbelserion.chatterbox.api.configs.types.traffic.TitleConfig;
+import com.ryderbelserion.chatterbox.api.configs.types.traffic.TrafficConfig;
 import com.ryderbelserion.chatterbox.hytale.api.registry.HytaleUserRegistry;
-import com.ryderbelserion.chatterbox.common.enums.FileKeys;
+import com.ryderbelserion.chatterbox.api.enums.FileKeys;
 import com.ryderbelserion.chatterbox.hytale.ChatterBox;
 import com.ryderbelserion.chatterbox.hytale.api.ChatterBoxHytale;
 import com.ryderbelserion.chatterbox.hytale.api.listeners.EventListener;
 import com.ryderbelserion.chatterbox.hytale.api.registry.adapters.HytaleUserAdapter;
 import com.ryderbelserion.discord.api.enums.alerts.PlayerAlert;
-import com.ryderbelserion.fusion.core.utils.StringUtils;
 import com.ryderbelserion.fusion.hytale.FusionHytale;
 import org.spongepowered.configurate.CommentedConfigurationNode;
 import java.util.HashMap;
 import java.util.Map;
 
 public class PostConnectListener implements EventListener<PlayerConnectEvent> {
-
-    private final static String default_message = "<dark_gray>[<green>+</green>]</dark_gray> {player}";
 
     private final ChatterBox instance = ChatterBox.getInstance();
 
@@ -53,7 +52,7 @@ public class PostConnectListener implements EventListener<PlayerConnectEvent> {
 
             this.platform.sendMessageOfTheDay(config, player, placeholders); // send motd
 
-            final DiscordConfig discordConfig = this.configManager.getDiscord();
+            final DiscordConfig discordConfig = this.configManager.getDiscordConfig();
 
             if (discordConfig.isEnabled() && discordConfig.isPlayerAlertsEnabled()) {
                 final PlayerAlertConfig alertConfig = discordConfig.getAlertConfig();
@@ -61,59 +60,35 @@ public class PostConnectListener implements EventListener<PlayerConnectEvent> {
                 alertConfig.sendDiscord(player, this.discordManager.getGuild(), PlayerAlert.JOIN_ALERT, placeholders);
             }
 
-            if (config.node("root", "traffic", "join-message", "toggle").getBoolean(true)) { // module for join messages is enabled.
-                final String group = placeholders.getOrDefault("{group}", "").toLowerCase();
+            final TrafficConfig traffic = this.configManager.getTrafficConfig();
+
+            if (traffic.isJoinModuleEnabled()) {
                 final Universe universe = Universe.get();
 
-                if (group.isBlank() || !config.hasChild("root", "traffic", "join-message", "groups", group, "title")) {  // this is sent if the group is not found.
-                    final CommentedConfigurationNode configuration = config.node("root", "traffic", "join-message", "title");
+                final String group = placeholders.getOrDefault("{group}", "").toLowerCase();
 
-                    if (configuration.node("toggle").getBoolean(false)) {
-                        this.platform.sendTitle(
-                                player,
-                                true,
-                                configuration.node("header").getString("Player has joined!"),
-                                configuration.node("footer").getString("{player}"),
-                                configuration.node("delay", "duration").getInt(5),
-                                configuration.node("fade", "in").getInt(1),
-                                configuration.node("fade", "out").getInt(1),
-                                placeholders
-                        );
+                traffic.getJoinGroup(group).ifPresent(index -> {
+                    if (!index.isEnabled()) {
+                        universe.sendMessage(this.fusion.asMessage(player, index.getOutput(), placeholders));
 
                         return;
                     }
 
-                    final CommentedConfigurationNode node = config.node("root", "traffic", "join-message", "output");
+                    final TitleConfig titleConfig = index.getTitle();
 
-                    final String output = node.isList() ? StringUtils.toString(StringUtils.getStringList(node, default_message)) : node.getString(default_message);
-
-                    universe.sendMessage(this.fusion.asMessage(player, output, placeholders));
-
-                    return;
-                }
-
-                final CommentedConfigurationNode configuration = config.node("root", "traffic", "join-message", "groups", group, "title");
-
-                if (config.node("root", "traffic", "join-message", "title", "toggle").getBoolean(false)) { // the title is sent if the group is found, and the toggle is true.
-                    this.platform.sendTitle(
-                            player,
-                            true,
-                            configuration.node("header").getString("Player has joined!"),
-                            configuration.node("footer").getString("{player}"),
-                            configuration.node("delay", "duration").getInt(5),
-                            configuration.node("fade", "in").getInt(1),
-                            configuration.node("fade", "out").getInt(1),
-                            placeholders
-                    );
-
-                    return;
-                }
-
-                final CommentedConfigurationNode node = config.node("root", "traffic", "join-message", "groups", group, "output"); // send this if the toggle for title is false.
-
-                final String output = node.isList() ? StringUtils.toString(StringUtils.getStringList(node, default_message)) : node.getString(default_message);
-
-                universe.sendMessage(this.fusion.asMessage(player, output, placeholders));
+                    if (titleConfig.isTitleEnabled()) {
+                        this.platform.sendTitle(
+                                player,
+                                true,
+                                titleConfig.getHeader(),
+                                titleConfig.getFooter(),
+                                titleConfig.getDuration(),
+                                titleConfig.getFadeIn(),
+                                titleConfig.getFadeOut(),
+                                placeholders
+                        );
+                    }
+                });
             }
         });
 

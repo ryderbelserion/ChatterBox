@@ -1,103 +1,85 @@
 package com.ryderbelserion.chatterbox.common;
 
-import com.ryderbelserion.chatterbox.api.ChatterBoxProvider;
+import com.ryderbelserion.chatterbox.ChatterBoxProvider;
 import com.ryderbelserion.chatterbox.api.ChatterBox;
-import com.ryderbelserion.chatterbox.api.adapters.IGroupAdapter;
-import com.ryderbelserion.chatterbox.api.enums.Permissions;
-import com.ryderbelserion.chatterbox.api.enums.Platform;
-import com.ryderbelserion.chatterbox.api.user.IUser;
-import com.ryderbelserion.chatterbox.common.api.adapters.ServerAdapter;
-import com.ryderbelserion.chatterbox.common.api.adapters.sender.ISenderAdapter;
-import com.ryderbelserion.chatterbox.common.api.discord.DiscordManager;
-import com.ryderbelserion.chatterbox.common.api.adapters.filter.types.RegexFilterAdapter;
-import com.ryderbelserion.chatterbox.common.api.adapters.filter.types.SimpleFilterAdapter;
-import com.ryderbelserion.chatterbox.common.configs.types.FilterConfig;
-import com.ryderbelserion.chatterbox.common.configs.types.ServerConfig;
-import com.ryderbelserion.chatterbox.common.enums.messages.Messages;
-import com.ryderbelserion.chatterbox.common.groups.LuckPermsSupport;
-import com.ryderbelserion.chatterbox.common.configs.ConfigManager;
-import com.ryderbelserion.chatterbox.common.configs.types.discord.DiscordConfig;
-import com.ryderbelserion.fusion.api.enums.Level;
-import com.ryderbelserion.fusion.api.objects.FusionKey;
-import com.ryderbelserion.fusion.core.api.registry.message.MessageRegistry;
-import com.ryderbelserion.fusion.files.enums.FileType;
+import com.ryderbelserion.chatterbox.api.adapters.AbstractSenderAdapter;
+import com.ryderbelserion.chatterbox.common.adapters.ServerAdapter;
+import com.ryderbelserion.chatterbox.common.discord.DiscordManager;
+import com.ryderbelserion.chatterbox.api.configs.types.keys.DatabaseKeys;
+import com.ryderbelserion.chatterbox.api.configs.types.keys.RootKeys;
+import com.ryderbelserion.chatterbox.api.configs.ConfigManager;
+import com.ryderbelserion.fusion.config.properties.PropertyManager;
 import com.ryderbelserion.fusion.kyori.FusionKyori;
-import com.ryderbelserion.fusion.kyori.api.mods.ModRegistry;
-import org.apache.logging.log4j.core.Logger;
-import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 import org.spongepowered.configurate.CommentedConfigurationNode;
 import java.io.*;
 import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.*;
 import java.util.function.Consumer;
 
-public abstract class ChatterBoxPlugin<S, R> extends ChatterBox<S> {
+@NullMarked
+public abstract class ChatterBoxPlugin<R, S, C, F extends FusionKyori<S>, A extends AbstractSenderAdapter<C, S>> extends ChatterBox<C, S, A> {
 
-    public static final UUID CONSOLE_UUID = new UUID(0, 0);
+    protected final ConfigManager configManager;
 
-    public static final String CONSOLE_NAME = "Console";
+    protected @Nullable DiscordManager discordManager;
+    protected @Nullable ServerAdapter serverAdapter; //todo() replace with database
+    protected @Nullable PropertyManager config;
 
-    protected DiscordManager discordManager;
-    protected ConfigManager configManager;
+    public ChatterBoxPlugin(final F fusion) {
+        super(fusion.getDataPath());
 
-    protected ServerAdapter serverAdapter;
-
-    public ChatterBoxPlugin(@NotNull final FusionKyori fusion) {
-        super(fusion);
+        this.configManager = new ConfigManager(this.path);
     }
 
-    public void broadcast(@NotNull final S sender, @NotNull final String message, @NotNull final Map<String, String> placeholders) {
-
-    }
-
-    public void broadcast(@NotNull final String message, @NotNull final Map<String, String> placeholders) {
+    public void broadcast(final S sender, final String message, final Map<String, String> placeholders) {
 
     }
 
-    public void runTask(@NotNull final Consumer<R> consumer, final long seconds, final long delay) {
+    public void broadcast(final String message, final Map<String, String> placeholders) {
 
     }
 
-    public void runTask(@NotNull final Consumer<R> consumer, final long seconds) {
+    public void runTask(final Consumer<R> consumer, final long seconds, final long delay) {
+
+    }
+
+    public void runTask(final Consumer<R> consumer, final long seconds) {
         runTask(consumer, seconds, 0);
     }
 
-    public void runTask(@NotNull final Consumer<R> consumer) {
+    public void runTask(final Consumer<R> consumer) {
         runTask(consumer, 0, 0);
     }
 
-    public void runDelayedTask(@NotNull final Consumer<R> consumer, final long delay) {
+    public void runDelayedTask(final Consumer<R> consumer, final long delay) {
         runTask(consumer, 0, delay);
     }
 
     public void sendTitle(
-            @NotNull final S sender, final boolean notifyServer,
-            @NotNull final String title, @NotNull final String subtitle, final int duration, final int fadeIn, final int fadeOut,
-            @NotNull final Map<String, String> placeholders
+            final S sender, final boolean notifyServer,
+            final String title, final String subtitle, final int duration, final int fadeIn, final int fadeOut,
+            final Map<String, String> placeholders
     ) {
 
     }
 
-    public void sendMessageOfTheDay(@NotNull final CommentedConfigurationNode config, @NotNull final S sender, @NotNull final Map<String, String> placeholders) {
+    public void sendMessageOfTheDay(final CommentedConfigurationNode config, final S sender, final Map<String, String> placeholders) {
         if (config.node("root", "motd", "toggle").getBoolean(false)) {
             final int delay = config.node("root", "motd", "delay").getInt(0);
 
-            final ISenderAdapter adapter = getSenderAdapter();
+            //final ISenderAdapter adapter = getSenderAdapter();
 
             if (delay > 0) {
-                runDelayedTask(_ -> adapter.sendMessage(sender, Messages.message_of_the_day.getKey(), placeholders), delay);
+                //runDelayedTask(_ -> adapter.sendMessage(sender, Message.message_of_the_day.getKey(), placeholders), delay);
 
                 return;
             }
 
-            adapter.sendMessage(sender, Messages.message_of_the_day.getKey(), placeholders);
+            //adapter.sendMessage(sender, Messages.message_of_the_day.getKey(), placeholders);
         }
     }
-
-    public abstract ISenderAdapter getSenderAdapter();
 
     public abstract int getPlayerCount();
 
@@ -106,10 +88,10 @@ public abstract class ChatterBoxPlugin<S, R> extends ChatterBox<S> {
         ChatterBoxProvider.register(this);
 
         try {
-            Files.createDirectories(this.dataPath);
+            Files.createDirectories(this.path);
         } catch (final IOException ignored) {}
 
-        final Platform platform = getPlatform();
+        /*final ServerPlatform platform = getPlatform();
         final String jarFolder = platform.getJarFolder();
 
         this.fileManager.addFolder(this.dataPath.resolve("discord"), FileType.YAML);
@@ -135,17 +117,17 @@ public abstract class ChatterBoxPlugin<S, R> extends ChatterBox<S> {
                 new LuckPermsSupport(platform)
         ).forEach(mod -> registry.addMod(mod.getKey(), mod));
 
-        this.serverAdapter = new ServerAdapter();
+        this.serverAdapter = new ServerAdapter();*/
     }
 
     @Override
     public void loadMessages() {
-        this.messageRegistry.init(action -> {
+        /*this.messageRegistry.init(action -> {
             final List<Path> paths = this.fileManager.getFilesByPath(this.dataPath.resolve("locale"), List.of(".yml"), 1);
 
             paths.add(this.dataPath.resolve("messages.yml")); // add to list
 
-            final Platform platform = getPlatform();
+            final ServerPlatform platform = getPlatform();
 
             for (final Path path : paths) {
                 this.fileManager.getYamlFile(path).ifPresentOrElse(file -> {
@@ -164,24 +146,23 @@ public abstract class ChatterBoxPlugin<S, R> extends ChatterBox<S> {
                     }
                 }, () -> this.fusion.log(Level.warn, "Path %s not found in cache.".formatted(path)));
             }
-        });
+        });*/
     }
 
     @Override
     public void post() {
-        this.configManager = new ConfigManager();
-        this.configManager.init();
+        /*this.configManager.init();
 
         loadMessages();
 
-        final DiscordConfig discordConfig = this.configManager.getDiscord();
+        final DiscordConfig discordConfig = this.configManager.getDiscordConfig();
 
         if (discordConfig.isEnabled()) {
             this.discordManager = new DiscordManager(this.fusion, this);
             this.discordManager.init();
         }
 
-        final ServerConfig serverConfig = this.configManager.getServer();
+        final ServerConfig serverConfig = this.configManager.getServerConfig();
         final FilterConfig config = serverConfig.getFilterConfig();
 
         if (config.isEnabled()) {
@@ -194,14 +175,14 @@ public abstract class ChatterBoxPlugin<S, R> extends ChatterBox<S> {
             }
         }
 
-        for (final Permissions permission : Permissions.values()) {
+        for (final ServerPermissions permission : ServerPermissions.values()) {
             permission.registerPermission();
-        }
+        }*/
     }
 
     @Override
     public void reload() {
-        this.fileManager.refresh(false).addFolder(this.dataPath.resolve("locale"), FileType.YAML);
+        /*this.fileManager.refresh(false).addFolder(this.dataPath.resolve("locale"), FileType.YAML);
 
         this.fusion.reload();
 
@@ -211,59 +192,58 @@ public abstract class ChatterBoxPlugin<S, R> extends ChatterBox<S> {
 
         if (this.discordManager != null) {
             this.discordManager.init();
-        }
-    }
-
-    @Override
-    public @NonNull final MessageRegistry getMessageRegistry() {
-        return this.messageRegistry;
+        }*/
     }
 
     @Override
     public void shutdown() {
-        if (this.discordManager != null) {
-            this.discordManager.stop();
-        }
+        this.discordManager.stop();
     }
 
     @Override
-    public @NonNull final ServerAdapter getServerAdapter() {
+    public final ServerAdapter getServerAdapter() {
         return this.serverAdapter;
     }
 
-    public @NotNull final Map<String, String> getPlaceholders(@Nullable final IUser user, @NotNull final String playerName) {
+    public final Map<String, String> getPlaceholders(@Nullable final AbstractSenderAdapter<C, S> user, final String playerName) {
         final Map<String, String> placeholders = new HashMap<>();
 
         placeholders.putIfAbsent("{player}", playerName);
 
-        if (user != null) {
-            final IGroupAdapter adapter = user.getGroupAdapter();
+        /*if (user != null) {
+            final AbstractGroupAdapter adapter = user.getGroupAdapter();
 
             final Map<String, String> map = adapter.getPlaceholders();
 
             if (!map.isEmpty()) {
                 placeholders.putAll(map);
             }
-        }
+        }*/
 
         return placeholders;
     }
 
     @Override
+    public final ConfigManager getConfigManager() {
+        return this.configManager;
+    }
+
+    @Override
+    public final String getServerName() {
+        return this.config.getProperty(RootKeys.server_name);
+    }
+
+    @Override
     public final int queryTime() {
-        return this.configManager.queryTime();
+        return this.config.getProperty(DatabaseKeys.query_timeout);
     }
 
     @Override
     public final int timeout() {
-        return this.configManager.timeout();
+        return this.config.getProperty(RootKeys.future_timeout);
     }
 
-    public @NotNull final DiscordManager getDiscordManager() {
+    public final DiscordManager getDiscordManager() {
         return this.discordManager;
-    }
-
-    public @NotNull final ConfigManager getConfigManager() {
-        return this.configManager;
     }
 }

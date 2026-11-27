@@ -1,6 +1,6 @@
 package com.ryderbelserion.chatterbox.paper.listeners.chat.renderers;
 
-import com.ryderbelserion.chatterbox.api.enums.Permissions;
+import com.ryderbelserion.chatterbox.api.enums.server.ServerPermissions;
 import com.ryderbelserion.fusion.paper.FusionPaper;
 import io.papermc.paper.chat.ChatRenderer;
 import net.kyori.adventure.audience.Audience;
@@ -49,42 +49,42 @@ public class ChatRender implements ChatRenderer {
     private @NotNull TagResolver message(@NotNull final Player player, @NotNull final String message) {
         final List<TagResolver> resolvers = new ArrayList<>();
 
-        if (Permissions.standard_colors.hasPermission(player)) {
+        if (ServerPermissions.standard_colors.hasPermission(player)) {
             resolvers.add(StandardTags.color());
         }
 
-        if (Permissions.gradient_colors.hasPermission(player)) {
+        if (ServerPermissions.gradient_colors.hasPermission(player)) {
             resolvers.add(StandardTags.gradient());
         }
 
-        if (Permissions.rainbow_colors.hasPermission(player)) {
+        if (ServerPermissions.rainbow_colors.hasPermission(player)) {
             resolvers.add(StandardTags.rainbow());
         }
 
-        if (Permissions.decoration_font.hasPermission(player)) {
+        if (ServerPermissions.decoration_font.hasPermission(player)) {
             resolvers.add(StandardTags.font());
         }
 
-        if (Permissions.decoration_wildcard.hasPermission(player)) {
+        if (ServerPermissions.decoration_wildcard.hasPermission(player)) {
             resolvers.add(StandardTags.decorations());
         } else {
-            if (Permissions.decoration_bold.hasPermission(player)) {
+            if (ServerPermissions.decoration_bold.hasPermission(player)) {
                 resolvers.add(StandardTags.decorations(TextDecoration.BOLD));
             }
 
-            if (Permissions.decoration_italic.hasPermission(player)) {
+            if (ServerPermissions.decoration_italic.hasPermission(player)) {
                 resolvers.add(StandardTags.decorations(TextDecoration.ITALIC));
             }
 
-            if (Permissions.decoration_underlined.hasPermission(player)) {
+            if (ServerPermissions.decoration_underlined.hasPermission(player)) {
                 resolvers.add(StandardTags.decorations(TextDecoration.UNDERLINED));
             }
 
-            if (Permissions.decoration_strikethrough.hasPermission(player)) {
+            if (ServerPermissions.decoration_strikethrough.hasPermission(player)) {
                 resolvers.add(StandardTags.decorations(TextDecoration.STRIKETHROUGH));
             }
 
-            if (Permissions.decoration_obfuscated.hasPermission(player)) {
+            if (ServerPermissions.decoration_obfuscated.hasPermission(player)) {
                 resolvers.add(StandardTags.decorations(TextDecoration.OBFUSCATED));
             }
         }

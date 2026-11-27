@@ -10,8 +10,6 @@ public abstract class AbstractStorageHolder extends AbstractUserHolder {
 
     public abstract AbstractStorageHolder init();
 
-    public abstract AbstractStorageHolder post();
-
     public abstract AbstractStorageHolder save();
 
     public abstract AbstractStorageHolder stop();

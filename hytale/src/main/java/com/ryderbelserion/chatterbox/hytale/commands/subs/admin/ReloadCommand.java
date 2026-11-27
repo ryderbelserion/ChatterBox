@@ -2,7 +2,7 @@ package com.ryderbelserion.chatterbox.hytale.commands.subs.admin;
 
 import com.hypixel.hytale.server.core.command.system.CommandContext;
 import com.hypixel.hytale.server.core.command.system.basecommands.CommandBase;
-import com.ryderbelserion.chatterbox.api.enums.Permissions;
+import com.ryderbelserion.chatterbox.api.enums.server.ServerPermissions;
 import com.ryderbelserion.chatterbox.common.enums.messages.Messages;
 import com.ryderbelserion.chatterbox.hytale.ChatterBox;
 import com.ryderbelserion.chatterbox.hytale.api.ChatterBoxHytale;
@@ -20,7 +20,7 @@ public class ReloadCommand extends CommandBase {
     public ReloadCommand() {
         super("reload", "Reloads the plugin!", false);
 
-        requirePermission(Permissions.reload.getPermissionNode());
+        requirePermission(ServerPermissions.reload.getPermissionNode());
     }
 
     @Override

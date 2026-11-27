@@ -2,8 +2,8 @@ package com.ryderbelserion.chatterbox.paper.commands.player;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.tree.LiteralCommandNode;
-import com.ryderbelserion.chatterbox.api.enums.Permissions;
-import com.ryderbelserion.chatterbox.common.api.adapters.GroupAdapter;
+import com.ryderbelserion.chatterbox.api.enums.server.ServerPermissions;
+import com.ryderbelserion.chatterbox.common.adapters.GroupAdapter;
 import com.ryderbelserion.chatterbox.common.enums.messages.Messages;
 import com.ryderbelserion.chatterbox.paper.api.ChatterBoxCommand;
 import com.ryderbelserion.fusion.kyori.permissions.PermissionContext;
@@ -56,7 +56,7 @@ public class MotdCommand extends ChatterBoxCommand {
     @Override
     public @NotNull final List<PermissionContext> getPermissions() {
         return List.of(
-                Permissions.motd.getContext(),
+                ServerPermissions.motd.getContext(),
 
                 new PermissionContext(
                         "chatterbox.motd",

@@ -1,10 +1,10 @@
 package com.ryderbelserion.chatterbox.paper.listeners.staff;
 
-import com.ryderbelserion.chatterbox.api.enums.Permissions;
+import com.ryderbelserion.chatterbox.api.enums.server.ServerPermissions;
 import com.ryderbelserion.chatterbox.api.enums.user.UserState;
 import com.ryderbelserion.chatterbox.common.enums.messages.Messages;
 import com.ryderbelserion.chatterbox.paper.ChatterBox;
-import com.ryderbelserion.chatterbox.paper.api.ChatterBoxPaper;
+import com.ryderbelserion.chatterbox.paper.api.ChatterBoxPlatform;
 import com.ryderbelserion.chatterbox.paper.api.registry.PaperUserRegistry;
 import io.papermc.paper.event.player.AsyncChatEvent;
 import org.bukkit.Server;
@@ -18,7 +18,7 @@ public class StaffListener implements Listener {
 
     private final ChatterBox plugin = ChatterBox.getInstance();
 
-    private final ChatterBoxPaper platform = this.plugin.getPlatform();
+    private final ChatterBoxPlatform platform = this.plugin.getPlatform();
 
     private final PaperUserRegistry userRegistry = this.platform.getUserRegistry();
 
@@ -40,7 +40,7 @@ public class StaffListener implements Listener {
                 return;
             }
 
-            if (!Permissions.staff_chat.hasPermission(player)) {
+            if (!ServerPermissions.staff_chat.hasPermission(player)) {
                 origin.removeUserState(UserState.staff_chat);
 
                 Messages.staff_chat_disabled.sendMessage(player);
@@ -58,7 +58,7 @@ public class StaffListener implements Listener {
 
                 if (id.toString().equals(asString)) continue;
 
-                if (!Permissions.staff_chat.hasPermission(target)) continue;
+                if (!ServerPermissions.staff_chat.hasPermission(target)) continue;
 
                 this.userRegistry.getUser(id).ifPresent(_ -> Messages.staff_chat_format.sendMessage(target, Map.of(
                         "{message}", message,
