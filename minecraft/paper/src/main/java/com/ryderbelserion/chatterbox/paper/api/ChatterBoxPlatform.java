@@ -5,6 +5,7 @@ import com.ryderbelserion.chatterbox.api.storage.AbstractStorageHolder;
 import com.ryderbelserion.chatterbox.paper.ChatterBox;
 import com.ryderbelserion.chatterbox.api.enums.server.ServerPlatform;
 import com.ryderbelserion.chatterbox.paper.api.registry.PaperUserRegistry;
+import com.ryderbelserion.chatterbox.paper.api.registry.adapters.PaperUserAdapter;
 import com.ryderbelserion.chatterbox.paper.commands.BaseCommand;
 import com.ryderbelserion.chatterbox.common.ChatterBoxPlugin;
 import com.ryderbelserion.chatterbox.paper.commands.admin.BroadcastCommand;
@@ -25,21 +26,20 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.title.Title;
 import org.bstats.bukkit.Metrics;
 import org.bukkit.Server;
-import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.Plugin;
-import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.function.Consumer;
 
-public class ChatterBoxPlatform extends ChatterBoxPlugin<FoliaScheduler, Audience, Component, FusionPaper> {
+public class ChatterBoxPlatform extends ChatterBoxPlugin<FoliaScheduler, Audience, FusionPaper, PaperUserAdapter> {
 
     private final ChatterBox plugin;
     private final Server server;
 
-    public ChatterBoxPlatform(@NotNull final ChatterBox plugin, @NotNull final FusionPaper fusion) {
+    public ChatterBoxPlatform(@NonNull final ChatterBox plugin, @NonNull final FusionPaper fusion) {
         super(fusion);
 
         this.plugin = plugin;
@@ -91,19 +91,23 @@ public class ChatterBoxPlatform extends ChatterBoxPlugin<FoliaScheduler, Audienc
         return null;
     }
 
+    public @NonNull PaperUserAdapter getSenderAdapter() {
+        return this.userRegistry.getConsole();
+    }
+
     @Override
-    public @NotNull final PaperUserRegistry getUserRegistry() {
+    public @NonNull PaperUserAdapter getSenderAdapter(@NonNull final UUID uuid) {
+        return null;
+    }
+
+    @Override
+    public @NonNull final PaperUserRegistry getUserRegistry() {
         return this.userRegistry;
     }
 
     @Override
-    public @NotNull final ServerPlatform getPlatform() {
+    public @NonNull final ServerPlatform getPlatform() {
         return ServerPlatform.MINECRAFT;
-    }
-
-    @Override
-    public final boolean hasPermission(@NonNull final String permission, @NonNull final CommandSender sender) {
-        return sender.hasPermission(permission);
     }
 
     @Override
@@ -112,7 +116,7 @@ public class ChatterBoxPlatform extends ChatterBoxPlugin<FoliaScheduler, Audienc
     }
 
     @Override
-    public void runTask(@NotNull final Consumer<FoliaScheduler> consumer, final long seconds, final long delay) {
+    public void runTask(@NonNull final Consumer<FoliaScheduler> consumer, final long seconds, final long delay) {
         if (seconds > 0) {
             new FoliaScheduler(this.plugin, Scheduler.global_scheduler) {
                 @Override
@@ -133,21 +137,23 @@ public class ChatterBoxPlatform extends ChatterBoxPlugin<FoliaScheduler, Audienc
     }
 
     @Override
-    public void broadcast(@NotNull final CommandSender sender, @NotNull final String message, @NotNull final Map<String, String> placeholders) {
-        this.server.broadcast(this.fusion.asComponent(sender, message, placeholders));
+    public void broadcast(@NonNull final Audience sender, @NonNull final String message, @NonNull final Map<String, String> placeholders) {
+        final Component component = this.fusion.asComponent(sender, message, placeholders);
+        
+        this.server.broadcast(component);
     }
 
     @Override
-    public void broadcast(@NotNull final String message, @NotNull final Map<String, String> placeholders) {
+    public void broadcast(@NonNull final String message, @NonNull final Map<String, String> placeholders) {
         broadcast(this.server.getConsoleSender(), message, placeholders);
     }
 
     @Override
     public void sendTitle(
-            @NotNull final CommandSender sender,
+            @NonNull final Audience sender,
             final boolean notifyServer,
-            @NotNull final String title, @NotNull final String subtitle, final int duration, final int fadeIn, final int fadeOut,
-            @NotNull final Map<String, String> placeholders
+            @NonNull final String title, @NonNull final String subtitle, final int duration, final int fadeIn, final int fadeOut,
+            @NonNull final Map<String, String> placeholders
     ) {
         this.server.showTitle(Title.title(
                 this.fusion.asComponent(title, placeholders),
@@ -158,7 +164,7 @@ public class ChatterBoxPlatform extends ChatterBoxPlugin<FoliaScheduler, Audienc
         ));
     }
 
-    public @NotNull final Server getServer() {
+    public @NonNull final Server getServer() {
         return this.server;
     }
 }

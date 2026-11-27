@@ -40,7 +40,7 @@ public class ConfigManager {
 
         this.serverConfig = new ServerConfig();
 
-        this.trafficConfig = new TrafficConfig(FileKeys.traffic.getYamlConfig());
+        this.trafficConfig = new TrafficConfig(FileKeys.traffic.getConfig());
     }
 
     public void reload() {
@@ -48,7 +48,7 @@ public class ConfigManager {
 
         this.serverConfig = new ServerConfig();
 
-        this.trafficConfig = new TrafficConfig(FileKeys.traffic.getYamlConfig());
+        this.trafficConfig = new TrafficConfig(FileKeys.traffic.getConfig());
     }
 
     public @NotNull final TrafficConfig getTrafficConfig() {

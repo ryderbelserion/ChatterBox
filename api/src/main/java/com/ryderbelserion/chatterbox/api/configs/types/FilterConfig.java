@@ -1,7 +1,7 @@
 package com.ryderbelserion.chatterbox.api.configs.types;
 
 import com.ryderbelserion.chatterbox.ChatterBoxProvider;
-import com.ryderbelserion.chatterbox.common.ChatterBoxPlugin;
+import com.ryderbelserion.chatterbox.api.ChatterBox;
 import com.ryderbelserion.fusion.api.enums.Level;
 import com.ryderbelserion.fusion.core.utils.StringUtils;
 import com.ryderbelserion.fusion.kyori.FusionKyori;
@@ -13,7 +13,7 @@ import java.util.List;
 
 public class FilterConfig {
 
-    private final ChatterBoxPlugin plugin = (ChatterBoxPlugin) ChatterBoxProvider.getInstance();
+    private final ChatterBox plugin = ChatterBoxProvider.getInstance();
 
     private final FusionKyori fusion = this.plugin.getFusion();
 

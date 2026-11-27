@@ -10,27 +10,31 @@ import com.ryderbelserion.chatterbox.api.configs.types.keys.RootKeys;
 import com.ryderbelserion.chatterbox.api.configs.ConfigManager;
 import com.ryderbelserion.fusion.config.properties.PropertyManager;
 import com.ryderbelserion.fusion.kyori.FusionKyori;
+import net.kyori.adventure.audience.Audience;
+import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.Nullable;
-import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.NonNull;
 import org.spongepowered.configurate.CommentedConfigurationNode;
 import java.io.*;
 import java.nio.file.Files;
 import java.util.*;
 import java.util.function.Consumer;
 
-@NullMarked
-public abstract class ChatterBoxPlugin<R, S, C, F extends FusionKyori<S>, A extends AbstractSenderAdapter<C, S>> extends ChatterBox<C, S, A> {
+public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKyori<S>, A extends AbstractSenderAdapter<Component, S>> extends ChatterBox<Component, S, A, F> {
 
     protected final ConfigManager configManager;
+    protected final F fusion;
 
-    protected @Nullable DiscordManager discordManager;
-    protected @Nullable ServerAdapter serverAdapter; //todo() replace with database
-    protected @Nullable PropertyManager config;
+    protected DiscordManager discordManager;
+    protected ServerAdapter serverAdapter; //todo() replace with database
+    protected PropertyManager config;
 
     public ChatterBoxPlugin(final F fusion) {
         super(fusion.getDataPath());
 
         this.configManager = new ConfigManager(this.path);
+
+        this.fusion = fusion;
     }
 
     public void broadcast(final S sender, final String message, final Map<String, String> placeholders) {
@@ -205,7 +209,7 @@ public abstract class ChatterBoxPlugin<R, S, C, F extends FusionKyori<S>, A exte
         return this.serverAdapter;
     }
 
-    public final Map<String, String> getPlaceholders(@Nullable final AbstractSenderAdapter<C, S> user, final String playerName) {
+    public final Map<String, String> getPlaceholders(@Nullable final AbstractSenderAdapter<Component, S> user, final String playerName) {
         final Map<String, String> placeholders = new HashMap<>();
 
         placeholders.putIfAbsent("{player}", playerName);
@@ -224,12 +228,17 @@ public abstract class ChatterBoxPlugin<R, S, C, F extends FusionKyori<S>, A exte
     }
 
     @Override
-    public final ConfigManager getConfigManager() {
+    public @NonNull final ConfigManager getConfigManager() {
         return this.configManager;
     }
 
     @Override
-    public final String getServerName() {
+    public @NonNull final F getFusion() {
+        return this.fusion;
+    }
+
+    @Override
+    public @NonNull final String getServerName() {
         return this.config.getProperty(RootKeys.server_name);
     }
 
