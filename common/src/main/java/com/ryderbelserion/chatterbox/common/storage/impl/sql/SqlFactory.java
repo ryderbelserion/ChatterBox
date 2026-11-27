@@ -18,8 +18,19 @@ import java.util.concurrent.TimeUnit;
 
 public abstract class SqlFactory extends FlatFactory {
 
-    protected final String create_users_table = "create table if not exists vouchers_players(%s)".formatted("player_uuid varchar(36) primary key"); // stores user data
-    
+    protected final String create_users_table = "create table if not exists chatterbox_players(%s, %s, %s)"
+            .formatted(
+                    "uuid varchar(36) primary key",
+                    "creation_date bigint not null",
+                    "timezone varchar(36) not null"
+            );
+
+    protected final String create_servers_table = "create table if not exists chatterbox_servers(%s, %s)"
+            .formatted(
+                    "server_name varchar(36) primary key",
+                    "is_muted int not null"
+            );
+
     protected HikariDataSource source;
     
     public SqlFactory(final ChatterBoxPlugin plugin, final String impl) {
@@ -41,6 +52,7 @@ public abstract class SqlFactory extends FlatFactory {
                 try (final Statement statement = connection.createStatement()) {
                     statement.setQueryTimeout(queryTimeout());
 
+                    statement.addBatch(this.create_servers_table);
                     statement.addBatch(this.create_users_table);
 
                     statement.executeBatch();

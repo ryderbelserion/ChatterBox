@@ -66,6 +66,7 @@ public final class SqliteFactory extends SqlFactory {
                 try (final Statement statement = connection.createStatement()) {
                     statement.setQueryTimeout(queryTimeout());
 
+                    statement.addBatch(this.create_servers_table);
                     statement.addBatch(this.create_users_table);
 
                     statement.executeBatch();
