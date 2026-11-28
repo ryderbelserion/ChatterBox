@@ -20,7 +20,7 @@ minecraft = "26.3" # https://minecraft.net
 
 ## Other API
 fusion = "4.72.0" # https://github.com/ryderbelserion/Fusion
-laser = "1.3.0" # https://github.com/ryderbelserion/Laser
+laser = "1.4.0" # https://github.com/ryderbelserion/Laser
 
 ## Metrics API
 bstats = "3.2.1" # https://bstats.org/docs
