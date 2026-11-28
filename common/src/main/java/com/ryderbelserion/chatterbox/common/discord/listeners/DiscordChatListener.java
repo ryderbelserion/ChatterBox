@@ -2,10 +2,11 @@ package com.ryderbelserion.chatterbox.common.discord.listeners;
 
 import com.ryderbelserion.chatterbox.api.enums.server.ServerState;
 import com.ryderbelserion.chatterbox.common.ChatterBoxPlugin;
-import com.ryderbelserion.chatterbox.common.adapters.ServerAdapter;
 import com.ryderbelserion.chatterbox.api.configs.types.discord.DiscordConfig;
 import com.ryderbelserion.chatterbox.api.configs.types.discord.features.alerts.PlayerAlertConfig;
 import com.ryderbelserion.chatterbox.api.configs.ConfigManager;
+import com.ryderbelserion.chatterbox.common.adapters.ServerAdapter;
+import com.ryderbelserion.chatterbox.common.storage.holder.StorageHolder;
 import com.ryderbelserion.discord.api.enums.alerts.PlayerAlert;
 import net.dv8tion.jda.api.entities.Member;
 import net.dv8tion.jda.api.entities.Message;
@@ -19,11 +20,13 @@ import java.util.Map;
 public class DiscordChatListener extends ListenerAdapter {
 
     private final ConfigManager configManager;
-    private final ServerAdapter serverAdapter;
+    private final StorageHolder holder;
+    private final String serverName;
 
     public DiscordChatListener(@NonNull final ChatterBoxPlugin instance) {
         this.configManager = instance.getConfigManager();
-        this.serverAdapter = instance.getServerAdapter();
+        this.holder = instance.getStorageHolder();
+        this.serverName = instance.getServerName();
     }
 
     @Override
@@ -50,7 +53,9 @@ public class DiscordChatListener extends ListenerAdapter {
             return;
         }
 
-        if (this.serverAdapter.hasState(ServerState.chat_muted)) {
+        final ServerAdapter adapter = this.holder.getServerData();
+
+        if (adapter.hasState(ServerState.chat_muted)) {
             //todo() send message that chat is muted in-game.
 
             return;

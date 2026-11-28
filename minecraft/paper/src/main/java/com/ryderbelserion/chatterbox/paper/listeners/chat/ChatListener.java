@@ -3,12 +3,12 @@ package com.ryderbelserion.chatterbox.paper.listeners.chat;
 import com.ryderbelserion.chatterbox.api.enums.server.ServerPermissions;
 import com.ryderbelserion.chatterbox.api.enums.server.ServerState;
 import com.ryderbelserion.chatterbox.api.enums.user.UserState;
-import com.ryderbelserion.chatterbox.common.adapters.ServerAdapter;
 import com.ryderbelserion.chatterbox.common.discord.DiscordManager;
 import com.ryderbelserion.chatterbox.api.configs.types.discord.DiscordConfig;
 import com.ryderbelserion.chatterbox.api.configs.types.discord.features.alerts.PlayerAlertConfig;
 import com.ryderbelserion.chatterbox.api.enums.messages.Message;
 import com.ryderbelserion.chatterbox.api.configs.ConfigManager;
+import com.ryderbelserion.chatterbox.common.storage.holder.StorageHolder;
 import com.ryderbelserion.chatterbox.paper.ChatterBox;
 import com.ryderbelserion.chatterbox.paper.api.ChatterBoxPlatform;
 import com.ryderbelserion.chatterbox.paper.api.registry.PaperUserRegistry;
@@ -35,7 +35,7 @@ public class ChatListener implements Listener {
 
     private final ChatterBoxPlatform platform = this.plugin.getPlatform();
 
-    private final ServerAdapter serverAdapter = this.platform.getServerAdapter();
+    private final StorageHolder holder = this.platform.getStorageHolder();
 
     private final PaperUserRegistry userRegistry = this.platform.getUserRegistry();
 
@@ -43,11 +43,13 @@ public class ChatListener implements Listener {
 
     private final ConfigManager configManager = this.platform.getConfigManager();
 
+    private final String serverName = this.platform.getServerName();
+
     @EventHandler(ignoreCancelled = true)
     public void onMuteChat(AsyncChatEvent event) {
         final Player player = event.getPlayer();
 
-        if (this.serverAdapter.hasState(ServerState.chat_muted) && !ServerPermissions.mute_chat_bypass.hasPermission(player)) {
+        if (this.holder.getServerData().hasState(ServerState.chat_muted) && !ServerPermissions.mute_chat_bypass.hasPermission(player)) {
             Message.cannot_speak_while_muted.sendMessage(player);
 
             event.setCancelled(true);
@@ -58,7 +60,7 @@ public class ChatListener implements Listener {
     public void onPlayerChat(AsyncChatEvent event) {
         final Player player = event.getPlayer();
 
-        if (this.serverAdapter.hasState(ServerState.chat_muted) && !ServerPermissions.mute_chat_bypass.hasPermission(player)) {
+        if (this.holder.getServerData().hasState(ServerState.chat_muted) && !ServerPermissions.mute_chat_bypass.hasPermission(player)) {
             return;
         }
 
@@ -107,7 +109,7 @@ public class ChatListener implements Listener {
     public void onDiscordChat(AsyncChatEvent event) {
         final Player player = event.getPlayer();
 
-        if (this.serverAdapter.hasState(ServerState.chat_muted) && !ServerPermissions.mute_chat_bypass.hasPermission(player)) {
+        if (this.holder.getServerData().hasState(ServerState.chat_muted) && !ServerPermissions.mute_chat_bypass.hasPermission(player)) {
             return;
         }
 

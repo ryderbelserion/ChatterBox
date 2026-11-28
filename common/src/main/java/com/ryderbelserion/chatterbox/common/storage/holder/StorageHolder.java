@@ -1,11 +1,14 @@
 package com.ryderbelserion.chatterbox.common.storage.holder;
 
+import com.ryderbelserion.chatterbox.api.enums.ResultKey;
 import com.ryderbelserion.chatterbox.api.storage.AbstractStorageHolder;
+import com.ryderbelserion.chatterbox.common.adapters.ServerAdapter;
 import com.ryderbelserion.chatterbox.common.storage.impl.ConnectionFactory;
 import com.ryderbelserion.fusion.api.exceptions.FusionException;
 import org.jetbrains.annotations.ApiStatus;
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.Optional;
 import java.util.UUID;
 
 public class StorageHolder extends AbstractStorageHolder {
@@ -60,5 +63,30 @@ public class StorageHolder extends AbstractStorageHolder {
     @Override
     public boolean hasUser(final UUID uuid) {
         return false;
+    }
+
+    @Override
+    public Optional<ServerAdapter> getServerData(final String serverName) {
+        return this.factory.getServerData(serverName);
+    }
+
+    @Override
+    public ServerAdapter getServerData() {
+        return this.factory.getServerData();
+    }
+
+    @Override
+    public ResultKey updateServerMuteStatus(final String serverName, final int isMuted) {
+        return this.factory.updateServerMuteStatus(serverName, isMuted);
+    }
+
+    @Override
+    public boolean hasServerData(final String serverName) {
+        return this.factory.hasServerData(serverName);
+    }
+
+    @Override
+    public void addServerData(final String serverName) {
+        this.factory.addServerData(serverName);
     }
 }

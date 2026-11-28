@@ -17,8 +17,8 @@ public class StorageManager {
     private final ChatterBoxPlugin plugin;
 
     public StorageManager(final ChatterBoxPlugin plugin) {
+        this.configManager = plugin.getConfigManager();
         this.plugin = plugin;
-        this.configManager = this.plugin.getConfigManager();
     }
 
     public StorageHolder init() {

@@ -12,6 +12,7 @@ import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NullMarked;
 import java.nio.file.Path;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 
 @NullMarked
@@ -50,8 +51,6 @@ public abstract class ChatterBox<C, S, A extends AbstractSenderAdapter<C, S, F>,
     public abstract A getSenderAdapter(final UUID uuid);
 
     public abstract A getConsoleAdapter();
-
-    public abstract AbstractServerAdapter getServerAdapter();
 
     public abstract boolean hasPermission(final String permission, final S sender);
 

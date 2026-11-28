@@ -1,6 +1,9 @@
 package com.ryderbelserion.chatterbox.common.storage.impl.sql;
 
+import com.ryderbelserion.chatterbox.api.adapters.AbstractServerAdapter;
+import com.ryderbelserion.chatterbox.api.enums.ResultKey;
 import com.ryderbelserion.chatterbox.common.ChatterBoxPlugin;
+import com.ryderbelserion.chatterbox.common.adapters.ServerAdapter;
 import com.ryderbelserion.chatterbox.common.storage.impl.file.FlatFactory;
 import com.ryderbelserion.fusion.api.enums.Level;
 import com.ryderbelserion.fusion.api.exceptions.FusionException;
@@ -12,6 +15,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
@@ -22,13 +26,13 @@ public abstract class SqlFactory extends FlatFactory {
             .formatted(
                     "uuid varchar(36) primary key",
                     "creation_date bigint not null",
-                    "timezone varchar(36) not null"
+                    "timezone varchar(36) not null default 'America/New_York'"
             );
 
     protected final String create_servers_table = "create table if not exists chatterbox_servers(%s, %s)"
             .formatted(
                     "server_name varchar(36) primary key",
-                    "is_muted int not null"
+                    "is_muted int not null default 0" // 0 is false, 1 is true
             );
 
     protected HikariDataSource source;
@@ -86,62 +90,164 @@ public abstract class SqlFactory extends FlatFactory {
     }
 
     @Override
-    public void addUser(final UUID player_uuid) {
-        if (hasUser(player_uuid)) {
+    public void addUser(final UUID uuid) {
+        if (hasUser(uuid)) {
             return;
         }
 
         CompletableFuture.runAsync(() -> {
             try (final Connection connection = this.source.getConnection(); final PreparedStatement statement =
-                    connection.prepareStatement("insert into vouchers_players(player_uuid) values (?)")) {
+                    connection.prepareStatement("insert into chatterbox_players(uuid, creation_date, timezone) values (?, ?, ?)")) {
                 statement.setQueryTimeout(queryTimeout());
 
-                statement.setString(1, player_uuid.toString());
+                statement.setString(1, uuid.toString());
 
                 statement.executeUpdate();
             } catch (final SQLException exception) {
-                this.fusion.log(true, Level.error, "<red>An error has occurred with the reason for data type <green>%s</green>, <gold>%s</gold> while inserting a user using the <gold>uuid %s</gold>!",
-                        this.impl, exception.getMessage(), player_uuid);
+                exception.printStackTrace();
             }
         }).orTimeout(timeout(), TimeUnit.SECONDS);
     }
 
     @Override
-    public void removeUser(final UUID player_uuid) {
-        if (!hasUser(player_uuid)) {
+    public void removeUser(final UUID uuid) {
+        if (!hasUser(uuid)) {
             return;
         }
 
         CompletableFuture.runAsync(() -> {
             try (final Connection connection = this.source.getConnection(); final PreparedStatement statement =
-                    connection.prepareStatement("delete from vouchers_players where player_uuid=?")) {
+                    connection.prepareStatement("delete from chatterbox_players where uuid=?")) {
                 statement.setQueryTimeout(queryTimeout());
 
-                statement.setString(1, player_uuid.toString());
+                statement.setString(1, uuid.toString());
 
                 statement.executeUpdate();
             } catch (final SQLException exception) {
-                this.fusion.log(true, Level.error, "<red>An error has occurred with the reason for data type <green>%s</green>, <gold>%s</gold> while deleting a user using the <gold>uuid %s</gold>!",
-                        this.impl, exception.getMessage(), player_uuid);
+                exception.printStackTrace();
             }
         }).orTimeout(timeout(), TimeUnit.SECONDS);
     }
 
     @Override
-    public boolean hasUser(final UUID player_uuid) {
+    public boolean hasUser(final UUID uuid) {
         return CompletableFuture.supplyAsync(() -> {
             try (final Connection connection = this.source.getConnection(); final PreparedStatement statement =
-                    connection.prepareStatement("select 1 from vouchers_players where player_uuid=? limit 1")) {
+                    connection.prepareStatement("select 1 from chatterbox_players where uuid=? limit 1")) {
                 statement.setQueryTimeout(queryTimeout());
 
-                statement.setString(1, player_uuid.toString());
+                statement.setString(1, uuid.toString());
 
                 try (final ResultSet resultSet = statement.executeQuery()) {
                     return resultSet.next();
                 }
             } catch (final SQLException exception) {
-                this.fusion.log(true, Level.error, "<red>An error has occurred with the reason for data type <green>%s</green>, <gold>%s</gold> while checking if <gold>%s</gold> exists!",
-                        this.impl, exception.getMessage(), player_uuid);
+                exception.printStackTrace();
+            }
+
+            return false;
+        }).completeOnTimeout(false, timeout(), TimeUnit.SECONDS).join();
+    }
+
+    // server data
+    @Override
+    public void addServerData(final String serverName) {
+        CompletableFuture.runAsync(() -> {
+            try (final Connection connection = this.source.getConnection(); final PreparedStatement statement =
+                    connection.prepareStatement("insert into chatterbox_servers(server_name, is_muted) values (?, ?)", Statement.RETURN_GENERATED_KEYS)) {
+                statement.setString(1, serverName);
+                statement.setInt(2, 0);
+
+                statement.executeUpdate();
+
+                try (final ResultSet keys = statement.getGeneratedKeys()) {
+                    if (!keys.next()) {
+                        return;
+                    }
+
+                    final ServerAdapter adapter = new ServerAdapter(serverName, keys.getInt("is_muted"));
+
+                    this.cacheManager.addServerAdapter(serverName, adapter);
+                }
+            } catch (final SQLException exception) {
+                exception.printStackTrace();
+            }
+        });
+    }
+
+    @Override
+    public ResultKey updateServerMuteStatus(final String serverName, final int isMuted) {
+        return CompletableFuture.supplyAsync(() -> {
+            try (final Connection connection = this.source.getConnection(); final PreparedStatement statement = connection.prepareStatement("update chatterbox_servers set is_muted where server_name=?", Statement.RETURN_GENERATED_KEYS)) {
+                statement.setString(1, serverName);
+                statement.setInt(2, 0);
+
+                statement.executeUpdate();
+
+                try (final ResultSet keys = statement.getGeneratedKeys()) {
+                    if (keys.next()) {
+                        final ServerAdapter adapter = new ServerAdapter(serverName, keys.getInt("is_muted"));
+
+                        this.cacheManager.addServerAdapter(serverName, adapter);
+
+                        return ResultKey.success;
+                    }
+
+                    return ResultKey.failure;
+                }
+            } catch (final SQLException exception) {
+                return ResultKey.failure;
+            }
+        }).join();
+    }
+
+    @Override
+    public Optional<ServerAdapter> getServerData(final String serverName) {
+        return Optional.of(this.cacheManager.getServerAdapter(serverName).orElseGet(() -> this.cacheManager.addServerAdapter(serverName, CompletableFuture.supplyAsync(() -> {
+            ServerAdapter adapter = new ServerAdapter(serverName, 0);
+
+            try (final Connection connection = this.source.getConnection(); final PreparedStatement statement =
+                    connection.prepareStatement("select * from chatterbox_servers where server_name=? limit 1")) {
+                statement.setQueryTimeout(queryTimeout());
+
+                statement.setString(1, serverName);
+
+                try (final ResultSet resultSet = statement.executeQuery()) {
+                    adapter = new ServerAdapter(serverName, resultSet.getInt("is_muted"));
+                }
+            } catch (final SQLException exception) {
+                exception.printStackTrace();
+            }
+
+            return adapter;
+        }).join())));
+    }
+
+    @Override
+    public ServerAdapter getServerData() {
+        final String serverName = getServerName();
+
+        return getServerData(serverName).orElse(new ServerAdapter(serverName, 0));
+    }
+
+    @Override
+    public boolean hasServerData(final String serverName) {
+        if (this.cacheManager.hasServerData(serverName)) { // do not query the database, the map persists the entire time the plugin is available as it's a small object to store.
+            return true;
+        }
+
+        return CompletableFuture.supplyAsync(() -> { // query if above is false just in case.
+            try (final Connection connection = this.source.getConnection(); final PreparedStatement statement =
+                    connection.prepareStatement("select 1 from chatterbox_servers where server_name=? limit 1")) {
+                statement.setQueryTimeout(queryTimeout());
+
+                statement.setString(1, serverName);
+
+                try (final ResultSet resultSet = statement.executeQuery()) {
+                    return resultSet.next();
+                }
+            } catch (final SQLException exception) {
+                exception.printStackTrace();
             }
 
             return false;

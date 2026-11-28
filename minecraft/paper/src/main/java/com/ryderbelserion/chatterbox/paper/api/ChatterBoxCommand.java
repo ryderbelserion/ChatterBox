@@ -1,6 +1,6 @@
 package com.ryderbelserion.chatterbox.paper.api;
 
-import com.ryderbelserion.chatterbox.common.adapters.ServerAdapter;
+import com.ryderbelserion.chatterbox.common.storage.holder.StorageHolder;
 import com.ryderbelserion.chatterbox.paper.ChatterBox;
 import com.ryderbelserion.chatterbox.paper.api.registry.PaperUserRegistry;
 import com.ryderbelserion.fusion.paper.FusionPaper;
@@ -13,9 +13,11 @@ public abstract class ChatterBoxCommand extends PaperCommand {
 
     protected final ChatterBoxPlatform platform = this.instance.getPlatform();
 
+    protected final String serverName = this.platform.getServerName();
+
     protected final PaperUserRegistry userRegistry = this.platform.getUserRegistry();
 
-    protected final ServerAdapter serverAdapter = this.platform.getServerAdapter();
+    protected final StorageHolder holder = this.platform.getStorageHolder();
 
     protected final FusionPaper fusion =  this.instance.getFusion();
 

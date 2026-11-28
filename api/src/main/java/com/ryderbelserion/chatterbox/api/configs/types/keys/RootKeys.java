@@ -37,23 +37,31 @@ public class RootKeys implements IPropertyHolder {
     @Comment("The prefix that appears in front of commands!")
     public static final Property<String> command_prefix = newProperty(" <gold>ChatterBox <reset>", "root", "prefix");
 
-    @Comment({
-            "This option will tell the plugin to send all messages as action bars or messages in chat.",
-            "",
-            "send_message -> sends messages in chat.",
-            "send_actionbar -> sends messages in actionbar.",
-            ""
-    })
+    @Comment("""
+            This option will tell the plugin to send all messages as action bars or messages in chat.
+            
+            send_message -> sends messages in chat.
+            send_actionbar -> sends messages in actionbar
+            
+            """)
     public static final EnumProperty<State> message_state = newEnumProperty(State.class, State.send_message, "root", "message-state");
 
-    @Comment("The name of the server.")
+    @Comment("""
+            The name of the server, used for internal identification when running database/cache calls
+            
+            The first thing you should do when you set this plugin up is to change this to the gamemode of your server.
+            
+            If you do not change it and add more servers to your network, there will be database complications.
+            
+            After you change it, you better like it because you are stuck with it.
+            """)
     public static final Property<String> server_name = newProperty("global", "root", "server-name");
 
     @Comment("The timezone for the plugin.")
     public static final Property<String> timezone = newProperty("America/New_York", "root", "timezone");
 
     @Comment("""
-            CrazyVouchers runs certain functions off the main thread using what we call CompletableFutures which is specifically important for Minecraft.
+            ChatterBox runs certain functions off the main thread using what we call CompletableFutures which is specifically important for Minecraft.
             
             By default, every CompletableFuture when running database queries or insertions, it has a default timeout of 10 seconds.
             If you notice any issues, You can increase this value, and by default without this. CompletableFutures do not expire technically, so have fun.

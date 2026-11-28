@@ -1,14 +1,19 @@
 package com.ryderbelserion.chatterbox.api.adapters;
 
 import com.ryderbelserion.chatterbox.api.enums.server.ServerState;
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
-public interface AbstractServerAdapter {
+@NullMarked
+public abstract class AbstractServerAdapter {
 
-    boolean hasState(@NonNull final ServerState state);
+    public abstract boolean hasState(final ServerState state);
 
-    void removeState(@NonNull final ServerState state);
+    public abstract void removeState(final ServerState state);
 
-    void addState(@NonNull final ServerState state);
+    public abstract void addState(final ServerState state);
+
+    public abstract String getServerName();
+
+    public abstract boolean isMuted();
 
 }

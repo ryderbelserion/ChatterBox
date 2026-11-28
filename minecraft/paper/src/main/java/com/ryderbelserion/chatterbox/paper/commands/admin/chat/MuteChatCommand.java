@@ -2,9 +2,10 @@ package com.ryderbelserion.chatterbox.paper.commands.admin.chat;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.tree.LiteralCommandNode;
+import com.ryderbelserion.chatterbox.api.enums.ResultKey;
 import com.ryderbelserion.chatterbox.api.enums.server.ServerPermissions;
-import com.ryderbelserion.chatterbox.api.enums.server.ServerState;
 import com.ryderbelserion.chatterbox.api.enums.messages.Message;
+import com.ryderbelserion.chatterbox.common.adapters.ServerAdapter;
 import com.ryderbelserion.chatterbox.paper.api.ChatterBoxCommand;
 import com.ryderbelserion.fusion.kyori.permissions.PermissionContext;
 import com.ryderbelserion.fusion.paper.builders.commands.context.PaperCommandContext;
@@ -21,19 +22,20 @@ public class MuteChatCommand extends ChatterBoxCommand {
     public void run(@NonNull final PaperCommandContext context) {
         final CommandSender sender = context.getSender();
 
-        final boolean isMuted = this.serverAdapter.hasState(ServerState.chat_muted);
+        final ServerAdapter adapter = this.holder.getServerData();
 
-        if (isMuted) {
-            this.serverAdapter.removeState(ServerState.chat_muted);
-        } else {
-            this.serverAdapter.addState(ServerState.chat_muted);
+        final boolean isMuted = adapter.isMuted();
+
+        final ResultKey result = this.holder.updateServerMuteStatus(this.serverName, isMuted ? 0 : 1);
+
+        if (result.equals(ResultKey.success)) {
+            final Message broadcast = isMuted ? Message.server_unmuted_broadcast : Message.server_muted_broadcast;
+            final Message message = isMuted ? Message.server_unmuted_sender : Message.server_muted_sender;
+
+            broadcast.broadcast(sender, Map.of("{player}", sender.getName()));
+
+            message.sendMessage(sender);
         }
-
-        final Message broadcast = isMuted ? Message.server_unmuted_broadcast : Message.server_muted_broadcast;
-        final Message message = isMuted ? Message.server_unmuted_sender : Message.server_muted_sender;
-
-        broadcast.broadcast(sender, Map.of("{player}", sender.getName()));
-        message.sendMessage(sender);
     }
 
     @Override

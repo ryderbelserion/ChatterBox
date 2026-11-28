@@ -6,12 +6,13 @@ import com.ryderbelserion.chatterbox.api.adapters.AbstractGroupAdapter;
 import com.ryderbelserion.chatterbox.api.adapters.AbstractSenderAdapter;
 import com.ryderbelserion.chatterbox.api.enums.messages.Message;
 import com.ryderbelserion.chatterbox.api.enums.server.ServerPlatform;
-import com.ryderbelserion.chatterbox.common.adapters.ServerAdapter;
 import com.ryderbelserion.chatterbox.common.discord.DiscordManager;
 import com.ryderbelserion.chatterbox.api.configs.types.keys.DatabaseKeys;
 import com.ryderbelserion.chatterbox.api.configs.types.keys.RootKeys;
 import com.ryderbelserion.chatterbox.api.configs.ConfigManager;
+import com.ryderbelserion.chatterbox.common.groups.LuckPermsSupport;
 import com.ryderbelserion.chatterbox.common.storage.StorageManager;
+import com.ryderbelserion.chatterbox.common.storage.cache.CacheManager;
 import com.ryderbelserion.chatterbox.common.storage.holder.StorageHolder;
 import com.ryderbelserion.fusion.api.enums.Level;
 import com.ryderbelserion.fusion.api.objects.FusionKey;
@@ -20,6 +21,7 @@ import com.ryderbelserion.fusion.core.api.registry.message.MessageRegistry;
 import com.ryderbelserion.fusion.files.FileManager;
 import com.ryderbelserion.fusion.files.enums.FileType;
 import com.ryderbelserion.fusion.kyori.FusionKyori;
+import com.ryderbelserion.fusion.kyori.api.mods.ModRegistry;
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.Nullable;
@@ -36,13 +38,13 @@ public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKy
     protected final MessageRegistry messageRegistry;
     protected final ConfigManager configManager;
     protected final FileManager fileManager;
+    protected final ModRegistry modRegistry;
     protected final F fusion;
 
     protected DiscordManager discordManager;
-    protected ServerAdapter serverAdapter; //todo() replace with database
     protected PropertyManager config;
 
-    protected StorageManager storageManager;
+    protected CacheManager cacheManager;
     protected StorageHolder holder;
 
     public ChatterBoxPlugin(final F fusion) {
@@ -53,6 +55,7 @@ public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKy
         this.fusion = fusion;
         this.messageRegistry = this.fusion.getMessageRegistry();
         this.fileManager = this.fusion.getFileManager();
+        this.modRegistry = this.fusion.getModRegistry();
     }
 
     public void runTask(final Consumer<R> consumer, final long seconds, final long delay) {
@@ -103,14 +106,14 @@ public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKy
             Files.createDirectories(this.path);
         } catch (final IOException ignored) {}
 
-        /*final ServerPlatform platform = getPlatform();
+        final ServerPlatform platform = getPlatform();
+
         final String jarFolder = platform.getJarFolder();
 
-        this.fileManager.addFolder(this.dataPath.resolve("discord"), FileType.YAML);
-
-        this.fileManager.addFile(this.dataPath.resolve("server.json"), FileType.JSON);
-
-        this.fileManager.addFolder(this.dataPath.resolve("locale"), jarFolder, FileType.YAML);
+        this.fileManager
+                .addFile(this.path.resolve("server.json"), FileType.JSON)
+                .addFolder(this.path.resolve("discord"), FileType.YAML)
+                .addFolder(this.path.resolve("locale"), jarFolder, FileType.YAML);
 
         final List<String> files = new ArrayList<>(List.of(
                 "messages.yml",
@@ -121,18 +124,14 @@ public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKy
             case HYTALE, MINECRAFT -> files.add("chat.yml");
         }
 
-        files.forEach(file -> this.fileManager.addFile(this.dataPath.resolve(file), jarFolder, FileType.YAML));
-
-        final ModRegistry registry = this.fusion.getModRegistry();
+        files.forEach(file -> this.fileManager.addFile(this.path.resolve(file), jarFolder, FileType.YAML));
 
         List.of(
                 new LuckPermsSupport(platform)
-        ).forEach(mod -> registry.addMod(mod.getKey(), mod));
+        ).forEach(mod -> this.modRegistry.addMod(mod.getKey(), mod));
 
-        this.serverAdapter = new ServerAdapter();*/
-
-        this.storageManager = new StorageManager(this);
-        this.holder = this.storageManager.init();
+        this.cacheManager = new CacheManager(); // quick read cache for common values.
+        this.holder = new StorageManager(this).init();
     }
 
     @Override
@@ -214,11 +213,6 @@ public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKy
     }
 
     @Override
-    public @NonNull final ServerAdapter getServerAdapter() {
-        return this.serverAdapter;
-    }
-
-    @Override
     public @NonNull final ConfigManager getConfigManager() {
         return this.configManager;
     }
@@ -268,5 +262,9 @@ public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKy
 
     public final DiscordManager getDiscordManager() {
         return this.discordManager;
+    }
+
+    public final CacheManager getCacheManager() {
+        return this.cacheManager;
     }
 }

@@ -10,7 +10,6 @@ import net.dv8tion.jda.api.entities.Guild;
 import net.dv8tion.jda.api.requests.GatewayIntent;
 import net.dv8tion.jda.api.utils.cache.CacheFlag;
 import org.jspecify.annotations.NonNull;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -19,6 +18,7 @@ import java.util.List;
 public abstract class DiscordPlugin {
 
     protected final FusionCore fusion;
+    protected final Path dataPath;
     protected final JDA jda;
 
     public DiscordPlugin(
@@ -30,6 +30,7 @@ public abstract class DiscordPlugin {
             @NonNull final String token
     ) {
         this.fusion = fusion;
+        this.dataPath = this.fusion.getDataPath();
 
         this.jda = JDABuilder.createDefault(token, intents)
                 .enableCache(flags)
@@ -68,7 +69,7 @@ public abstract class DiscordPlugin {
     }
 
     public @NonNull final Path getDirectory() {
-        return this.fusion.getDataPath().resolve("discord");
+        return this.dataPath.resolve("discord");
     }
 
     public void init() {

@@ -2,26 +2,45 @@ package com.ryderbelserion.chatterbox.common.adapters;
 
 import com.ryderbelserion.chatterbox.api.adapters.AbstractServerAdapter;
 import com.ryderbelserion.chatterbox.api.enums.server.ServerState;
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ServerAdapter implements AbstractServerAdapter {
+@NullMarked
+public final class ServerAdapter extends AbstractServerAdapter {
 
-    private final List<ServerState> states = new ArrayList<>();
+    private final List<ServerState> states = new ArrayList<>(ServerState.values().length);
+
+    private final String serverName;
+    private final int isMuted;
+
+    public ServerAdapter(final String serverName, final int isMuted) {
+        this.serverName = serverName;
+        this.isMuted = isMuted;
+    }
 
     @Override
-    public boolean hasState(@NonNull final ServerState state) {
+    public boolean hasState(final ServerState state) {
         return this.states.contains(state);
     }
 
     @Override
-    public void removeState(@NonNull final ServerState state) {
+    public void removeState(final ServerState state) {
         this.states.remove(state);
     }
 
     @Override
-    public void addState(@NonNull final ServerState state) {
+    public void addState(final ServerState state) {
         this.states.add(state);
+    }
+
+    @Override
+    public String getServerName() { // good for placeholders.
+        return this.serverName;
+    }
+
+    @Override
+    public boolean isMuted() { // 1 is muted, 0 is not.
+        return this.isMuted == 1;
     }
 }
