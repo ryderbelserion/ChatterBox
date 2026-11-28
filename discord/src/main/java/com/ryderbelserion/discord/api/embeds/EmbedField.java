@@ -16,7 +16,7 @@ public class EmbedField {
         this.builder.addField(title, body, inline);
     }
 
-    public void field(@NonNull final MessageEmbed.Field field, final boolean inline) {
+    public void field(final MessageEmbed.@NonNull Field field, final boolean inline) {
         final String name = field.getName();
         final String value = field.getValue();
 

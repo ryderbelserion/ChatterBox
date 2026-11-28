@@ -2,9 +2,9 @@ package com.ryderbelserion.chatterbox.velocity.commands.player;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.tree.LiteralCommandNode;
-import com.ryderbelserion.chatterbox.api.enums.Permissions;
 import com.ryderbelserion.chatterbox.api.enums.FileKeys;
 import com.ryderbelserion.chatterbox.api.enums.messages.Message;
+import com.ryderbelserion.chatterbox.api.enums.server.ServerPermissions;
 import com.ryderbelserion.chatterbox.velocity.api.ChatterBoxCommand;
 import com.ryderbelserion.fusion.velocity.commands.context.VelocityCommandContext;
 import com.ryderbelserion.fusion.kyori.permissions.PermissionContext;
@@ -95,7 +95,7 @@ public class HubCommand extends ChatterBoxCommand {
     @Override
     public @NonNull final List<PermissionContext> getPermissions() {
         return List.of(
-                Permissions.hub.getContext(),
+                ServerPermissions.hub.getContext(),
 
                 new PermissionContext(
                         "chatterbox.hub",

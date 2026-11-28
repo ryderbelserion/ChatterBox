@@ -142,19 +142,20 @@ public enum Message {
         this(id, List.of(defaultComment), defaultValue, List.of(), path);
     }
 
-    public void addVelocityKey(final MessageRegistry registry, final YamlCustomFile customFile, final CommentedConfigurationNode configuration, final FusionKey id) {
+    public void addVelocityKey(final MessageRegistry registry, final YamlCustomFile customFile, final FusionKey id) {
         if (!this.platforms.contains(ServerPlatform.VELOCITY)) return;
 
-        addKey(registry, customFile, configuration, id);
+        addKey(registry, customFile, id);
     }
 
-    public void addMinecraftKey(final MessageRegistry registry, final YamlCustomFile customFile, final CommentedConfigurationNode configuration, final FusionKey id) {
+    public void addMinecraftKey(final MessageRegistry registry, final YamlCustomFile customFile, final FusionKey id) {
         if (this.platforms.contains(ServerPlatform.VELOCITY)) return;
 
-        addKey(registry, customFile, configuration, id);
+        addKey(registry, customFile, id);
     }
 
-    public void addKey(final MessageRegistry registry, final YamlCustomFile customFile, final CommentedConfigurationNode configuration, final FusionKey id) {
+    public void addKey(final MessageRegistry registry, final YamlCustomFile customFile, final FusionKey id) {
+        final CommentedConfigurationNode configuration = customFile.getConfig();
         final YamlMessageAdapter adapter = new YamlMessageAdapter(configuration, this.defaultValue, this.path);
 
         if (!configuration.hasChild(this.path)) {
@@ -219,6 +220,10 @@ public enum Message {
         sendMessage(audience, Map.of());
     }
 
+    public void broadcast(final Audience audience, final Map<String, String> placeholders) {
+        this.platform.broadcast(getComponent(audience));
+    }
+
     public String getMessage(final Audience audience, final Map<String, String> placeholders) {
         return this.platform.getSenderAdapter(audience.getOrDefault(Identity.UUID, ChatterBox.CONSOLE_UUID)).getMessage(this.id, placeholders);
     }
@@ -229,6 +234,10 @@ public enum Message {
 
     public String getMessage(final Audience audience) {
         return this.platform.getSenderAdapter(audience.getOrDefault(Identity.UUID, ChatterBox.CONSOLE_UUID)).getMessage(this.id);
+    }
+
+    public Object getComponent(final Audience audience) {
+        return this.platform.getSenderAdapter(audience.getOrDefault(Identity.UUID, ChatterBox.CONSOLE_UUID)).getComponent(this.id);
     }
 
     public String getMessage() {

@@ -5,7 +5,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.tree.LiteralCommandNode;
-import com.ryderbelserion.chatterbox.api.enums.Permissions;
+import com.ryderbelserion.chatterbox.api.enums.server.ServerPermissions;
 import com.ryderbelserion.chatterbox.common.ChatterBoxPlugin;
 import com.ryderbelserion.chatterbox.api.enums.messages.Message;
 import com.ryderbelserion.chatterbox.velocity.api.ChatterBoxCommand;
@@ -62,7 +62,7 @@ public class StaffChatCommand extends ChatterBoxCommand {
 
                 if (id.toString().equals(asString)) continue;
 
-                if (!Permissions.staff_chat.hasPermission(target)) continue;
+                if (!ServerPermissions.staff_chat.hasPermission(target)) continue;
 
                 Message.staff_chat_format.sendMessage(target, placeholders);
             }
@@ -90,7 +90,7 @@ public class StaffChatCommand extends ChatterBoxCommand {
 
     @Override
     public @NonNull final List<PermissionContext> getPermissions() {
-        return List.of(Permissions.staff_chat.getContext());
+        return List.of(ServerPermissions.staff_chat.getContext());
     }
 
     @Override

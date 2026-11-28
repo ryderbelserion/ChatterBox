@@ -6,7 +6,6 @@ import com.ryderbelserion.chatterbox.velocity.api.registry.VelocityUserRegistry;
 import com.velocitypowered.api.event.Subscribe;
 import com.velocitypowered.api.event.connection.DisconnectEvent;
 import com.velocitypowered.api.event.player.ServerPostConnectEvent;
-import com.velocitypowered.api.proxy.Player;
 
 public class TrafficListener {
 
@@ -18,15 +17,11 @@ public class TrafficListener {
 
     @Subscribe
     public void onPlayerJoin(ServerPostConnectEvent event) {
-        final Player player = event.getPlayer();
-
-        this.userRegistry.addUser(player);
+        this.userRegistry.addUser(event.getPlayer());
     }
 
     @Subscribe
     public void onPlayerQuit(DisconnectEvent event) {
-        final Player player = event.getPlayer();
-
-        this.userRegistry.removeUser(player.getUniqueId());
+        this.userRegistry.removeUser(event.getPlayer().getUniqueId());
     }
 }

@@ -10,6 +10,7 @@ import com.ryderbelserion.fusion.api.objects.FusionKey;
 import com.ryderbelserion.fusion.config.properties.PropertyManager;
 import com.ryderbelserion.fusion.core.api.registry.message.MessageRegistry;
 import com.ryderbelserion.fusion.kyori.FusionKyori;
+import com.ryderbelserion.fusion.kyori.api.mods.ModRegistry;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NonNull;
 import java.util.ArrayList;
@@ -24,6 +25,8 @@ public abstract class AbstractSenderAdapter<C, S, F extends FusionKyori<S>> {
 
     protected final MessageRegistry registry = this.fusion.getMessageRegistry();
 
+    protected final ModRegistry modRegistry = this.fusion.getModRegistry();
+
     protected final ChatterBox<C, S, AbstractSenderAdapter<C, S, F>, F> instance = ChatterBoxProvider.getInstance();
 
     protected final ConfigManager configManager = this.instance.getConfigManager();
@@ -36,13 +39,21 @@ public abstract class AbstractSenderAdapter<C, S, F extends FusionKyori<S>> {
 
     protected final S sender;
 
+    protected FusionKey locale;
+    protected String name;
+    protected UUID uuid;
+
     public AbstractSenderAdapter(@NonNull final S sender) {
         this.sender = sender;
     }
 
-    public abstract UUID getUniqueId();
+    public UUID getUniqueId() {
+        return this.uuid;
+    }
 
-    public abstract String getName();
+    public String getName() {
+        return this.name;
+    }
 
     public abstract void sendActionBar(@NonNull final FusionKey id, @NonNull final Map<String, String> placeholders);
 
@@ -80,6 +91,8 @@ public abstract class AbstractSenderAdapter<C, S, F extends FusionKyori<S>> {
         return this.states.contains(state);
     }
 
+    public abstract AbstractGroupAdapter getGroupAdapter();
+
     public AbstractSenderAdapter<C, S, F> init() {
         final UUID uuid = this.getUniqueId();
 
@@ -96,10 +109,23 @@ public abstract class AbstractSenderAdapter<C, S, F extends FusionKyori<S>> {
 
     public abstract boolean isConsole();
 
-    public abstract FusionKey getLocaleKey();
+    public @NonNull final FusionKey getLocaleKey() {
+        return isConsole() ? ChatterBox.default_locale : this.locale;
+    }
 
     @ApiStatus.Internal
-    public abstract void setLocale(final String locale);
+    public void setLocale(@NonNull final String locale) {
+        final String[] splitter = locale.contains("-") ? locale.split("-") : locale.split("_");
+
+        final String language = splitter[0];
+        final String country = splitter[1];
+
+        final String value = "%s_%s.yml".formatted(language, country).toLowerCase();
+
+        if (!value.equalsIgnoreCase("en_us.yml")) {
+            this.locale = FusionKey.key(ChatterBox.namespace, value);
+        }
+    }
 
     public String getLocale() {
         return getLocaleKey().asString();

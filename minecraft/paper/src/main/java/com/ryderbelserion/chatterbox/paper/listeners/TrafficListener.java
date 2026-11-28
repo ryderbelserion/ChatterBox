@@ -1,16 +1,26 @@
 package com.ryderbelserion.chatterbox.paper.listeners;
 
+import com.ryderbelserion.chatterbox.api.configs.types.discord.DiscordConfig;
+import com.ryderbelserion.chatterbox.api.configs.types.discord.features.alerts.PlayerAlertConfig;
+import com.ryderbelserion.chatterbox.api.configs.types.traffic.TitleConfig;
+import com.ryderbelserion.chatterbox.api.configs.types.traffic.TrafficConfig;
+import com.ryderbelserion.chatterbox.api.enums.FileKeys;
 import com.ryderbelserion.chatterbox.common.discord.DiscordManager;
 import com.ryderbelserion.chatterbox.api.configs.ConfigManager;
 import com.ryderbelserion.chatterbox.paper.ChatterBox;
 import com.ryderbelserion.chatterbox.paper.api.ChatterBoxPlatform;
 import com.ryderbelserion.chatterbox.paper.api.registry.PaperUserRegistry;
+import com.ryderbelserion.chatterbox.paper.api.registry.adapters.PaperUserAdapter;
+import com.ryderbelserion.discord.api.enums.alerts.PlayerAlert;
 import com.ryderbelserion.fusion.paper.FusionPaper;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.spongepowered.configurate.CommentedConfigurationNode;
+import java.util.HashMap;
+import java.util.Map;
 
 public class TrafficListener implements Listener {
 
@@ -28,12 +38,12 @@ public class TrafficListener implements Listener {
 
     @EventHandler
     public void onPlayerJoin(final PlayerJoinEvent event) {
-        /*final Player player = event.getPlayer();
+        final Player player = event.getPlayer();
 
         final PaperUserAdapter user = this.userRegistry.addUser(player);
         final DiscordConfig discordConfig = this.configManager.getDiscordConfig();
 
-        final Map<String, String> placeholders = new HashMap<>(this.platform.getPlaceholders(user, user.getUsername()));
+        final Map<String, String> placeholders = new HashMap<>(this.platform.getPlaceholders(user, user.getName()));
 
         if (discordConfig.isEnabled() && discordConfig.isPlayerAlertsEnabled()) {
             final PlayerAlertConfig alertConfig = discordConfig.getAlertConfig();
@@ -74,16 +84,16 @@ public class TrafficListener implements Listener {
                     );
                 }
             });
-        }*/
+        }
     }
 
     @EventHandler
     public void onPlayerQuit(final PlayerQuitEvent event) {
         final Player player = event.getPlayer();
 
-        /*final PaperUserAdapter user = this.userRegistry.removeUser(player.getUniqueId());
+        final PaperUserAdapter user = this.userRegistry.removeUser(player.getUniqueId());
 
-        final Map<String, String> placeholders = new HashMap<>(this.platform.getPlaceholders(user, user.getUsername()));
+        final Map<String, String> placeholders = new HashMap<>(this.platform.getPlaceholders(user, user.getName()));
 
         final DiscordConfig discordConfig = this.configManager.getDiscordConfig();
 
@@ -122,6 +132,6 @@ public class TrafficListener implements Listener {
                     );
                 }
             });
-        }*/
+        }
     }
 }

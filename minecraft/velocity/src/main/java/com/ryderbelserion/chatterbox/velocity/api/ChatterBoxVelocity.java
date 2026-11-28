@@ -1,11 +1,11 @@
 package com.ryderbelserion.chatterbox.velocity.api;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import com.ryderbelserion.chatterbox.api.enums.Platform;
+import com.ryderbelserion.chatterbox.api.enums.server.ServerPlatform;
 import com.ryderbelserion.chatterbox.common.ChatterBoxPlugin;
 import com.ryderbelserion.chatterbox.velocity.ChatterBox;
 import com.ryderbelserion.chatterbox.velocity.api.registry.VelocityUserRegistry;
-import com.ryderbelserion.chatterbox.velocity.api.registry.adapters.VelocitySenderAdapter;
+import com.ryderbelserion.chatterbox.velocity.api.registry.adapters.VelocityUserAdapter;
 import com.ryderbelserion.chatterbox.velocity.commands.BaseCommand;
 import com.ryderbelserion.chatterbox.velocity.commands.admin.BroadcastCommand;
 import com.ryderbelserion.chatterbox.velocity.commands.admin.ReloadCommand;
@@ -13,16 +13,19 @@ import com.ryderbelserion.chatterbox.velocity.commands.admin.staff.StaffChatComm
 import com.ryderbelserion.chatterbox.velocity.commands.player.HubCommand;
 import com.ryderbelserion.fusion.velocity.FusionVelocity;
 import com.velocitypowered.api.command.*;
+import com.velocitypowered.api.proxy.ConsoleCommandSource;
+import com.velocitypowered.api.proxy.Player;
 import com.velocitypowered.api.proxy.ProxyServer;
 import com.velocitypowered.api.scheduler.ScheduledTask;
 import com.velocitypowered.api.scheduler.Scheduler;
+import net.kyori.adventure.audience.Audience;
 import org.jspecify.annotations.NonNull;
 import java.util.List;
-import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 
-public class ChatterBoxVelocity extends ChatterBoxPlugin<CommandSource, ScheduledTask> {
+public class ChatterBoxVelocity extends ChatterBoxPlugin<ScheduledTask, Audience, FusionVelocity, VelocityUserAdapter> {
 
     private final ChatterBox instance;
     private final ProxyServer server;
@@ -34,7 +37,6 @@ public class ChatterBoxVelocity extends ChatterBoxPlugin<CommandSource, Schedule
         this.server = this.instance.getServer();
     }
 
-    private VelocitySenderAdapter userAdapter;
     private VelocityUserRegistry userRegistry;
 
     @Override
@@ -43,8 +45,6 @@ public class ChatterBoxVelocity extends ChatterBoxPlugin<CommandSource, Schedule
 
         this.userRegistry = new VelocityUserRegistry();
         this.userRegistry.init();
-
-        this.userAdapter = new VelocitySenderAdapter(this);
 
         post();
     }
@@ -81,23 +81,32 @@ public class ChatterBoxVelocity extends ChatterBoxPlugin<CommandSource, Schedule
     }
 
     @Override
-    public @NonNull final VelocitySenderAdapter getSenderAdapter() {
-        return this.userAdapter;
-    }
-
-    @Override
     public @NonNull final VelocityUserRegistry getUserRegistry() {
         return this.userRegistry;
     }
 
     @Override
-    public @NonNull final Platform getPlatform() {
-        return Platform.VELOCITY;
+    public @NonNull final VelocityUserAdapter getSenderAdapter(@NonNull final UUID uuid) {
+        return this.userRegistry.getUser(uuid).orElse(getConsoleAdapter());
     }
 
     @Override
-    public final boolean hasPermission(@NonNull final String permission, @NonNull final CommandSource sender) {
-        return sender.hasPermission(permission);
+    public @NonNull final VelocityUserAdapter getConsoleAdapter() {
+        return this.userRegistry.getConsole();
+    }
+
+    @Override
+    public @NonNull final ServerPlatform getPlatform() {
+        return ServerPlatform.VELOCITY;
+    }
+
+    @Override
+    public final boolean hasPermission(@NonNull final String permission, @NonNull final Audience sender) {
+        if (sender instanceof Player player) {
+            return player.hasPermission(permission);
+        }
+
+        return sender instanceof ConsoleCommandSource;
     }
 
     @Override
@@ -123,15 +132,6 @@ public class ChatterBoxVelocity extends ChatterBoxPlugin<CommandSource, Schedule
         }
 
         builder.schedule();
-    }
-
-    @Override
-    public void sendTitle(
-            final @NonNull CommandSource sender, final boolean notifyServer,
-            final @NonNull String title, final @NonNull String subtitle, final int duration, final int fadeIn, final int fadeOut,
-            final @NonNull Map<String, String> placeholders
-    ) {
-        super.sendTitle(sender, notifyServer, title, subtitle, duration, fadeIn, fadeOut, placeholders);
     }
 
     public @NonNull final ProxyServer getServer() {

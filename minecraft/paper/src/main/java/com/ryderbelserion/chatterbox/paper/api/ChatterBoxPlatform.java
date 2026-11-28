@@ -1,7 +1,6 @@
 package com.ryderbelserion.chatterbox.paper.api;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import com.ryderbelserion.chatterbox.api.storage.AbstractStorageHolder;
 import com.ryderbelserion.chatterbox.paper.ChatterBox;
 import com.ryderbelserion.chatterbox.api.enums.server.ServerPlatform;
 import com.ryderbelserion.chatterbox.paper.api.registry.PaperUserRegistry;
@@ -26,6 +25,8 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.title.Title;
 import org.bstats.bukkit.Metrics;
 import org.bukkit.Server;
+import org.bukkit.command.ConsoleCommandSender;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import org.jspecify.annotations.NonNull;
 import java.time.Duration;
@@ -87,17 +88,22 @@ public class ChatterBoxPlatform extends ChatterBoxPlugin<FoliaScheduler, Audienc
     }
 
     @Override
-    public @NonNull AbstractStorageHolder getStorageHolder() {
-        return null;
+    public @NonNull PaperUserAdapter getSenderAdapter(@NonNull final UUID uuid) {
+        return this.userRegistry.getUser(uuid).orElse(getConsoleAdapter());
     }
 
-    public @NonNull PaperUserAdapter getSenderAdapter() {
+    @Override
+    public @NonNull PaperUserAdapter getConsoleAdapter() {
         return this.userRegistry.getConsole();
     }
 
     @Override
-    public @NonNull PaperUserAdapter getSenderAdapter(@NonNull final UUID uuid) {
-        return null;
+    public boolean hasPermission(@NonNull final String permission, @NonNull final Audience sender) {
+        if (sender instanceof Player player) {
+            return player.hasPermission(permission);
+        }
+
+        return sender instanceof ConsoleCommandSender;
     }
 
     @Override
@@ -138,14 +144,17 @@ public class ChatterBoxPlatform extends ChatterBoxPlugin<FoliaScheduler, Audienc
 
     @Override
     public void broadcast(@NonNull final Audience sender, @NonNull final String message, @NonNull final Map<String, String> placeholders) {
-        final Component component = this.fusion.asComponent(sender, message, placeholders);
-        
-        this.server.broadcast(component);
+        this.server.broadcast(this.fusion.asComponent(sender, message, placeholders));
     }
 
     @Override
     public void broadcast(@NonNull final String message, @NonNull final Map<String, String> placeholders) {
         broadcast(this.server.getConsoleSender(), message, placeholders);
+    }
+
+    @Override
+    public void broadcast(@NonNull final Component message) {
+        this.server.broadcast(message);
     }
 
     @Override

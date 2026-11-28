@@ -30,7 +30,7 @@ public class ChatterBox {
     private final ProxyServer server;
 
     @Inject
-    public ChatterBox(@NonNull final ProxyServer server, @NonNull final Metrics.Factory factory, @NonNull final ComponentLogger logger, @NonNull final PluginDescription description, @DataDirectory final Path directory) {
+    public ChatterBox(@NonNull final ProxyServer server, final Metrics.@NonNull Factory factory, @NonNull final ComponentLogger logger, @NonNull final PluginDescription description, @DataDirectory final Path directory) {
         instance = this;
 
         this.description = description;
@@ -69,7 +69,7 @@ public class ChatterBox {
         return this.platform;
     }
 
-    public @NonNull final Metrics.Factory getFactory() {
+    public final Metrics.@NonNull Factory getFactory() {
         return this.factory;
     }
 

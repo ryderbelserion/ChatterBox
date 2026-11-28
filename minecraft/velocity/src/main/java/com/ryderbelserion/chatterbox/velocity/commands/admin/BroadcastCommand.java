@@ -5,8 +5,8 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.tree.LiteralCommandNode;
-import com.ryderbelserion.chatterbox.api.enums.Permissions;
 import com.ryderbelserion.chatterbox.api.enums.messages.Message;
+import com.ryderbelserion.chatterbox.api.enums.server.ServerPermissions;
 import com.ryderbelserion.chatterbox.velocity.api.ChatterBoxCommand;
 import com.ryderbelserion.fusion.kyori.permissions.PermissionContext;
 import com.ryderbelserion.fusion.velocity.commands.context.VelocityCommandContext;
@@ -22,7 +22,7 @@ public class BroadcastCommand extends ChatterBoxCommand {
     public void run(@NonNull final VelocityCommandContext context) {
         final CommandSource sender = context.getSender();
 
-        context.getStringArgument("message").ifPresentOrElse(message -> this.adapter.broadcast(sender, Message.broadcast_format.getKey(), Map.of(
+        context.getStringArgument("message").ifPresentOrElse(message -> Message.broadcast_format.broadcast(sender, Map.of(
                 "{message}", message
         )), () -> Message.msg_cannot_be_blank.sendMessage(sender));
     }
@@ -43,7 +43,7 @@ public class BroadcastCommand extends ChatterBoxCommand {
     @Override
     public @NonNull final List<PermissionContext> getPermissions() {
         return List.of(
-                Permissions.broadcast.getContext(),
+                ServerPermissions.broadcast.getContext(),
 
                 new PermissionContext(
                         "chatterbox.broadcast",

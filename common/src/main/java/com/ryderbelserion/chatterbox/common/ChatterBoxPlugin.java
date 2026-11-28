@@ -2,13 +2,23 @@ package com.ryderbelserion.chatterbox.common;
 
 import com.ryderbelserion.chatterbox.ChatterBoxProvider;
 import com.ryderbelserion.chatterbox.api.ChatterBox;
+import com.ryderbelserion.chatterbox.api.adapters.AbstractGroupAdapter;
 import com.ryderbelserion.chatterbox.api.adapters.AbstractSenderAdapter;
+import com.ryderbelserion.chatterbox.api.enums.messages.Message;
+import com.ryderbelserion.chatterbox.api.enums.server.ServerPlatform;
 import com.ryderbelserion.chatterbox.common.adapters.ServerAdapter;
 import com.ryderbelserion.chatterbox.common.discord.DiscordManager;
 import com.ryderbelserion.chatterbox.api.configs.types.keys.DatabaseKeys;
 import com.ryderbelserion.chatterbox.api.configs.types.keys.RootKeys;
 import com.ryderbelserion.chatterbox.api.configs.ConfigManager;
+import com.ryderbelserion.chatterbox.common.storage.StorageManager;
+import com.ryderbelserion.chatterbox.common.storage.holder.StorageHolder;
+import com.ryderbelserion.fusion.api.enums.Level;
+import com.ryderbelserion.fusion.api.objects.FusionKey;
 import com.ryderbelserion.fusion.config.properties.PropertyManager;
+import com.ryderbelserion.fusion.core.api.registry.message.MessageRegistry;
+import com.ryderbelserion.fusion.files.FileManager;
+import com.ryderbelserion.fusion.files.enums.FileType;
 import com.ryderbelserion.fusion.kyori.FusionKyori;
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.Component;
@@ -17,17 +27,23 @@ import org.jspecify.annotations.NonNull;
 import org.spongepowered.configurate.CommentedConfigurationNode;
 import java.io.*;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.*;
 import java.util.function.Consumer;
 
 public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKyori<S>, A extends AbstractSenderAdapter<Component, S, F>> extends ChatterBox<Component, S, A, F> {
 
+    protected final MessageRegistry messageRegistry;
     protected final ConfigManager configManager;
+    protected final FileManager fileManager;
     protected final F fusion;
 
     protected DiscordManager discordManager;
     protected ServerAdapter serverAdapter; //todo() replace with database
     protected PropertyManager config;
+
+    protected StorageManager storageManager;
+    protected StorageHolder holder;
 
     public ChatterBoxPlugin(final F fusion) {
         super(fusion.getDataPath());
@@ -35,6 +51,8 @@ public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKy
         this.configManager = new ConfigManager(this.path);
 
         this.fusion = fusion;
+        this.messageRegistry = this.fusion.getMessageRegistry();
+        this.fileManager = this.fusion.getFileManager();
     }
 
     public void runTask(final Consumer<R> consumer, final long seconds, final long delay) {
@@ -65,15 +83,13 @@ public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKy
         if (config.node("root", "motd", "toggle").getBoolean(false)) {
             final int delay = config.node("root", "motd", "delay").getInt(0);
 
-            //final ISenderAdapter adapter = getSenderAdapter();
-
             if (delay > 0) {
-                //runDelayedTask(_ -> adapter.sendMessage(sender, Message.message_of_the_day.getKey(), placeholders), delay);
+                runDelayedTask(_ -> Message.message_of_the_day.sendMessage(sender, placeholders), delay);
 
                 return;
             }
 
-            //adapter.sendMessage(sender, Message.message_of_the_day.getKey(), placeholders);
+            Message.message_of_the_day.sendMessage(sender, placeholders);
         }
     }
 
@@ -114,14 +130,17 @@ public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKy
         ).forEach(mod -> registry.addMod(mod.getKey(), mod));
 
         this.serverAdapter = new ServerAdapter();*/
+
+        this.storageManager = new StorageManager(this);
+        this.holder = this.storageManager.init();
     }
 
     @Override
     public void loadMessages() {
-        /*this.messageRegistry.init(action -> {
-            final List<Path> paths = this.fileManager.getFilesByPath(this.dataPath.resolve("locale"), List.of(".yml"), 1);
+        this.messageRegistry.init(action -> {
+            final List<Path> paths = this.fileManager.getFilesByPath(this.path.resolve("locale"), List.of(".yml"), 1);
 
-            paths.add(this.dataPath.resolve("messages.yml")); // add to list
+            paths.add(this.path.resolve("messages.yml")); // add to list
 
             final ServerPlatform platform = getPlatform();
 
@@ -131,18 +150,16 @@ public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKy
 
                     final FusionKey key = FusionKey.key(ChatterBox.namespace, fileName.equalsIgnoreCase("messages.yml") ? "default" : fileName.toLowerCase());
 
-                    final CommentedConfigurationNode configuration = file.getConfig();
-
-                    for (final Messages message : Message.values()) {
+                    for (final Message message : Message.values()) {
                         switch (platform) {
-                            case MINECRAFT, HYTALE -> message.addMinecraftKey(action, configuration, key);
-                            case VELOCITY -> message.addVelocityKey(action, configuration, key);
-                            default -> message.addKey(action, configuration, key);
+                            case MINECRAFT, HYTALE -> message.addMinecraftKey(action, file, key);
+                            case VELOCITY -> message.addVelocityKey(action, file, key);
+                            default -> message.addKey(action, file, key);
                         }
                     }
                 }, () -> this.fusion.log(Level.warn, "Path %s not found in cache.".formatted(path)));
             }
-        });*/
+        });
     }
 
     @Override
@@ -178,7 +195,7 @@ public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKy
 
     @Override
     public void reload() {
-        /*this.fileManager.refresh(false).addFolder(this.dataPath.resolve("locale"), FileType.YAML);
+        this.fileManager.refresh(false).addFolder(this.path.resolve("locale"), FileType.YAML);
 
         this.fusion.reload();
 
@@ -188,7 +205,7 @@ public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKy
 
         if (this.discordManager != null) {
             this.discordManager.init();
-        }*/
+        }
     }
 
     @Override
@@ -201,27 +218,14 @@ public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKy
         return this.serverAdapter;
     }
 
-    public final Map<String, String> getPlaceholders(@Nullable final AbstractSenderAdapter<Component, S, F> user, final String playerName) {
-        final Map<String, String> placeholders = new HashMap<>();
-
-        placeholders.putIfAbsent("{player}", playerName);
-
-        /*if (user != null) {
-            final AbstractGroupAdapter adapter = user.getGroupAdapter();
-
-            final Map<String, String> map = adapter.getPlaceholders();
-
-            if (!map.isEmpty()) {
-                placeholders.putAll(map);
-            }
-        }*/
-
-        return placeholders;
-    }
-
     @Override
     public @NonNull final ConfigManager getConfigManager() {
         return this.configManager;
+    }
+
+    @Override
+    public @NonNull final StorageHolder getStorageHolder() {
+        return this.holder;
     }
 
     @Override
@@ -242,6 +246,24 @@ public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKy
     @Override
     public final int timeout() {
         return this.config.getProperty(RootKeys.future_timeout);
+    }
+
+    public final Map<String, String> getPlaceholders(@Nullable final AbstractSenderAdapter<Component, S, F> user, final String playerName) {
+        final Map<String, String> placeholders = new HashMap<>();
+
+        placeholders.putIfAbsent("{player}", playerName);
+
+        if (user != null) {
+            final AbstractGroupAdapter adapter = user.getGroupAdapter();
+
+            final Map<String, String> map = adapter.getPlaceholders();
+
+            if (!map.isEmpty()) {
+                placeholders.putAll(map);
+            }
+        }
+
+        return placeholders;
     }
 
     public final DiscordManager getDiscordManager() {

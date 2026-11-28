@@ -1,33 +1,37 @@
 package com.ryderbelserion.chatterbox.velocity.api.registry.adapters;
 
-import com.ryderbelserion.chatterbox.api.ChatterBox;
+import com.ryderbelserion.chatterbox.api.adapters.AbstractSenderAdapter;
+import com.ryderbelserion.chatterbox.api.configs.types.keys.RootKeys;
 import com.ryderbelserion.chatterbox.api.constants.Support;
-import com.ryderbelserion.chatterbox.api.user.IUser;
-import com.ryderbelserion.chatterbox.common.ChatterBoxPlugin;
-import com.ryderbelserion.chatterbox.common.api.adapters.GroupAdapter;
+import com.ryderbelserion.chatterbox.common.adapters.GroupAdapter;
 import com.ryderbelserion.fusion.api.FusionProvider;
 import com.ryderbelserion.fusion.api.objects.FusionKey;
-import com.ryderbelserion.fusion.kyori.api.mods.ModRegistry;
 import com.ryderbelserion.fusion.kyori.api.mods.objects.Mod;
 import com.ryderbelserion.fusion.velocity.FusionVelocity;
-import com.velocitypowered.api.command.CommandSource;
-import com.velocitypowered.api.proxy.Player;
+import com.velocitypowered.api.proxy.ConsoleCommandSource;
+import net.kyori.adventure.audience.Audience;
+import net.kyori.adventure.identity.Identity;
+import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.NonNull;
-import org.jetbrains.annotations.Nullable;
-import java.util.UUID;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import static com.ryderbelserion.chatterbox.api.ChatterBox.CONSOLE_NAME;
+import static com.ryderbelserion.chatterbox.api.ChatterBox.CONSOLE_UUID;
 
-public class VelocityUserAdapter extends IUser {
+public class VelocityUserAdapter extends AbstractSenderAdapter<Component, Audience, FusionVelocity> {
 
     private final FusionVelocity fusion = (FusionVelocity) FusionProvider.api();
 
-    private final ModRegistry registry = this.fusion.getModRegistry();
+    public VelocityUserAdapter(@NonNull final Audience sender) {
+        super(sender);
 
-    private Player player;
+        this.uuid = sender.get(Identity.UUID).orElse(CONSOLE_UUID);
+        this.name = sender.get(Identity.NAME).orElse(CONSOLE_NAME);
 
-    public VelocityUserAdapter(@Nullable final CommandSource sender) {
-        if (sender instanceof Player reference) {
-            this.player = reference;
-        }
+        setLocale(sender.get(Identity.LOCALE).orElse(Locale.US).toString());
     }
 
     public VelocityUserAdapter() {
@@ -35,28 +39,114 @@ public class VelocityUserAdapter extends IUser {
     }
 
     @Override
-    public @NonNull final UUID getUniqueId() {
-        return this.player == null ? ChatterBoxPlugin.CONSOLE_UUID : this.player.getUniqueId();
+    public VelocityUserAdapter init() {
+        return (VelocityUserAdapter) super.init();
     }
 
     @Override
-    public @NonNull final String getUsername() {
-        return this.player == null ? ChatterBoxPlugin.CONSOLE_NAME : this.player.getUsername();
+    public void sendActionBar(@NonNull final FusionKey id, @NonNull final Map<String, String> placeholders) {
+        final Component component = getComponent(id, placeholders);
+
+        if (component.equals(Component.empty())) {
+            return;
+        }
+
+        if (isConsole()) {
+            this.sender.sendMessage(component);
+
+            return;
+        }
+
+        this.sender.sendActionBar(component);
     }
 
     @Override
-    public @NonNull final FusionKey getLocaleKey() {
-        return this.player == null ? ChatterBox.default_locale : this.locale;
+    public void sendMessage(@NonNull final FusionKey id, @NonNull final Map<String, String> placeholders) {
+        final Component component = getComponent(id, placeholders);
+
+        if (component.equals(Component.empty())) {
+            return;
+        }
+
+        this.sender.sendMessage(component);
+    }
+
+    @Override
+    public Component getComponent(@NonNull final FusionKey id, @NonNull final Map<String, String> placeholders) {
+        final List<String> values = new ArrayList<>();
+
+        this.registry.getMessage(id).ifPresent(value -> values.add(value.getValue()));
+
+        if (values.isEmpty()) {
+            return Component.empty();
+        }
+
+        final String value = values.getFirst();
+
+        if (value.isEmpty()) {
+            return Component.empty();
+        }
+
+        final Map<String, String> map = new HashMap<>(placeholders);
+
+        final String prefix = this.config.getProperty(RootKeys.command_prefix);
+
+        if (!prefix.isEmpty()) {
+            map.putIfAbsent("{prefix}", prefix);
+            map.putIfAbsent("%prefix%", prefix);
+            map.putIfAbsent("%Prefix%", prefix);
+        }
+
+        return this.fusion.asComponent(this.sender, value, map);
+    }
+
+    @Override
+    public String getMessage(@NonNull final FusionKey id, @NonNull final Map<String, String> placeholders) {
+        final List<String> values = new ArrayList<>();
+
+        this.registry.getMessage(id).ifPresent(value -> values.add(value.getValue()));
+
+        if (values.isEmpty()) {
+            return "";
+        }
+
+        final String value = values.getFirst();
+
+        if (value.isEmpty()) {
+            return "";
+        }
+
+        final Map<String, String> map = new HashMap<>(placeholders);
+
+        final String prefix = this.config.getProperty(RootKeys.command_prefix);
+
+        if (!prefix.isEmpty()) {
+            map.putIfAbsent("{prefix}", prefix);
+            map.putIfAbsent("%prefix%", prefix);
+            map.putIfAbsent("%Prefix%", prefix);
+        }
+
+        return this.fusion.replacePlaceholders(this.fusion.papi(this.sender, value), map);
     }
 
     @Override
     public @NonNull final GroupAdapter getGroupAdapter() {
-        final Mod mod = this.registry.getMod(Support.luckperms_minecraft);
+        final Mod mod = this.modRegistry.getMod(Support.luckperms_minecraft);
 
         if (!mod.isEnabled()) {
             return new GroupAdapter();
         }
 
         return new GroupAdapter(getUniqueId());
+    }
+
+    @Override
+    public <T> T getSender() {
+        return (T) this.sender;
+    }
+
+    @Override
+    public boolean isConsole() {
+        return this.sender instanceof ConsoleCommandSource;
     }
 }

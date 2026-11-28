@@ -37,6 +37,10 @@ public abstract class ChatterBox<C, S, A extends AbstractSenderAdapter<C, S, F>,
 
     }
 
+    public void broadcast(final C message) {
+
+    }
+
     public abstract AbstractUserRegistry<C, S, A, F> getUserRegistry();
 
     public abstract AbstractStorageHolder getStorageHolder();
@@ -45,7 +49,11 @@ public abstract class ChatterBox<C, S, A extends AbstractSenderAdapter<C, S, F>,
 
     public abstract A getSenderAdapter(final UUID uuid);
 
+    public abstract A getConsoleAdapter();
+
     public abstract AbstractServerAdapter getServerAdapter();
+
+    public abstract boolean hasPermission(final String permission, final S sender);
 
     @ApiStatus.Internal
     public abstract F getFusion();

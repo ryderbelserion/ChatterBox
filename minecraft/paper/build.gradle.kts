@@ -9,6 +9,8 @@ dependencies {
 
     implementation(libs.fusion.paper)
 
+    implementation(libs.laser.paper)
+
     implementation(libs.bstats.paper)
 }
 

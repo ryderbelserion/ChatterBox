@@ -29,11 +29,11 @@ public class MuteChatCommand extends ChatterBoxCommand {
             this.serverAdapter.addState(ServerState.chat_muted);
         }
 
-        this.server.broadcast(this.adapter.getComponent(sender, isMuted ? Message.server_unmuted_broadcast.getKey() : Message.server_muted_broadcast.getKey(), Map.of(
-                "{player}", sender.getName()
-        )));
+        final Message broadcast = isMuted ? Message.server_unmuted_broadcast : Message.server_muted_broadcast;
+        final Message message = isMuted ? Message.server_unmuted_sender : Message.server_muted_sender;
 
-        this.adapter.sendMessage(sender, isMuted ? Message.server_unmuted_sender.getKey() : Message.server_muted_sender.getKey());
+        broadcast.broadcast(sender, Map.of("{player}", sender.getName()));
+        message.sendMessage(sender);
     }
 
     @Override
