@@ -8,7 +8,6 @@ import com.ryderbelserion.fusion.config.properties.objects.EnumProperty;
 import com.ryderbelserion.fusion.config.properties.objects.interfaces.Property;
 import org.jspecify.annotations.NonNull;
 import java.util.List;
-
 import static com.ryderbelserion.fusion.config.properties.PropertyBuilder.newEnumProperty;
 import static com.ryderbelserion.fusion.config.properties.PropertyBuilder.newProperty;
 

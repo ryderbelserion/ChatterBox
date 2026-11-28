@@ -5,7 +5,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.tree.LiteralCommandNode;
-import com.ryderbelserion.chatterbox.common.enums.messages.Messages;
+import com.ryderbelserion.chatterbox.api.enums.messages.Message;
 import com.ryderbelserion.chatterbox.paper.api.ChatterBoxCommand;
 import com.ryderbelserion.fusion.kyori.permissions.PermissionContext;
 import com.ryderbelserion.fusion.kyori.permissions.enums.PermissionType;
@@ -29,7 +29,7 @@ public class MsgCommand extends ChatterBoxCommand {
             final String name = sender.getName();
 
             if (arg1.equalsIgnoreCase(name)) {
-                Messages.cannot_msg_yourself.sendMessage(sender);
+                Message.cannot_msg_yourself.sendMessage(sender);
 
                 return;
             }
@@ -37,22 +37,22 @@ public class MsgCommand extends ChatterBoxCommand {
             Optional.ofNullable(this.server.getPlayerExact(arg1)).ifPresentOrElse(player -> {
                 context.getStringArgument("msg").ifPresent(message -> {
                     if (message.isBlank()) {
-                        Messages.msg_cannot_be_blank.sendMessage(sender);
+                        Message.msg_cannot_be_blank.sendMessage(sender);
 
                         return;
                     }
 
-                    Messages.sender_format.sendMessage(sender, Map.of(
+                    Message.sender_format.sendMessage(sender, Map.of(
                             "{message}", message,
                             "{player}", arg1
                     ));
 
-                    Messages.receiver_format.sendMessage(player, Map.of(
+                    Message.receiver_format.sendMessage(player, Map.of(
                             "{message}", message,
                             "{player}", name
                     ));
                 });
-            }, () -> Messages.target_not_online.sendMessage(sender, Map.of(
+            }, () -> Message.target_not_online.sendMessage(sender, Map.of(
                     "{player}",
                     arg1
             )));

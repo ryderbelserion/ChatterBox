@@ -34,8 +34,8 @@ mariadb = "3.5.11" # https://mariadb.com
 luckperms = "5.4" # https://github.com/LuckPerms/LuckPerms
 
 ## Discord API
-logback-classic = "1.5.33" # https://github.com/qos-ch/logback
-jda = "6.4.1" # https://github.com/discord-jda/JDA
+logback-classic = "1.6.8" # https://github.com/qos-ch/logback
+jda = "6.7.0" # https://github.com/discord-jda/JDA
 
 ## Gradle Plugins
 fix-javadoc = "1.19" # https://github.com/mfnalex/gradle-fix-javadoc-plugin

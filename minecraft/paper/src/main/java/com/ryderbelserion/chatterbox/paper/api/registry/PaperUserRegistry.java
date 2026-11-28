@@ -3,6 +3,7 @@ package com.ryderbelserion.chatterbox.paper.api.registry;
 import com.ryderbelserion.chatterbox.api.registry.AbstractUserRegistry;
 import com.ryderbelserion.chatterbox.paper.ChatterBox;
 import com.ryderbelserion.chatterbox.paper.api.registry.adapters.PaperUserAdapter;
+import com.ryderbelserion.fusion.paper.FusionPaper;
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.identity.Identity;
 import net.kyori.adventure.text.Component;
@@ -11,7 +12,7 @@ import org.bukkit.entity.Player;
 import org.jspecify.annotations.NonNull;
 import java.util.*;
 
-public class PaperUserRegistry implements AbstractUserRegistry<Component, Audience, PaperUserAdapter> {
+public class PaperUserRegistry implements AbstractUserRegistry<Component, Audience, PaperUserAdapter, FusionPaper> {
 
     private final Map<UUID, PaperUserAdapter> users = new HashMap<>();
 

@@ -3,7 +3,7 @@ package com.ryderbelserion.chatterbox.hytale.commands.subs.admin;
 import com.hypixel.hytale.server.core.command.system.CommandContext;
 import com.hypixel.hytale.server.core.command.system.basecommands.CommandBase;
 import com.ryderbelserion.chatterbox.api.enums.server.ServerPermissions;
-import com.ryderbelserion.chatterbox.common.enums.messages.Messages;
+import com.ryderbelserion.chatterbox.api.enums.messages.Message;
 import com.ryderbelserion.chatterbox.hytale.ChatterBox;
 import com.ryderbelserion.chatterbox.hytale.api.ChatterBoxHytale;
 import com.ryderbelserion.chatterbox.hytale.api.registry.adapters.HytaleSenderAdapter;
@@ -25,7 +25,7 @@ public class ReloadCommand extends CommandBase {
 
     @Override
     protected void executeSync(@NonNull final CommandContext context) {
-        this.adapter.sendMessage(context.sender(), Messages.reload_plugin.getKey());
+        this.adapter.sendMessage(context.sender(), Message.reload_plugin.getKey());
 
         this.platform.reload();
     }

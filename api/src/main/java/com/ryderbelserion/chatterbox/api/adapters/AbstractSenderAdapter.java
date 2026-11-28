@@ -2,10 +2,12 @@ package com.ryderbelserion.chatterbox.api.adapters;
 
 import com.ryderbelserion.chatterbox.api.ChatterBox;
 import com.ryderbelserion.chatterbox.ChatterBoxProvider;
+import com.ryderbelserion.chatterbox.api.configs.ConfigManager;
 import com.ryderbelserion.chatterbox.api.enums.user.UserState;
 import com.ryderbelserion.chatterbox.api.storage.AbstractStorageHolder;
 import com.ryderbelserion.fusion.api.FusionProvider;
 import com.ryderbelserion.fusion.api.objects.FusionKey;
+import com.ryderbelserion.fusion.config.properties.PropertyManager;
 import com.ryderbelserion.fusion.core.api.registry.message.MessageRegistry;
 import com.ryderbelserion.fusion.kyori.FusionKyori;
 import org.jetbrains.annotations.ApiStatus;
@@ -23,6 +25,10 @@ public abstract class AbstractSenderAdapter<C, S, F extends FusionKyori<S>> {
     protected final MessageRegistry registry = this.fusion.getMessageRegistry();
 
     protected final ChatterBox<C, S, AbstractSenderAdapter<C, S, F>, F> instance = ChatterBoxProvider.getInstance();
+
+    protected final ConfigManager configManager = this.instance.getConfigManager();
+
+    protected final PropertyManager config = this.configManager.getConfig();
 
     protected final AbstractStorageHolder holder = this.instance.getStorageHolder();
 

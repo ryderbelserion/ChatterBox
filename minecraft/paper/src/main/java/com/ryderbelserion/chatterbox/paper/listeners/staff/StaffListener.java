@@ -1,8 +1,8 @@
 package com.ryderbelserion.chatterbox.paper.listeners.staff;
 
+import com.ryderbelserion.chatterbox.api.enums.messages.Message;
 import com.ryderbelserion.chatterbox.api.enums.server.ServerPermissions;
 import com.ryderbelserion.chatterbox.api.enums.user.UserState;
-import com.ryderbelserion.chatterbox.common.enums.messages.Messages;
 import com.ryderbelserion.chatterbox.paper.ChatterBox;
 import com.ryderbelserion.chatterbox.paper.api.ChatterBoxPlatform;
 import com.ryderbelserion.chatterbox.paper.api.registry.PaperUserRegistry;
@@ -43,12 +43,12 @@ public class StaffListener implements Listener {
             if (!ServerPermissions.staff_chat.hasPermission(player)) {
                 origin.removeUserState(UserState.staff_chat);
 
-                Messages.staff_chat_disabled.sendMessage(player);
+                Message.staff_chat_disabled.sendMessage(player);
 
                 return;
             }
 
-            Messages.staff_chat_format.sendMessage(player, Map.of(
+            Message.staff_chat_format.sendMessage(player, Map.of(
                     "{message}", message,
                     "{player}", username
             ));
@@ -60,13 +60,13 @@ public class StaffListener implements Listener {
 
                 if (!ServerPermissions.staff_chat.hasPermission(target)) continue;
 
-                this.userRegistry.getUser(id).ifPresent(_ -> Messages.staff_chat_format.sendMessage(target, Map.of(
+                this.userRegistry.getUser(id).ifPresent(_ -> Message.staff_chat_format.sendMessage(target, Map.of(
                         "{message}", message,
                         "{player}", username
                 )));
             }
 
-            Messages.staff_chat_format.sendMessage(this.server.getConsoleSender(), Map.of(
+            Message.staff_chat_format.sendMessage(this.server.getConsoleSender(), Map.of(
                     "{message}", message,
                     "{player}", username
             ));

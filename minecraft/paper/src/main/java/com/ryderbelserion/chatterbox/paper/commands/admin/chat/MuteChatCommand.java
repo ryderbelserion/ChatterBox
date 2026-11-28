@@ -4,7 +4,7 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import com.ryderbelserion.chatterbox.api.enums.server.ServerPermissions;
 import com.ryderbelserion.chatterbox.api.enums.server.ServerState;
-import com.ryderbelserion.chatterbox.common.enums.messages.Messages;
+import com.ryderbelserion.chatterbox.api.enums.messages.Message;
 import com.ryderbelserion.chatterbox.paper.api.ChatterBoxCommand;
 import com.ryderbelserion.fusion.kyori.permissions.PermissionContext;
 import com.ryderbelserion.fusion.paper.builders.commands.context.PaperCommandContext;
@@ -29,11 +29,11 @@ public class MuteChatCommand extends ChatterBoxCommand {
             this.serverAdapter.addState(ServerState.chat_muted);
         }
 
-        this.server.broadcast(this.adapter.getComponent(sender, isMuted ? Messages.server_unmuted_broadcast.getKey() : Messages.server_muted_broadcast.getKey(), Map.of(
+        this.server.broadcast(this.adapter.getComponent(sender, isMuted ? Message.server_unmuted_broadcast.getKey() : Message.server_muted_broadcast.getKey(), Map.of(
                 "{player}", sender.getName()
         )));
 
-        this.adapter.sendMessage(sender, isMuted ? Messages.server_unmuted_sender.getKey() : Messages.server_muted_sender.getKey());
+        this.adapter.sendMessage(sender, isMuted ? Message.server_unmuted_sender.getKey() : Message.server_muted_sender.getKey());
     }
 
     @Override

@@ -3,7 +3,7 @@ package com.ryderbelserion.chatterbox.paper.commands.admin;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import com.ryderbelserion.chatterbox.api.enums.server.ServerPermissions;
-import com.ryderbelserion.chatterbox.common.enums.messages.Messages;
+import com.ryderbelserion.chatterbox.api.enums.messages.Message;
 import com.ryderbelserion.chatterbox.paper.api.ChatterBoxCommand;
 import com.ryderbelserion.fusion.kyori.permissions.PermissionContext;
 import com.ryderbelserion.fusion.kyori.permissions.enums.PermissionType;
@@ -20,7 +20,7 @@ public class ReloadCommand extends ChatterBoxCommand {
     public void run(@NonNull final PaperCommandContext context) {
         this.platform.reload();
 
-        Messages.reload_plugin.sendMessage(context.getSender());
+        Message.reload_plugin.sendMessage(context.getSender());
     }
 
     @Override

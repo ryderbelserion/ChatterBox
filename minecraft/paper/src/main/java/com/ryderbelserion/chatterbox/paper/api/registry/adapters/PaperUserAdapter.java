@@ -2,6 +2,7 @@ package com.ryderbelserion.chatterbox.paper.api.registry.adapters;
 
 import com.ryderbelserion.chatterbox.api.ChatterBox;
 import com.ryderbelserion.chatterbox.api.adapters.AbstractSenderAdapter;
+import com.ryderbelserion.chatterbox.api.configs.types.keys.RootKeys;
 import com.ryderbelserion.fusion.api.objects.FusionKey;
 import com.ryderbelserion.fusion.paper.FusionPaper;
 import net.kyori.adventure.audience.Audience;
@@ -93,7 +94,7 @@ public class PaperUserAdapter extends AbstractSenderAdapter<Component, Audience,
 
         final Map<String, String> map = new HashMap<>(placeholders);
 
-        final String prefix = "test";
+        final String prefix = this.config.getProperty(RootKeys.command_prefix);
 
         if (!prefix.isEmpty()) {
             map.putIfAbsent("{prefix}", prefix);
@@ -122,7 +123,7 @@ public class PaperUserAdapter extends AbstractSenderAdapter<Component, Audience,
 
         final Map<String, String> map = new HashMap<>(placeholders);
 
-        final String prefix = "test";
+        final String prefix = this.config.getProperty(RootKeys.command_prefix);
 
         if (!prefix.isEmpty()) {
             map.putIfAbsent("{prefix}", prefix);

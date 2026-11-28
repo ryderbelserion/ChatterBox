@@ -4,7 +4,7 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import com.ryderbelserion.chatterbox.api.enums.Permissions;
 import com.ryderbelserion.chatterbox.api.enums.FileKeys;
-import com.ryderbelserion.chatterbox.common.enums.messages.Messages;
+import com.ryderbelserion.chatterbox.api.enums.messages.Message;
 import com.ryderbelserion.chatterbox.velocity.api.ChatterBoxCommand;
 import com.ryderbelserion.fusion.velocity.commands.context.VelocityCommandContext;
 import com.ryderbelserion.fusion.kyori.permissions.PermissionContext;
@@ -26,7 +26,7 @@ public class HubCommand extends ChatterBoxCommand {
         final CommandSource source = context.getSource();
 
         if (!context.isPlayer()) {
-            Messages.must_be_player.sendMessage(source);
+            Message.must_be_player.sendMessage(source);
 
             return;
         }
@@ -38,7 +38,7 @@ public class HubCommand extends ChatterBoxCommand {
         final Player player = context.getPlayer();
 
         if (serverName.isBlank()) {
-            Messages.server_name_blank.sendMessage(source);
+            Message.server_name_blank.sendMessage(source);
 
             return;
         }
@@ -46,7 +46,7 @@ public class HubCommand extends ChatterBoxCommand {
         final Optional<RegisteredServer> registeredServer = this.server.getServer(serverName);
 
         if (registeredServer.isEmpty()) {
-            Messages.server_doesnt_exist.sendMessage(source);
+            Message.server_doesnt_exist.sendMessage(source);
 
             return;
         }
@@ -56,27 +56,27 @@ public class HubCommand extends ChatterBoxCommand {
         final String name = optional.isPresent() ? optional.get().getServer().getServerInfo().getName() : "";
 
         if (name.isBlank()) {
-            Messages.server_name_blank.sendMessage(source);
+            Message.server_name_blank.sendMessage(source);
 
             return;
         }
 
         if (name.equals(serverName)) {
-            Messages.server_already_there.sendMessage(source);
+            Message.server_already_there.sendMessage(source);
 
             return;
         }
 
         player.createConnectionRequest(registeredServer.get()).connect().whenComplete((result, throwable) -> {
             if (result.isSuccessful()) {
-                Messages.server_transfer_success.sendMessage(source, Map.of(
+                Message.server_transfer_success.sendMessage(source, Map.of(
                         "{server}", serverName
                 ));
 
                 return;
             }
 
-            Messages.server_transfer_failed.sendMessage(source, Map.of(
+            Message.server_transfer_failed.sendMessage(source, Map.of(
                     "{server}", serverName
             ));
         });

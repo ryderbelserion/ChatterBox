@@ -73,7 +73,7 @@ public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKy
                 return;
             }
 
-            //adapter.sendMessage(sender, Messages.message_of_the_day.getKey(), placeholders);
+            //adapter.sendMessage(sender, Message.message_of_the_day.getKey(), placeholders);
         }
     }
 
@@ -133,7 +133,7 @@ public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKy
 
                     final CommentedConfigurationNode configuration = file.getConfig();
 
-                    for (final Messages message : Messages.values()) {
+                    for (final Messages message : Message.values()) {
                         switch (platform) {
                             case MINECRAFT, HYTALE -> message.addMinecraftKey(action, configuration, key);
                             case VELOCITY -> message.addVelocityKey(action, configuration, key);

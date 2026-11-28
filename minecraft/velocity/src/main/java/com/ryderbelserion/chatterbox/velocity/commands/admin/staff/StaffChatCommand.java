@@ -7,7 +7,7 @@ import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import com.ryderbelserion.chatterbox.api.enums.Permissions;
 import com.ryderbelserion.chatterbox.common.ChatterBoxPlugin;
-import com.ryderbelserion.chatterbox.common.enums.messages.Messages;
+import com.ryderbelserion.chatterbox.api.enums.messages.Message;
 import com.ryderbelserion.chatterbox.velocity.api.ChatterBoxCommand;
 import com.ryderbelserion.fusion.kyori.permissions.PermissionContext;
 import com.ryderbelserion.fusion.velocity.commands.context.VelocityCommandContext;
@@ -30,14 +30,14 @@ public class StaffChatCommand extends ChatterBoxCommand {
         final String username = sender.get(Identity.NAME).orElse("Console");
 
         if (!context.hasArgument("message")) {
-            Messages.msg_cannot_be_blank.sendMessage(sender);
+            Message.msg_cannot_be_blank.sendMessage(sender);
 
             return;
         }
 
         context.getStringArgument("message").ifPresent(message -> {
             if (message.isBlank()) {
-                Messages.msg_cannot_be_blank.sendMessage(sender);
+                Message.msg_cannot_be_blank.sendMessage(sender);
 
                 return;
             }
@@ -50,11 +50,11 @@ public class StaffChatCommand extends ChatterBoxCommand {
             );
 
             if (sender instanceof Player player) { // if player, send to me.;
-                Messages.staff_chat_format.sendMessage(player, placeholders);
+                Message.staff_chat_format.sendMessage(player, placeholders);
 
-                Messages.staff_chat_format.sendMessage(this.server.getConsoleCommandSource(), placeholders);
+                Message.staff_chat_format.sendMessage(this.server.getConsoleCommandSource(), placeholders);
             } else { // console sender
-                Messages.staff_chat_format.sendMessage(sender, placeholders);
+                Message.staff_chat_format.sendMessage(sender, placeholders);
             }
 
             for (final Player target : this.server.getAllPlayers()) {
@@ -64,7 +64,7 @@ public class StaffChatCommand extends ChatterBoxCommand {
 
                 if (!Permissions.staff_chat.hasPermission(target)) continue;
 
-                Messages.staff_chat_format.sendMessage(target, placeholders);
+                Message.staff_chat_format.sendMessage(target, placeholders);
             }
         });
     }

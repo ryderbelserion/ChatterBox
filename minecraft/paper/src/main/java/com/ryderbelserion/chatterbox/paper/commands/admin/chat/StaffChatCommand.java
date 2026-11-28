@@ -8,7 +8,7 @@ import com.mojang.brigadier.tree.LiteralCommandNode;
 import com.ryderbelserion.chatterbox.api.enums.server.ServerPermissions;
 import com.ryderbelserion.chatterbox.api.enums.user.UserState;
 import com.ryderbelserion.chatterbox.common.ChatterBoxPlugin;
-import com.ryderbelserion.chatterbox.common.enums.messages.Messages;
+import com.ryderbelserion.chatterbox.api.enums.messages.Message;
 import com.ryderbelserion.chatterbox.paper.api.ChatterBoxCommand;
 import com.ryderbelserion.fusion.kyori.permissions.PermissionContext;
 import com.ryderbelserion.fusion.paper.builders.commands.context.PaperCommandContext;
@@ -35,7 +35,7 @@ public class StaffChatCommand extends ChatterBoxCommand {
         if (context.hasArgument("message")) {
             context.getStringArgument("message").ifPresent(message -> {
                 if (message.isBlank()) {
-                    Messages.msg_cannot_be_blank.sendMessage(sender);
+                    Message.msg_cannot_be_blank.sendMessage(sender);
 
                     return;
                 }
@@ -47,11 +47,11 @@ public class StaffChatCommand extends ChatterBoxCommand {
                 );
 
                 if (sender instanceof Player player) { // if player, send to me.
-                    Messages.staff_chat_format.sendMessage(player, placeholders);
+                    Message.staff_chat_format.sendMessage(player, placeholders);
 
-                    Messages.staff_chat_format.sendMessage(this.server.getConsoleSender(), placeholders);
+                    Message.staff_chat_format.sendMessage(this.server.getConsoleSender(), placeholders);
                 } else { // console sender
-                    Messages.staff_chat_format.sendMessage(sender, placeholders);
+                    Message.staff_chat_format.sendMessage(sender, placeholders);
                 }
 
                 for (final Player target : this.server.getOnlinePlayers()) {
@@ -61,7 +61,7 @@ public class StaffChatCommand extends ChatterBoxCommand {
 
                     if (!ServerPermissions.staff_chat.hasPermission(target)) continue;
 
-                    Messages.staff_chat_format.sendMessage(target, placeholders);
+                    Message.staff_chat_format.sendMessage(target, placeholders);
                 }
             });
 
@@ -69,7 +69,7 @@ public class StaffChatCommand extends ChatterBoxCommand {
         }
 
         if (!context.isPlayer()) {
-            Messages.must_be_player.sendMessage(sender);
+            Message.must_be_player.sendMessage(sender);
 
             return;
         }
@@ -85,10 +85,10 @@ public class StaffChatCommand extends ChatterBoxCommand {
                 user.addUserState(UserState.staff_chat);
             }
 
-            final Messages message = isStaffChat ? Messages.staff_chat_disabled : Messages.staff_chat_enabled;
+            final Message message = isStaffChat ? Message.staff_chat_disabled : Message.staff_chat_enabled;
 
             message.sendMessage(player);
-        }, () -> Messages.staff_chat_cannot_enable.sendMessage(player));
+        }, () -> Message.staff_chat_cannot_enable.sendMessage(player));
     }
 
     @Override

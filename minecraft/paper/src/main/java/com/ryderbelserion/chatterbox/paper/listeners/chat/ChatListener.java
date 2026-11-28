@@ -7,7 +7,7 @@ import com.ryderbelserion.chatterbox.common.adapters.ServerAdapter;
 import com.ryderbelserion.chatterbox.common.discord.DiscordManager;
 import com.ryderbelserion.chatterbox.api.configs.types.discord.DiscordConfig;
 import com.ryderbelserion.chatterbox.api.configs.types.discord.features.alerts.PlayerAlertConfig;
-import com.ryderbelserion.chatterbox.common.enums.messages.Messages;
+import com.ryderbelserion.chatterbox.api.enums.messages.Message;
 import com.ryderbelserion.chatterbox.api.configs.ConfigManager;
 import com.ryderbelserion.chatterbox.paper.ChatterBox;
 import com.ryderbelserion.chatterbox.paper.api.ChatterBoxPlatform;
@@ -48,7 +48,7 @@ public class ChatListener implements Listener {
         final Player player = event.getPlayer();
 
         if (this.serverAdapter.hasState(ServerState.chat_muted) && !ServerPermissions.mute_chat_bypass.hasPermission(player)) {
-            Messages.cannot_speak_while_muted.sendMessage(player);
+            Message.cannot_speak_while_muted.sendMessage(player);
 
             event.setCancelled(true);
         }

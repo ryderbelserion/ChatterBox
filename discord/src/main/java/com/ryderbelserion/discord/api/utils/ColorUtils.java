@@ -1,7 +1,6 @@
 package com.ryderbelserion.discord.api.utils;
 
 import org.jspecify.annotations.NonNull;
-
 import java.awt.*;
 
 public class ColorUtils {
