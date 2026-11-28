@@ -74,7 +74,7 @@ public abstract class AbstractSenderAdapter<C, S, F extends FusionKyori<S>> {
         return this.states.contains(state);
     }
 
-    public AbstractSenderAdapter<C, S> init() {
+    public AbstractSenderAdapter<C, S, F> init() {
         final UUID uuid = this.getUniqueId();
 
         if (this.holder.hasUser(uuid)) {
