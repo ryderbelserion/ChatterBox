@@ -6,7 +6,7 @@ import net.kyori.adventure.text.TextComponent;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ColorUtils {
 
@@ -17,7 +17,7 @@ public class ColorUtils {
      * @author lucko
      * @return {@link Message}
      */
-    public static Message toHytale(@NotNull final Component component) {
+    public static Message toHytale(@NonNull final Component component) {
         if (!(component instanceof TextComponent text)) {
             throw new UnsupportedOperationException("Unsupported component type: " + component.getClass());
         }

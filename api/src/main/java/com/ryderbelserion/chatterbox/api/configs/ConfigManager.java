@@ -8,7 +8,6 @@ import com.ryderbelserion.chatterbox.api.enums.FileKeys;
 import com.ryderbelserion.chatterbox.api.configs.types.discord.DiscordConfig;
 import com.ryderbelserion.fusion.config.ConfigBuilder;
 import com.ryderbelserion.fusion.config.properties.PropertyManager;
-import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 import org.spongepowered.configurate.loader.HeaderMode;
 import org.spongepowered.configurate.yaml.enums.NodeStyle;
@@ -51,15 +50,15 @@ public class ConfigManager {
         this.trafficConfig = new TrafficConfig(FileKeys.traffic.getConfig());
     }
 
-    public @NotNull final TrafficConfig getTrafficConfig() {
+    public @NonNull final TrafficConfig getTrafficConfig() {
         return this.trafficConfig;
     }
 
-    public @NotNull final DiscordConfig getDiscordConfig() {
+    public @NonNull final DiscordConfig getDiscordConfig() {
         return this.discordConfig;
     }
 
-    public @NotNull final ServerConfig getServerConfig() {
+    public @NonNull final ServerConfig getServerConfig() {
         return this.serverConfig;
     }
 

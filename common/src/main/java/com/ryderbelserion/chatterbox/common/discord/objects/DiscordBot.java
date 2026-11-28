@@ -14,7 +14,7 @@ import net.dv8tion.jda.api.entities.Activity;
 import net.dv8tion.jda.api.entities.Guild;
 import net.dv8tion.jda.api.requests.GatewayIntent;
 import net.dv8tion.jda.api.utils.cache.CacheFlag;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import java.util.List;
 import java.util.Map;
 
@@ -23,10 +23,10 @@ public class DiscordBot extends DiscordPlugin {
     private final ConfigManager configManager;
     private final ChatterBoxPlugin instance;
 
-    public DiscordBot(@NotNull final FusionKyori fusion,
-                      @NotNull final ChatterBoxPlugin instance, @NotNull final List<GatewayIntent> intents,
-                      @NotNull final List<CacheFlag> flags,
-                      @NotNull final String token
+    public DiscordBot(@NonNull final FusionKyori fusion,
+                      @NonNull final ChatterBoxPlugin instance, @NonNull final List<GatewayIntent> intents,
+                      @NonNull final List<CacheFlag> flags,
+                      @NonNull final String token
     ) {
         super(fusion, intents, flags, token);
 
@@ -45,7 +45,7 @@ public class DiscordBot extends DiscordPlugin {
     }
 
     @Override
-    public void onReady(@NotNull final JDA jda) {
+    public void onReady(@NonNull final JDA jda) {
         final PresenceConfig config = this.configManager.getDiscordConfig().getPresenceConfig();
 
         if (config.isEnabled()) {
@@ -60,7 +60,7 @@ public class DiscordBot extends DiscordPlugin {
     }
 
     @Override
-    public void onGuildReady(@NotNull final Guild guild) { // no multi guild support yet.
+    public void onGuildReady(@NonNull final Guild guild) { // no multi guild support yet.
         this.guild = guild;
 
         final DiscordConfig discordConfig = configManager.getDiscordConfig();
@@ -75,12 +75,12 @@ public class DiscordBot extends DiscordPlugin {
     }
 
     @Override
-    public void onReload(@NotNull final JDA jda) {
+    public void onReload(@NonNull final JDA jda) {
 
     }
 
     @Override
-    public void onStop(@NotNull final JDA jda) {
+    public void onStop(@NonNull final JDA jda) {
 
     }
 
@@ -96,7 +96,7 @@ public class DiscordBot extends DiscordPlugin {
         jda.getPresence().setPresence(customStatus, false);
     }
 
-    public @NotNull final Guild getGuild() {
+    public @NonNull final Guild getGuild() {
         return this.guild;
     }
 }

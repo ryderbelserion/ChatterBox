@@ -6,7 +6,6 @@ import com.ryderbelserion.chatterbox.common.ChatterBoxPlugin;
 import com.ryderbelserion.chatterbox.velocity.api.registry.adapters.VelocityUserAdapter;
 import com.velocitypowered.api.proxy.Player;
 import net.kyori.adventure.identity.Identity;
-import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 import java.util.*;
 
@@ -35,17 +34,17 @@ public class VelocityUserRegistry implements IUserRegistry<Player> {
     }
 
     @Override
-    public VelocityUserAdapter removeUser(@NotNull final UUID uuid) {
+    public VelocityUserAdapter removeUser(@NonNull final UUID uuid) {
         return this.users.remove(uuid);
     }
 
     @Override
-    public Optional<VelocityUserAdapter> getUser(@NotNull UUID uuid) {
+    public Optional<VelocityUserAdapter> getUser(@NonNull UUID uuid) {
         return Optional.of(this.users.get(uuid));
     }
 
     @Override
-    public @NotNull final IUser getConsole() {
+    public @NonNull final IUser getConsole() {
         return this.users.get(ChatterBoxPlugin.CONSOLE_UUID);
     }
 }

@@ -9,7 +9,7 @@ import com.ryderbelserion.chatterbox.common.enums.messages.Messages;
 import com.ryderbelserion.chatterbox.hytale.ChatterBox;
 import com.ryderbelserion.chatterbox.hytale.api.ChatterBoxHytale;
 import com.ryderbelserion.chatterbox.hytale.api.registry.adapters.HytaleSenderAdapter;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import java.util.Map;
 
 public class BroadcastCommand extends CommandBase {
@@ -31,7 +31,7 @@ public class BroadcastCommand extends CommandBase {
     }
 
     @Override
-    protected void executeSync(@NotNull final CommandContext context) {
+    protected void executeSync(@NonNull final CommandContext context) {
         if (!this.message.provided(context)) {
             this.adapter.sendMessage(context.sender(), Messages.msg_cannot_be_blank.getKey());
 

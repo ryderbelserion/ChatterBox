@@ -17,7 +17,7 @@ import io.papermc.paper.command.brigadier.Commands;
 import net.kyori.adventure.identity.Identity;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -26,7 +26,7 @@ import static io.papermc.paper.command.brigadier.Commands.argument;
 public class StaffChatCommand extends ChatterBoxCommand {
 
     @Override
-    public void run(@NotNull final PaperCommandContext context) {
+    public void run(@NonNull final PaperCommandContext context) {
         final CommandSender sender = context.getSender();
 
         final UUID uuid = sender.get(Identity.UUID).orElse(ChatterBoxPlugin.CONSOLE_UUID);
@@ -92,7 +92,7 @@ public class StaffChatCommand extends ChatterBoxCommand {
     }
 
     @Override
-    public @NotNull final LiteralCommandNode<CommandSourceStack> literal() {
+    public @NonNull final LiteralCommandNode<CommandSourceStack> literal() {
         final LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("staffchat").requires(this::requirement)
                 .executes(context -> {
                     run(new PaperCommandContext(context));
@@ -111,12 +111,12 @@ public class StaffChatCommand extends ChatterBoxCommand {
     }
 
     @Override
-    public @NotNull final List<PermissionContext> getPermissions() {
+    public @NonNull final List<PermissionContext> getPermissions() {
         return List.of(ServerPermissions.staff_chat.getContext());
     }
 
     @Override
-    public final boolean requirement(@NotNull final CommandSourceStack context) {
+    public final boolean requirement(@NonNull final CommandSourceStack context) {
         return context.getSender().hasPermission(getPermissions().getFirst().getPermission());
     }
 }

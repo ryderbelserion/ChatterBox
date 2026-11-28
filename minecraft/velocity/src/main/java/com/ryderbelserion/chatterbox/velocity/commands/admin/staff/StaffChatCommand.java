@@ -15,7 +15,7 @@ import com.velocitypowered.api.command.BrigadierCommand;
 import com.velocitypowered.api.command.CommandSource;
 import com.velocitypowered.api.proxy.Player;
 import net.kyori.adventure.identity.Identity;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -23,7 +23,7 @@ import java.util.UUID;
 public class StaffChatCommand extends ChatterBoxCommand {
 
     @Override
-    public void run(@NotNull final VelocityCommandContext context) {
+    public void run(@NonNull final VelocityCommandContext context) {
         final CommandSource sender = context.getSender();
 
         final UUID uuid = sender.get(Identity.UUID).orElse(ChatterBoxPlugin.CONSOLE_UUID);
@@ -70,7 +70,7 @@ public class StaffChatCommand extends ChatterBoxCommand {
     }
 
     @Override
-    public @NotNull final LiteralCommandNode<CommandSource> literal() {
+    public @NonNull final LiteralCommandNode<CommandSource> literal() {
         final LiteralArgumentBuilder<CommandSource> root = BrigadierCommand.literalArgumentBuilder("staffchat").requires(this::requirement)
                 .executes(context -> {
                     run(new VelocityCommandContext(context));
@@ -89,12 +89,12 @@ public class StaffChatCommand extends ChatterBoxCommand {
     }
 
     @Override
-    public @NotNull final List<PermissionContext> getPermissions() {
+    public @NonNull final List<PermissionContext> getPermissions() {
         return List.of(Permissions.staff_chat.getContext());
     }
 
     @Override
-    public final boolean requirement(@NotNull final CommandSource context) {
+    public final boolean requirement(@NonNull final CommandSource context) {
         return context.hasPermission(getPermissions().getFirst().getPermission());
     }
 }

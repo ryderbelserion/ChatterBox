@@ -9,7 +9,7 @@ import net.dv8tion.jda.api.entities.Guild;
 import net.dv8tion.jda.api.entities.MessageEmbed;
 import net.dv8tion.jda.api.entities.channel.concrete.TextChannel;
 import org.apache.commons.collections4.map.HashedMap;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.configurate.CommentedConfigurationNode;
 import java.time.LocalDateTime;
@@ -32,7 +32,7 @@ public class ServerConfig {
     private final String server;
     private final String timezone;
 
-    public ServerConfig(@NotNull final String timezone, @NotNull final String server, @NotNull final CommentedConfigurationNode configuration) {
+    public ServerConfig(@NonNull final String timezone, @NonNull final String server, @NonNull final CommentedConfigurationNode configuration) {
         this.channels = StringUtils.getStringList(configuration.node("channels"), List.of());
         this.timezone = timezone;
         this.server = server;
@@ -43,19 +43,19 @@ public class ServerConfig {
         this.configuration = configuration;
     }
 
-    public @NotNull final List<String> getChannels() {
+    public @NonNull final List<String> getChannels() {
         return this.channels;
     }
 
-    public @NotNull final String getOfflineText() {
+    public @NonNull final String getOfflineText() {
         return this.offlineText;
     }
 
-    public @NotNull final String getOnlineText() {
+    public @NonNull final String getOnlineText() {
         return this.onlineText;
     }
 
-    public <S> void sendMessage(@Nullable final S sender, @NotNull final Guild guild, @NotNull final Environment environment, @NotNull final Map<String, String> placeholders) {
+    public <S> void sendMessage(@Nullable final S sender, @NonNull final Guild guild, @NonNull final Environment environment, @NonNull final Map<String, String> placeholders) {
         if (this.channels.isEmpty()) {
             return;
         }
@@ -110,11 +110,11 @@ public class ServerConfig {
         }
     }
 
-    public <S> void sendMessage(@Nullable final S sender, @NotNull final Guild guild, final Environment environment) {
+    public <S> void sendMessage(@Nullable final S sender, @NonNull final Guild guild, final Environment environment) {
         sendMessage(sender, guild, environment, Map.of());
     }
 
-    public <S> Embed buildEmbed(@Nullable final S sender, @NotNull final CommentedConfigurationNode configuration, @NotNull final Map<String, String> placeholders) {
+    public <S> Embed buildEmbed(@Nullable final S sender, @NonNull final CommentedConfigurationNode configuration, @NonNull final Map<String, String> placeholders) {
         final Embed embed = new Embed();
 
         embed.title(this.fusion.parse(sender, configuration.node("title").getString(""), placeholders));
@@ -144,7 +144,7 @@ public class ServerConfig {
         return embed;
     }
 
-    public @NotNull final String getServer() {
+    public @NonNull final String getServer() {
         return this.server;
     }
 }

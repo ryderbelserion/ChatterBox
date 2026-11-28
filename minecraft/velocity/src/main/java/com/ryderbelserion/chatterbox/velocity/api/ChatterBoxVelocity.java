@@ -16,7 +16,6 @@ import com.velocitypowered.api.command.*;
 import com.velocitypowered.api.proxy.ProxyServer;
 import com.velocitypowered.api.scheduler.ScheduledTask;
 import com.velocitypowered.api.scheduler.Scheduler;
-import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 import java.util.List;
 import java.util.Map;
@@ -28,7 +27,7 @@ public class ChatterBoxVelocity extends ChatterBoxPlugin<CommandSource, Schedule
     private final ChatterBox instance;
     private final ProxyServer server;
 
-    public ChatterBoxVelocity(@NotNull final FusionVelocity fusion, @NotNull final ChatterBox instance) {
+    public ChatterBoxVelocity(@NonNull final FusionVelocity fusion, @NonNull final ChatterBox instance) {
         super(fusion);
 
         this.instance = instance;
@@ -82,17 +81,17 @@ public class ChatterBoxVelocity extends ChatterBoxPlugin<CommandSource, Schedule
     }
 
     @Override
-    public @NotNull final VelocitySenderAdapter getSenderAdapter() {
+    public @NonNull final VelocitySenderAdapter getSenderAdapter() {
         return this.userAdapter;
     }
 
     @Override
-    public @NotNull final VelocityUserRegistry getUserRegistry() {
+    public @NonNull final VelocityUserRegistry getUserRegistry() {
         return this.userRegistry;
     }
 
     @Override
-    public @NotNull final Platform getPlatform() {
+    public @NonNull final Platform getPlatform() {
         return Platform.VELOCITY;
     }
 
@@ -107,7 +106,7 @@ public class ChatterBoxVelocity extends ChatterBoxPlugin<CommandSource, Schedule
     }
 
     @Override
-    public void runTask(@NotNull final Consumer<ScheduledTask> consumer, final long seconds, final long delay) {
+    public void runTask(@NonNull final Consumer<ScheduledTask> consumer, final long seconds, final long delay) {
         final Scheduler scheduler = this.server.getScheduler();
 
         final Scheduler.TaskBuilder builder = scheduler.buildTask(
@@ -129,13 +128,13 @@ public class ChatterBoxVelocity extends ChatterBoxPlugin<CommandSource, Schedule
     @Override
     public void sendTitle(
             final @NonNull CommandSource sender, final boolean notifyServer,
-            final @NotNull String title, final @NotNull String subtitle, final int duration, final int fadeIn, final int fadeOut,
-            final @NotNull Map<String, String> placeholders
+            final @NonNull String title, final @NonNull String subtitle, final int duration, final int fadeIn, final int fadeOut,
+            final @NonNull Map<String, String> placeholders
     ) {
         super.sendTitle(sender, notifyServer, title, subtitle, duration, fadeIn, fadeOut, placeholders);
     }
 
-    public @NotNull final ProxyServer getServer() {
+    public @NonNull final ProxyServer getServer() {
         return this.server;
     }
 }

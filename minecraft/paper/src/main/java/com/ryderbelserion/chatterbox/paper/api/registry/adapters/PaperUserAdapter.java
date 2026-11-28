@@ -3,6 +3,7 @@ package com.ryderbelserion.chatterbox.paper.api.registry.adapters;
 import com.ryderbelserion.chatterbox.api.ChatterBox;
 import com.ryderbelserion.chatterbox.api.adapters.AbstractSenderAdapter;
 import com.ryderbelserion.fusion.api.objects.FusionKey;
+import com.ryderbelserion.fusion.paper.FusionPaper;
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.Component;
 import org.bukkit.command.ConsoleCommandSender;
@@ -16,7 +17,7 @@ import java.util.UUID;
 import static com.ryderbelserion.chatterbox.api.ChatterBox.CONSOLE_NAME;
 import static com.ryderbelserion.chatterbox.api.ChatterBox.CONSOLE_UUID;
 
-public class PaperUserAdapter extends AbstractSenderAdapter<Component, Audience> {
+public class PaperUserAdapter extends AbstractSenderAdapter<Component, Audience, FusionPaper> {
 
     private final String name;
     private final UUID uuid;

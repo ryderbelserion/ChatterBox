@@ -12,14 +12,14 @@ import com.ryderbelserion.fusion.kyori.permissions.PermissionContext;
 import com.ryderbelserion.fusion.velocity.commands.context.VelocityCommandContext;
 import com.velocitypowered.api.command.BrigadierCommand;
 import com.velocitypowered.api.command.CommandSource;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import java.util.List;
 import java.util.Map;
 
 public class BroadcastCommand extends ChatterBoxCommand {
 
     @Override
-    public void run(@NotNull final VelocityCommandContext context) {
+    public void run(@NonNull final VelocityCommandContext context) {
         final CommandSource sender = context.getSender();
 
         context.getStringArgument("message").ifPresentOrElse(message -> this.adapter.broadcast(sender, Messages.broadcast_format.getKey(), Map.of(
@@ -28,7 +28,7 @@ public class BroadcastCommand extends ChatterBoxCommand {
     }
 
     @Override
-    public @NotNull final LiteralCommandNode<CommandSource> literal() {
+    public @NonNull final LiteralCommandNode<CommandSource> literal() {
         final LiteralArgumentBuilder<CommandSource> root = BrigadierCommand.literalArgumentBuilder("broadcast").requires(this::requirement);
 
         final RequiredArgumentBuilder<CommandSource, String> arg1 = BrigadierCommand.requiredArgumentBuilder("message", StringArgumentType.greedyString()).suggests((_, builder) -> builder.buildFuture());
@@ -41,7 +41,7 @@ public class BroadcastCommand extends ChatterBoxCommand {
     }
 
     @Override
-    public @NotNull final List<PermissionContext> getPermissions() {
+    public @NonNull final List<PermissionContext> getPermissions() {
         return List.of(
                 Permissions.broadcast.getContext(),
 
@@ -53,7 +53,7 @@ public class BroadcastCommand extends ChatterBoxCommand {
     }
 
     @Override
-    public final boolean requirement(@NotNull final CommandSource context) {
+    public final boolean requirement(@NonNull final CommandSource context) {
         boolean hasPermission = false;
 
         for (final PermissionContext permissionContext : getPermissions()) {

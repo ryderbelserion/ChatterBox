@@ -6,7 +6,7 @@ import net.luckperms.api.LuckPermsProvider;
 import net.luckperms.api.cacheddata.CachedMetaData;
 import net.luckperms.api.model.user.User;
 import net.luckperms.api.model.user.UserManager;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
@@ -18,7 +18,7 @@ public class GroupAdapter implements AbstractGroupAdapter {
     private String prefix = "";
     private String suffix = "";
 
-    public GroupAdapter(@NotNull final UUID uuid) {
+    public GroupAdapter(@NonNull final UUID uuid) {
         final LuckPerms luckperms = LuckPermsProvider.get();
 
         final UserManager userManager = luckperms.getUserManager();
@@ -53,7 +53,7 @@ public class GroupAdapter implements AbstractGroupAdapter {
     }
 
     @Override
-    public @NotNull final Map<String, String> getPlaceholders() {
+    public @NonNull final Map<String, String> getPlaceholders() {
         final Map<String, String> placeholders = new HashMap<>();
 
         if (!this.primaryGroup.isBlank()) {
@@ -72,17 +72,17 @@ public class GroupAdapter implements AbstractGroupAdapter {
     }
 
     @Override
-    public @NotNull final String getPrimaryGroup() {
+    public @NonNull final String getPrimaryGroup() {
         return this.primaryGroup;
     }
 
     @Override
-    public @NotNull final String getPrefix() {
+    public @NonNull final String getPrefix() {
         return this.prefix;
     }
 
     @Override
-    public @NotNull final String getSuffix() {
+    public @NonNull final String getSuffix() {
         return this.suffix;
     }
 }

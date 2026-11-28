@@ -12,7 +12,7 @@ import net.kyori.adventure.text.minimessage.tag.Tag;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import net.kyori.adventure.text.minimessage.tag.standard.StandardTags;
 import org.bukkit.entity.Player;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -22,7 +22,7 @@ public class ChatRender implements ChatRenderer {
 
     private final Component renderedMessage;
 
-    public ChatRender(@NotNull final FusionPaper fusion, @NotNull final Player player, @NotNull final String format, @NotNull final SignedMessage message, @NotNull final Map<String, String> placeholders) {
+    public ChatRender(@NonNull final FusionPaper fusion, @NonNull final Player player, @NonNull final String format, @NonNull final SignedMessage message, @NonNull final Map<String, String> placeholders) {
         final String value = fusion.papi(player, format.replace("{message}", "<message>")); // parse papi separately
 
         final Map<String, String> map = new HashMap<>(placeholders);
@@ -37,16 +37,16 @@ public class ChatRender implements ChatRenderer {
     }
 
     @Override
-    public @NotNull Component render(
-            @NotNull final Player player,
-            @NotNull final Component displayName,
-            @NotNull final Component message,
-            @NotNull final Audience viewer
+    public @NonNull Component render(
+            @NonNull final Player player,
+            @NonNull final Component displayName,
+            @NonNull final Component message,
+            @NonNull final Audience viewer
     ) {
         return this.renderedMessage;
     }
 
-    private @NotNull TagResolver message(@NotNull final Player player, @NotNull final String message) {
+    private @NonNull TagResolver message(@NonNull final Player player, @NonNull final String message) {
         final List<TagResolver> resolvers = new ArrayList<>();
 
         if (ServerPermissions.standard_colors.hasPermission(player)) {

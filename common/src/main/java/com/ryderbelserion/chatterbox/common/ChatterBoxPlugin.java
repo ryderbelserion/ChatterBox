@@ -20,7 +20,7 @@ import java.nio.file.Files;
 import java.util.*;
 import java.util.function.Consumer;
 
-public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKyori<S>, A extends AbstractSenderAdapter<Component, S>> extends ChatterBox<Component, S, A, F> {
+public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKyori<S>, A extends AbstractSenderAdapter<Component, S, F>> extends ChatterBox<Component, S, A, F> {
 
     protected final ConfigManager configManager;
     protected final F fusion;
@@ -35,14 +35,6 @@ public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKy
         this.configManager = new ConfigManager(this.path);
 
         this.fusion = fusion;
-    }
-
-    public void broadcast(final S sender, final String message, final Map<String, String> placeholders) {
-
-    }
-
-    public void broadcast(final String message, final Map<String, String> placeholders) {
-
     }
 
     public void runTask(final Consumer<R> consumer, final long seconds, final long delay) {
@@ -205,11 +197,11 @@ public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKy
     }
 
     @Override
-    public final ServerAdapter getServerAdapter() {
+    public @NonNull final ServerAdapter getServerAdapter() {
         return this.serverAdapter;
     }
 
-    public final Map<String, String> getPlaceholders(@Nullable final AbstractSenderAdapter<Component, S> user, final String playerName) {
+    public final Map<String, String> getPlaceholders(@Nullable final AbstractSenderAdapter<Component, S, F> user, final String playerName) {
         final Map<String, String> placeholders = new HashMap<>();
 
         placeholders.putIfAbsent("{player}", playerName);

@@ -2,7 +2,7 @@ package com.ryderbelserion.chatterbox;
 
 import com.ryderbelserion.chatterbox.api.ChatterBox;
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ChatterBoxProvider {
 
@@ -18,7 +18,7 @@ public class ChatterBoxProvider {
     }
 
     @ApiStatus.Internal
-    public static void register(@NotNull final ChatterBox instance) {
+    public static void register(@NonNull final ChatterBox instance) {
         ChatterBoxProvider.instance = instance;
     }
 

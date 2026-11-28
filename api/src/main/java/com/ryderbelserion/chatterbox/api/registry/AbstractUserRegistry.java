@@ -1,11 +1,12 @@
 package com.ryderbelserion.chatterbox.api.registry;
 
 import com.ryderbelserion.chatterbox.api.adapters.AbstractSenderAdapter;
+import com.ryderbelserion.fusion.kyori.FusionKyori;
 import org.jspecify.annotations.NonNull;
 import java.util.Optional;
 import java.util.UUID;
 
-public interface AbstractUserRegistry<C, S, A extends AbstractSenderAdapter<C, S>> {
+public interface AbstractUserRegistry<C, S, A extends AbstractSenderAdapter<C, S, F>, F extends FusionKyori<S>> {
 
     Optional<A> getUser(@NonNull final UUID uuid);
 

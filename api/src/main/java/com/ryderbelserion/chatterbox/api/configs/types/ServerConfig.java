@@ -1,7 +1,7 @@
 package com.ryderbelserion.chatterbox.api.configs.types;
 
 import com.ryderbelserion.chatterbox.api.enums.FileKeys;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.spongepowered.configurate.CommentedConfigurationNode;
 
 public class ServerConfig {
@@ -14,7 +14,7 @@ public class ServerConfig {
         this.filterConfig = new FilterConfig(config.node("settings", "log-filter"));
     }
 
-    public @NotNull final FilterConfig getFilterConfig() {
+    public @NonNull final FilterConfig getFilterConfig() {
         return this.filterConfig;
     }
 }

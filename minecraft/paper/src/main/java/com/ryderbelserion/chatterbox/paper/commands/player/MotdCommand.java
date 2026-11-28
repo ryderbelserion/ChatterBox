@@ -13,7 +13,7 @@ import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -21,7 +21,7 @@ import java.util.Map;
 public class MotdCommand extends ChatterBoxCommand {
 
     @Override
-    public void run(@NotNull final PaperCommandContext context) {
+    public void run(@NonNull final PaperCommandContext context) {
         final CommandSender sender = context.getSender();
 
         final Map<String, String> placeholders = new HashMap<>();
@@ -44,7 +44,7 @@ public class MotdCommand extends ChatterBoxCommand {
     }
 
     @Override
-    public @NotNull final LiteralCommandNode<CommandSourceStack> literal() {
+    public @NonNull final LiteralCommandNode<CommandSourceStack> literal() {
         return Commands.literal("motd").requires(this::requirement)
                 .executes(context -> {
                     run(new PaperCommandContext(context));
@@ -54,7 +54,7 @@ public class MotdCommand extends ChatterBoxCommand {
     }
 
     @Override
-    public @NotNull final List<PermissionContext> getPermissions() {
+    public @NonNull final List<PermissionContext> getPermissions() {
         return List.of(
                 ServerPermissions.motd.getContext(),
 
@@ -67,7 +67,7 @@ public class MotdCommand extends ChatterBoxCommand {
     }
 
     @Override
-    public final boolean requirement(@NotNull final CommandSourceStack context) {
+    public final boolean requirement(@NonNull final CommandSourceStack context) {
         boolean hasPermission = false;
 
         final CommandSender sender = context.getSender();

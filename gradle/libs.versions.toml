@@ -20,6 +20,7 @@ minecraft = "26.3" # https://minecraft.net
 
 ## Other API
 fusion = "4.72.0" # https://github.com/ryderbelserion/Fusion
+laser = "1.3.0" # https://github.com/ryderbelserion/Laser
 
 ## Metrics API
 bstats = "3.2.1" # https://bstats.org/docs
@@ -90,6 +91,9 @@ fusion-velocity = { module = "com.ryderbelserion.fusion:fusion-velocity", versio
 fusion-paper = { module = "com.ryderbelserion.fusion:fusion-paper", version.ref = "fusion" }
 fusion-kyori = { module = "com.ryderbelserion.fusion:fusion-kyori", version.ref = "fusion" }
 fusion-core = { module = "com.ryderbelserion.fusion:fusion-kyori", version.ref = "fusion" }
+
+# https://github.com/ryderbelserion/Fusion
+laser-paper = { module = "com.ryderbelserion.laser:laser-paper", version.ref = "laser" }
 
 # https://fabricmc.net/develop/
 fabric-api = { group = "net.fabricmc.fabric-api", name = "fabric-api", version.ref = "fabric-api" }

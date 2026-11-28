@@ -13,7 +13,7 @@ import com.velocitypowered.api.command.CommandSource;
 import com.velocitypowered.api.proxy.Player;
 import com.velocitypowered.api.proxy.ServerConnection;
 import com.velocitypowered.api.proxy.server.RegisteredServer;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.spongepowered.configurate.CommentedConfigurationNode;
 import java.util.List;
 import java.util.Map;
@@ -22,7 +22,7 @@ import java.util.Optional;
 public class HubCommand extends ChatterBoxCommand {
 
     @Override
-    public void run(@NotNull final VelocityCommandContext context) {
+    public void run(@NonNull final VelocityCommandContext context) {
         final CommandSource source = context.getSource();
 
         if (!context.isPlayer()) {
@@ -83,7 +83,7 @@ public class HubCommand extends ChatterBoxCommand {
     }
 
     @Override
-    public @NotNull final LiteralCommandNode<CommandSource> literal() {
+    public @NonNull final LiteralCommandNode<CommandSource> literal() {
         return BrigadierCommand.literalArgumentBuilder("hub").requires(this::requirement)
                 .executes(context -> {
                     run(new VelocityCommandContext(context));
@@ -93,7 +93,7 @@ public class HubCommand extends ChatterBoxCommand {
     }
 
     @Override
-    public @NotNull final List<PermissionContext> getPermissions() {
+    public @NonNull final List<PermissionContext> getPermissions() {
         return List.of(
                 Permissions.hub.getContext(),
 
@@ -105,7 +105,7 @@ public class HubCommand extends ChatterBoxCommand {
     }
 
     @Override
-    public final boolean requirement(@NotNull final CommandSource context) {
+    public final boolean requirement(@NonNull final CommandSource context) {
         boolean hasPermission = false;
 
         for (final PermissionContext permissionContext : getPermissions()) {

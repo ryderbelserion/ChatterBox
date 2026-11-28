@@ -7,7 +7,7 @@ import com.ryderbelserion.chatterbox.common.enums.messages.Messages;
 import com.ryderbelserion.chatterbox.hytale.ChatterBox;
 import com.ryderbelserion.chatterbox.hytale.api.ChatterBoxHytale;
 import com.ryderbelserion.chatterbox.hytale.api.registry.adapters.HytaleSenderAdapter;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ReloadCommand extends CommandBase {
 
@@ -24,7 +24,7 @@ public class ReloadCommand extends CommandBase {
     }
 
     @Override
-    protected void executeSync(@NotNull final CommandContext context) {
+    protected void executeSync(@NonNull final CommandContext context) {
         this.adapter.sendMessage(context.sender(), Messages.reload_plugin.getKey());
 
         this.platform.reload();

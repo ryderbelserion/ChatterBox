@@ -11,7 +11,7 @@ import com.ryderbelserion.fusion.api.FusionProvider;
 import com.ryderbelserion.fusion.api.objects.FusionKey;
 import com.ryderbelserion.fusion.hytale.FusionHytale;
 import com.ryderbelserion.fusion.kyori.api.mods.ModRegistry;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.jetbrains.annotations.Nullable;
 import java.util.UUID;
 
@@ -34,22 +34,22 @@ public class HytaleUserAdapter extends AbstractUser {
     }
 
     @Override
-    public @NotNull final UUID getUniqueId() {
+    public @NonNull final UUID getUniqueId() {
         return this.player == null ? ChatterBoxPlugin.CONSOLE_UUID : this.player.getUuid();
     }
 
     @Override
-    public @NotNull final String getUsername() {
+    public @NonNull final String getUsername() {
         return this.player == null ? ChatterBoxPlugin.CONSOLE_NAME : this.player.getUsername();
     }
 
     @Override
-    public @NotNull final FusionKey getLocaleKey() {
+    public @NonNull final FusionKey getLocaleKey() {
         return this.player == null ? ChatterBox.default_locale : this.locale;
     }
 
     @Override
-    public @NotNull final GroupAdapter getGroupAdapter() {
+    public @NonNull final GroupAdapter getGroupAdapter() {
         return this.registry.getMod(Support.luckperms_hytale).isEnabled() ? new GroupAdapter(getUniqueId()) : new GroupAdapter();
     }
 }

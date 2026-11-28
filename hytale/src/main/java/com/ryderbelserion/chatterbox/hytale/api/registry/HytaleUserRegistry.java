@@ -10,7 +10,6 @@ import com.ryderbelserion.chatterbox.hytale.api.registry.adapters.HytaleUserAdap
 import com.ryderbelserion.fusion.api.enums.Level;
 import com.ryderbelserion.fusion.files.FileManager;
 import com.ryderbelserion.fusion.hytale.FusionHytale;
-import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 
 import java.io.IOException;
@@ -93,19 +92,19 @@ public class HytaleUserRegistry implements AbstractUserRegistry<PlayerRef> {
     }
 
     @Override
-    public HytaleUserAdapter removeUser(@NotNull final UUID uuid) {
+    public HytaleUserAdapter removeUser(@NonNull final UUID uuid) {
         this.fileManager.removeFile(this.userPath.resolve("%s.json".formatted(uuid)));
 
         return this.users.remove(uuid);
     }
 
     @Override
-    public Optional<HytaleUserAdapter> getUser(@NotNull final UUID uuid) {
+    public Optional<HytaleUserAdapter> getUser(@NonNull final UUID uuid) {
         return Optional.ofNullable(this.users.get(uuid));
     }
 
     @Override
-    public @NotNull final AbstractUser getConsole() {
+    public @NonNull final AbstractUser getConsole() {
         return this.users.get(ChatterBoxPlugin.CONSOLE_UUID);
     }
 }

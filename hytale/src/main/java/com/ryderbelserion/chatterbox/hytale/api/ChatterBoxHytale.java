@@ -16,7 +16,6 @@ import com.ryderbelserion.chatterbox.hytale.api.registry.adapters.HytaleSenderAd
 import com.ryderbelserion.chatterbox.common.ChatterBoxPlugin;
 import com.ryderbelserion.fusion.hytale.FusionHytale;
 import org.bstats.hytale.Metrics;
-import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 import java.util.Map;
 import java.util.UUID;
@@ -31,7 +30,7 @@ public class ChatterBoxHytale extends ChatterBoxPlugin<IMessageReceiver, Runnabl
 
     private final ChatterBox plugin;
 
-    public ChatterBoxHytale(@NotNull final ChatterBox plugin, @NotNull final FusionHytale fusion) {
+    public ChatterBoxHytale(@NonNull final ChatterBox plugin, @NonNull final FusionHytale fusion) {
         super(fusion);
 
         this.plugin = plugin;
@@ -57,17 +56,17 @@ public class ChatterBoxHytale extends ChatterBoxPlugin<IMessageReceiver, Runnabl
     }
 
     @Override
-    public @NotNull final HytaleSenderAdapter getSenderAdapter() {
+    public @NonNull final HytaleSenderAdapter getSenderAdapter() {
         return this.userAdapter;
     }
 
     @Override
-    public @NotNull final HytaleUserRegistry getUserRegistry() {
+    public @NonNull final HytaleUserRegistry getUserRegistry() {
         return this.userRegistry;
     }
 
     @Override
-    public @NotNull final ServerPlatform getPlatform() {
+    public @NonNull final ServerPlatform getPlatform() {
         return ServerPlatform.HYTALE;
     }
 
@@ -82,7 +81,7 @@ public class ChatterBoxHytale extends ChatterBoxPlugin<IMessageReceiver, Runnabl
     }
 
     @Override
-    public void runTask(@NotNull Consumer<Runnable> consumer, final long seconds, final long delay) {
+    public void runTask(@NonNull Consumer<Runnable> consumer, final long seconds, final long delay) {
         final ScheduledExecutorService executor = HytaleServer.SCHEDULED_EXECUTOR;
 
         final Runnable runnable = new Runnable() {
@@ -107,23 +106,23 @@ public class ChatterBoxHytale extends ChatterBoxPlugin<IMessageReceiver, Runnabl
     }
 
     @Override
-    public void broadcast(@NotNull final IMessageReceiver sender, @NotNull final String message, @NotNull final Map<String, String> placeholders) {
+    public void broadcast(@NonNull final IMessageReceiver sender, @NonNull final String message, @NonNull final Map<String, String> placeholders) {
         final FusionHytale fusion = (FusionHytale) this.fusion;
 
         sender.sendMessage(fusion.asMessage(sender, message, placeholders));
     }
 
     @Override
-    public void broadcast(@NotNull final String message, @NotNull final Map<String, String> placeholders) {
+    public void broadcast(@NonNull final String message, @NonNull final Map<String, String> placeholders) {
         broadcast(Universe.get(), message, placeholders);
     }
 
     @Override
     public void sendTitle(
-            @NotNull final IMessageReceiver sender,
+            @NonNull final IMessageReceiver sender,
             final boolean alertServer,
-            @NotNull final String title, @NotNull final String subtitle, final int duration, final int fadeIn, final int fadeOut,
-            @NotNull final Map<String, String> placeholders
+            @NonNull final String title, @NonNull final String subtitle, final int duration, final int fadeIn, final int fadeOut,
+            @NonNull final Map<String, String> placeholders
     ) {
         final Universe universe = Universe.get();
 

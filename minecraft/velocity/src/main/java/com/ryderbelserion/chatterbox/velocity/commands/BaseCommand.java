@@ -7,18 +7,18 @@ import com.ryderbelserion.fusion.velocity.commands.context.VelocityCommandContex
 import com.ryderbelserion.fusion.kyori.permissions.PermissionContext;
 import com.velocitypowered.api.command.BrigadierCommand;
 import com.velocitypowered.api.command.CommandSource;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import java.util.List;
 
 public class BaseCommand extends ChatterBoxCommand {
 
     @Override
-    public @NotNull final LiteralCommandNode<CommandSource> literal() {
+    public @NonNull final LiteralCommandNode<CommandSource> literal() {
         return BrigadierCommand.literalArgumentBuilder("cbv").requires(this::requirement).build();
     }
 
     @Override
-    public @NotNull final List<PermissionContext> getPermissions() {
+    public @NonNull final List<PermissionContext> getPermissions() {
         return List.of(
                 Permissions.use.getContext(),
 
@@ -30,7 +30,7 @@ public class BaseCommand extends ChatterBoxCommand {
     }
 
     @Override
-    public final boolean requirement(@NotNull final CommandSource context) {
+    public final boolean requirement(@NonNull final CommandSource context) {
         boolean hasPermission = false;
 
         for (final PermissionContext permissionContext : getPermissions()) {
@@ -47,5 +47,5 @@ public class BaseCommand extends ChatterBoxCommand {
     }
 
     @Override
-    public void run(@NotNull final VelocityCommandContext context) {}
+    public void run(@NonNull final VelocityCommandContext context) {}
 }

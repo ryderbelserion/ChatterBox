@@ -1,7 +1,7 @@
 package com.ryderbelserion.chatterbox.api.configs.types.discord.features.alerts;
 
 import com.ryderbelserion.chatterbox.ChatterBoxProvider;
-import com.ryderbelserion.chatterbox.common.ChatterBoxPlugin;
+import com.ryderbelserion.chatterbox.api.ChatterBox;
 import com.ryderbelserion.discord.api.embeds.Embed;
 import com.ryderbelserion.discord.api.enums.alerts.PlayerAlert;
 import com.ryderbelserion.discord.api.utils.RoleUtils;
@@ -13,7 +13,7 @@ import net.dv8tion.jda.api.entities.Member;
 import net.dv8tion.jda.api.entities.MessageEmbed;
 import net.dv8tion.jda.api.entities.RoleColors;
 import net.dv8tion.jda.api.entities.channel.concrete.TextChannel;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.spongepowered.configurate.CommentedConfigurationNode;
 import java.awt.*;
 import java.time.LocalDateTime;
@@ -28,7 +28,7 @@ import java.util.Map;
 
 public class PlayerAlertConfig {
 
-    private final ChatterBoxPlugin plugin = (ChatterBoxPlugin) ChatterBoxProvider.getInstance();
+    private final ChatterBox plugin = ChatterBoxProvider.getInstance();
 
     private final FusionKyori fusion = (FusionKyori) FusionProvider.api();
 
@@ -36,7 +36,7 @@ public class PlayerAlertConfig {
     private final CommentedConfigurationNode configuration;
     private final String timezone;
 
-    public PlayerAlertConfig(@NotNull final String timezone, @NotNull final CommentedConfigurationNode configuration) {
+    public PlayerAlertConfig(@NonNull final String timezone, @NonNull final CommentedConfigurationNode configuration) {
         this.channels.put("chat_alert", StringUtils.getStringList(configuration.node("chat-alert", "channels")));
         this.channels.put("join_alert", StringUtils.getStringList(configuration.node("join-alert", "channels")));
         this.channels.put("quit_alert", StringUtils.getStringList(configuration.node("quit-alert", "channels")));
@@ -45,7 +45,7 @@ public class PlayerAlertConfig {
         this.timezone = timezone;
     }
 
-    public void sendMinecraft(@NotNull final Member member, @NotNull final String id, @NotNull final String message, @NotNull final PlayerAlert alert, @NotNull final Map<String, String> placeholders) {
+    public void sendMinecraft(@NonNull final Member member, @NonNull final String id, @NonNull final String message, @NonNull final PlayerAlert alert, @NonNull final Map<String, String> placeholders) {
         if (this.channels.isEmpty()) {
             return;
         }
@@ -97,11 +97,11 @@ public class PlayerAlertConfig {
         }
     }
 
-    public void sendMinecraft(@NotNull final Member member, @NotNull final String id, @NotNull final String message, @NotNull final PlayerAlert alert) {
+    public void sendMinecraft(@NonNull final Member member, @NonNull final String id, @NonNull final String message, @NonNull final PlayerAlert alert) {
         sendMinecraft(member, id, message, alert, Map.of());
     }
 
-    public <S> void sendDiscord(@NotNull final S sender, @NotNull final Guild guild, @NotNull final PlayerAlert status, @NotNull final Map<String, String> placeholders) {
+    public <S> void sendDiscord(@NonNull final S sender, @NonNull final Guild guild, @NonNull final PlayerAlert status, @NonNull final Map<String, String> placeholders) {
         if (this.channels.isEmpty()) {
             return;
         }
@@ -183,11 +183,11 @@ public class PlayerAlertConfig {
         }
     }
 
-    public <S> void sendDiscord(@NotNull final S sender, @NotNull final Guild guild, final PlayerAlert status) {
+    public <S> void sendDiscord(@NonNull final S sender, @NonNull final Guild guild, final PlayerAlert status) {
         sendDiscord(sender, guild, status, Map.of());
     }
 
-    public <S> Embed buildEmbed(@NotNull final S sender, @NotNull final CommentedConfigurationNode configuration, @NotNull final Map<String, String> placeholders) {
+    public <S> Embed buildEmbed(@NonNull final S sender, @NonNull final CommentedConfigurationNode configuration, @NonNull final Map<String, String> placeholders) {
         final Embed embed = new Embed();
 
         embed.title(this.fusion.parse(sender, configuration.node("title").getString(""), placeholders));

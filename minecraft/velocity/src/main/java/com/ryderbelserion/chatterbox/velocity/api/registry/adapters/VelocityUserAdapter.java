@@ -12,7 +12,7 @@ import com.ryderbelserion.fusion.kyori.api.mods.objects.Mod;
 import com.ryderbelserion.fusion.velocity.FusionVelocity;
 import com.velocitypowered.api.command.CommandSource;
 import com.velocitypowered.api.proxy.Player;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.jetbrains.annotations.Nullable;
 import java.util.UUID;
 
@@ -35,22 +35,22 @@ public class VelocityUserAdapter extends IUser {
     }
 
     @Override
-    public @NotNull final UUID getUniqueId() {
+    public @NonNull final UUID getUniqueId() {
         return this.player == null ? ChatterBoxPlugin.CONSOLE_UUID : this.player.getUniqueId();
     }
 
     @Override
-    public @NotNull final String getUsername() {
+    public @NonNull final String getUsername() {
         return this.player == null ? ChatterBoxPlugin.CONSOLE_NAME : this.player.getUsername();
     }
 
     @Override
-    public @NotNull final FusionKey getLocaleKey() {
+    public @NonNull final FusionKey getLocaleKey() {
         return this.player == null ? ChatterBox.default_locale : this.locale;
     }
 
     @Override
-    public @NotNull final GroupAdapter getGroupAdapter() {
+    public @NonNull final GroupAdapter getGroupAdapter() {
         final Mod mod = this.registry.getMod(Support.luckperms_minecraft);
 
         if (!mod.isEnabled()) {

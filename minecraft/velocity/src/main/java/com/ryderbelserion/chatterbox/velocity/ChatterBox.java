@@ -14,7 +14,7 @@ import com.velocitypowered.api.plugin.annotation.DataDirectory;
 import com.velocitypowered.api.proxy.ProxyServer;
 import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import org.bstats.velocity.Metrics;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import java.nio.file.Path;
 
 @Plugin(id = "chatterbox", name = "ChatterBox", version = "1.0.0",
@@ -30,7 +30,7 @@ public class ChatterBox {
     private final ProxyServer server;
 
     @Inject
-    public ChatterBox(@NotNull final ProxyServer server, @NotNull final Metrics.Factory factory, @NotNull final ComponentLogger logger, @NotNull final PluginDescription description, @DataDirectory final Path directory) {
+    public ChatterBox(@NonNull final ProxyServer server, @NonNull final Metrics.Factory factory, @NonNull final ComponentLogger logger, @NonNull final PluginDescription description, @DataDirectory final Path directory) {
         instance = this;
 
         this.description = description;
@@ -61,23 +61,23 @@ public class ChatterBox {
         }
     }
 
-    public @NotNull final PluginDescription getDescription() {
+    public @NonNull final PluginDescription getDescription() {
         return this.description;
     }
 
-    public @NotNull final ChatterBoxVelocity getPlatform() {
+    public @NonNull final ChatterBoxVelocity getPlatform() {
         return this.platform;
     }
 
-    public @NotNull final Metrics.Factory getFactory() {
+    public @NonNull final Metrics.Factory getFactory() {
         return this.factory;
     }
 
-    public @NotNull final FusionVelocity getFusion() {
+    public @NonNull final FusionVelocity getFusion() {
         return this.fusion;
     }
 
-    public @NotNull final ProxyServer getServer() {
+    public @NonNull final ProxyServer getServer() {
         return this.server;
     }
 

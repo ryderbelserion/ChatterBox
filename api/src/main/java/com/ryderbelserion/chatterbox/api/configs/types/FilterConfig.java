@@ -6,7 +6,7 @@ import com.ryderbelserion.fusion.api.enums.Level;
 import com.ryderbelserion.fusion.core.utils.StringUtils;
 import com.ryderbelserion.fusion.kyori.FusionKyori;
 import org.apache.logging.log4j.spi.StandardLevel;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.spongepowered.configurate.CommentedConfigurationNode;
 import org.spongepowered.configurate.serialize.SerializationException;
 import java.util.List;
@@ -22,7 +22,7 @@ public class FilterConfig {
     private final boolean isEnabled;
     private final boolean useRegex;
 
-    public FilterConfig(@NotNull final CommentedConfigurationNode configuration) {
+    public FilterConfig(@NonNull final CommentedConfigurationNode configuration) {
         this.isEnabled = configuration.node("enabled").getBoolean(false);
         this.messages = StringUtils.getStringList(configuration.node("blocked"), List.of());
         this.useRegex = configuration.node("use-regex").getBoolean(false);
@@ -38,11 +38,11 @@ public class FilterConfig {
         this.level = index;
     }
 
-    public @NotNull final List<String> getMessages() {
+    public @NonNull final List<String> getMessages() {
         return this.messages;
     }
 
-    public @NotNull final StandardLevel getLevel() {
+    public @NonNull final StandardLevel getLevel() {
         return this.level;
     }
 

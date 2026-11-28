@@ -13,7 +13,7 @@ import com.ryderbelserion.fusion.paper.builders.commands.context.PaperCommandCon
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import org.bukkit.command.CommandSender;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import java.util.List;
 import java.util.Map;
 import static io.papermc.paper.command.brigadier.Commands.argument;
@@ -21,7 +21,7 @@ import static io.papermc.paper.command.brigadier.Commands.argument;
 public class BroadcastCommand extends ChatterBoxCommand {
 
     @Override
-    public void run(@NotNull final PaperCommandContext context) {
+    public void run(@NonNull final PaperCommandContext context) {
         final CommandSender sender = context.getSender();
 
         context.getStringArgument("message").ifPresentOrElse(message -> this.platform.broadcast(sender, Message.broadcast_format.getMessage(sender), Map.of(
@@ -30,7 +30,7 @@ public class BroadcastCommand extends ChatterBoxCommand {
     }
 
     @Override
-    public @NotNull final LiteralCommandNode<CommandSourceStack> literal() {
+    public @NonNull final LiteralCommandNode<CommandSourceStack> literal() {
         final LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("broadcast").requires(this::requirement);
 
         final RequiredArgumentBuilder<CommandSourceStack, String> arg1 = argument("message", StringArgumentType.greedyString()).suggests((context, builder) -> builder.buildFuture())
@@ -44,7 +44,7 @@ public class BroadcastCommand extends ChatterBoxCommand {
     }
 
     @Override
-    public @NotNull final List<PermissionContext> getPermissions() {
+    public @NonNull final List<PermissionContext> getPermissions() {
         return List.of(
                 ServerPermissions.broadcast.getContext(),
 
@@ -56,7 +56,7 @@ public class BroadcastCommand extends ChatterBoxCommand {
     }
 
     @Override
-    public final boolean requirement(@NotNull final CommandSourceStack context) {
+    public final boolean requirement(@NonNull final CommandSourceStack context) {
         boolean hasPermission = false;
 
         final CommandSender sender = context.getSender();

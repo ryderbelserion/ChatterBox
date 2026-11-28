@@ -11,7 +11,7 @@ import net.dv8tion.jda.api.entities.Guild;
 import net.dv8tion.jda.api.requests.GatewayIntent;
 import net.dv8tion.jda.api.utils.cache.CacheFlag;
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import java.util.List;
 import java.util.Map;
 
@@ -20,7 +20,7 @@ public class DiscordManager {
     private final ChatterBoxPlugin instance;
     private final FusionKyori fusion;
 
-    public DiscordManager(@NotNull final FusionKyori fusion, @NotNull final ChatterBoxPlugin instance) {
+    public DiscordManager(@NonNull final FusionKyori fusion, @NonNull final ChatterBoxPlugin instance) {
         this.instance = instance;
         this.fusion = fusion;
     }
@@ -89,11 +89,11 @@ public class DiscordManager {
     }
 
     @ApiStatus.Internal
-    public @NotNull final DiscordBot getBot() {
+    public @NonNull final DiscordBot getBot() {
         return this.bot;
     }
 
-    public @NotNull final Guild getGuild() {
+    public @NonNull final Guild getGuild() {
         return this.bot.getGuild();
     }
 }

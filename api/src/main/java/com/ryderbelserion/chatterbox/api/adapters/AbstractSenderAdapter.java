@@ -9,7 +9,6 @@ import com.ryderbelserion.fusion.api.objects.FusionKey;
 import com.ryderbelserion.fusion.core.api.registry.message.MessageRegistry;
 import com.ryderbelserion.fusion.kyori.FusionKyori;
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -17,13 +16,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-public abstract class AbstractSenderAdapter<C, S> {
+public abstract class AbstractSenderAdapter<C, S, F extends FusionKyori<S>> {
 
     protected final FusionKyori<S> fusion = (FusionKyori<S>) FusionProvider.api();
 
     protected final MessageRegistry registry = this.fusion.getMessageRegistry();
 
-    protected final ChatterBox<C, S, ?> instance = ChatterBoxProvider.getInstance();
+    protected final ChatterBox<C, S, AbstractSenderAdapter<C, S, F>, F> instance = ChatterBoxProvider.getInstance();
 
     protected final AbstractStorageHolder holder = this.instance.getStorageHolder();
 
@@ -63,15 +62,15 @@ public abstract class AbstractSenderAdapter<C, S> {
         sendMessage(id, new HashMap<>());
     }
 
-    public void addUserState(@NotNull final UserState state) {
+    public void addUserState(@NonNull final UserState state) {
         this.states.add(state);
     }
 
-    public void removeUserState(@NotNull final UserState state) {
+    public void removeUserState(@NonNull final UserState state) {
         this.states.remove(state);
     }
 
-    public boolean hasUserState(@NotNull final UserState state) {
+    public boolean hasUserState(@NonNull final UserState state) {
         return this.states.contains(state);
     }
 

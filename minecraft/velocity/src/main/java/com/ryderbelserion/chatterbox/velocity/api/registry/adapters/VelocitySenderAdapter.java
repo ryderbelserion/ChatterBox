@@ -14,7 +14,6 @@ import com.velocitypowered.api.proxy.ConsoleCommandSource;
 import com.velocitypowered.api.proxy.Player;
 import com.velocitypowered.api.proxy.ProxyServer;
 import net.kyori.adventure.text.Component;
-import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 import org.spongepowered.configurate.CommentedConfigurationNode;
 import java.util.ArrayList;
@@ -33,7 +32,7 @@ public class VelocitySenderAdapter extends ISenderAdapter<Component, CommandSour
     private final FusionVelocity fusion;
     private final ProxyServer server;
 
-    public VelocitySenderAdapter(@NotNull final ChatterBoxVelocity platform) {
+    public VelocitySenderAdapter(@NonNull final ChatterBoxVelocity platform) {
         super(platform);
 
         this.userRegistry = platform.getUserRegistry();
@@ -44,7 +43,7 @@ public class VelocitySenderAdapter extends ISenderAdapter<Component, CommandSour
     }
 
     @Override
-    public UUID getUniqueId(@NotNull final CommandSource sender) {
+    public UUID getUniqueId(@NonNull final CommandSource sender) {
         if (sender instanceof Player player) {
             return player.getUniqueId();
         }
@@ -53,7 +52,7 @@ public class VelocitySenderAdapter extends ISenderAdapter<Component, CommandSour
     }
 
     @Override
-    public String getName(@NotNull final CommandSource sender) {
+    public String getName(@NonNull final CommandSource sender) {
         if (sender instanceof Player player) {
             return player.getUsername();
         }
@@ -62,7 +61,7 @@ public class VelocitySenderAdapter extends ISenderAdapter<Component, CommandSour
     }
 
     @Override
-    public void sendMessage(@NotNull final CommandSource sender, @NotNull final FusionKey id, @NotNull final Map<String, String> placeholders) {
+    public void sendMessage(@NonNull final CommandSource sender, @NonNull final FusionKey id, @NonNull final Map<String, String> placeholders) {
         final Component component = getComponent(sender, id, placeholders);
 
         if (component.equals(Component.empty())) {
@@ -73,7 +72,7 @@ public class VelocitySenderAdapter extends ISenderAdapter<Component, CommandSour
     }
 
     @Override
-    public void broadcast(@NonNull final CommandSource sender, @NotNull final FusionKey id, @NotNull final Map<String, String> placeholders) {
+    public void broadcast(@NonNull final CommandSource sender, @NonNull final FusionKey id, @NonNull final Map<String, String> placeholders) {
         final Component component = getComponent(sender, id, placeholders);
 
         if (component.equals(Component.empty())) {
@@ -84,7 +83,7 @@ public class VelocitySenderAdapter extends ISenderAdapter<Component, CommandSour
     }
 
     @Override
-    public Component getComponent(@NotNull final CommandSource sender, @NotNull final FusionKey id, @NotNull final Map<String, String> placeholders) {
+    public Component getComponent(@NonNull final CommandSource sender, @NonNull final FusionKey id, @NonNull final Map<String, String> placeholders) {
         final Map<String, String> map = new HashMap<>(placeholders);
 
         final CommentedConfigurationNode configuration = FileKeys.config.getConfig();
@@ -119,7 +118,7 @@ public class VelocitySenderAdapter extends ISenderAdapter<Component, CommandSour
     }
 
     @Override
-    public String getMessage(@NotNull final CommandSource sender, @NotNull final FusionKey id, @NotNull final Map<String, String> placeholders) {
+    public String getMessage(@NonNull final CommandSource sender, @NonNull final FusionKey id, @NonNull final Map<String, String> placeholders) {
         final List<String> values = new ArrayList<>();
 
         this.messageRegistry.getMessage(id).ifPresent(value -> values.add(value.getValue()));
@@ -142,7 +141,7 @@ public class VelocitySenderAdapter extends ISenderAdapter<Component, CommandSour
     }
 
     @Override
-    public boolean isConsole(@NotNull final CommandSource sender) {
+    public boolean isConsole(@NonNull final CommandSource sender) {
         return sender instanceof ConsoleCommandSource;
     }
 }

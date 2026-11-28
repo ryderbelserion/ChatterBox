@@ -11,7 +11,7 @@ import com.ryderbelserion.chatterbox.common.enums.messages.Messages;
 import com.ryderbelserion.chatterbox.hytale.ChatterBox;
 import com.ryderbelserion.chatterbox.hytale.api.ChatterBoxHytale;
 import com.ryderbelserion.chatterbox.hytale.api.registry.adapters.HytaleSenderAdapter;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class MuteChatCommand extends CommandBase {
 
@@ -30,7 +30,7 @@ public class MuteChatCommand extends CommandBase {
     }
 
     @Override
-    protected void executeSync(@NotNull final CommandContext context) {
+    protected void executeSync(@NonNull final CommandContext context) {
         final CommandSender sender = context.sender();
 
         final boolean isMuted = this.serverAdapter.hasState(ServerState.chat_muted);

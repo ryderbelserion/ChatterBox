@@ -11,13 +11,13 @@ import com.ryderbelserion.fusion.kyori.FusionKyori;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NullMarked;
 import java.nio.file.Path;
+import java.util.Map;
 import java.util.UUID;
 
 @NullMarked
-public abstract class ChatterBox<C, S, A extends AbstractSenderAdapter<C, S>, F extends FusionKyori<S>> {
+public abstract class ChatterBox<C, S, A extends AbstractSenderAdapter<C, S, F>, F extends FusionKyori<S>> {
 
     public static final UUID CONSOLE_UUID = new UUID(0, 0);
-
     public static final String CONSOLE_NAME = "Console";
 
     public static final String namespace = "chatterbox";
@@ -29,7 +29,15 @@ public abstract class ChatterBox<C, S, A extends AbstractSenderAdapter<C, S>, F 
         this.path = path;
     }
 
-    public abstract AbstractUserRegistry<C, S, A> getUserRegistry();
+    public void broadcast(final S sender, final String message, final Map<String, String> placeholders) {
+
+    }
+
+    public void broadcast(final String message, final Map<String, String> placeholders) {
+
+    }
+
+    public abstract AbstractUserRegistry<C, S, A, F> getUserRegistry();
 
     public abstract AbstractStorageHolder getStorageHolder();
 

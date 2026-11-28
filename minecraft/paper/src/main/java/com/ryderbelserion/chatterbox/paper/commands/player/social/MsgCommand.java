@@ -14,7 +14,7 @@ import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -23,7 +23,7 @@ import static io.papermc.paper.command.brigadier.Commands.argument;
 public class MsgCommand extends ChatterBoxCommand {
 
     @Override
-    public void run(@NotNull final PaperCommandContext context) {
+    public void run(@NonNull final PaperCommandContext context) {
         context.getStringArgument("player").ifPresent(arg1 -> {
             final CommandSender sender = context.getSender();
             final String name = sender.getName();
@@ -60,7 +60,7 @@ public class MsgCommand extends ChatterBoxCommand {
     }
 
     @Override
-    public @NotNull final LiteralCommandNode<CommandSourceStack> literal() {
+    public @NonNull final LiteralCommandNode<CommandSourceStack> literal() {
         final LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("msg").requires(this::requirement);
 
         final RequiredArgumentBuilder<CommandSourceStack, String> arg1 = argument("player", StringArgumentType.string()).suggests((context, builder) -> {
@@ -92,7 +92,7 @@ public class MsgCommand extends ChatterBoxCommand {
     }
 
     @Override
-    public @NotNull final List<PermissionContext> getPermissions() {
+    public @NonNull final List<PermissionContext> getPermissions() {
         return List.of(
                 new PermissionContext(
                         "chatterbox.message",
@@ -103,7 +103,7 @@ public class MsgCommand extends ChatterBoxCommand {
     }
 
     @Override
-    public final boolean requirement(@NotNull final CommandSourceStack context) {
+    public final boolean requirement(@NonNull final CommandSourceStack context) {
         return context.getSender().hasPermission(getPermissions().getFirst().getPermission());
     }
 }

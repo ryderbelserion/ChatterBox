@@ -13,7 +13,6 @@ import com.ryderbelserion.chatterbox.api.enums.FileKeys;
 import com.ryderbelserion.fusion.api.objects.FusionKey;
 import com.ryderbelserion.fusion.core.api.registry.message.MessageRegistry;
 import com.ryderbelserion.fusion.hytale.FusionHytale;
-import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 import org.spongepowered.configurate.CommentedConfigurationNode;
 import java.util.ArrayList;
@@ -30,7 +29,7 @@ public class HytaleSenderAdapter extends ISenderAdapter<Message, IMessageReceive
     private final HytaleUserRegistry userRegistry;
     private final FusionHytale fusion;
 
-    public HytaleSenderAdapter(@NotNull final ChatterBoxHytale platform) {
+    public HytaleSenderAdapter(@NonNull final ChatterBoxHytale platform) {
         super();
 
         this.messageRegistry = platform.getMessageRegistry();
@@ -40,7 +39,7 @@ public class HytaleSenderAdapter extends ISenderAdapter<Message, IMessageReceive
     }
 
     @Override
-    public UUID getUniqueId(@NotNull final IMessageReceiver sender) {
+    public UUID getUniqueId(@NonNull final IMessageReceiver sender) {
         if (sender instanceof PlayerRef player) {
             return player.getUuid();
         }
@@ -49,7 +48,7 @@ public class HytaleSenderAdapter extends ISenderAdapter<Message, IMessageReceive
     }
 
     @Override
-    public String getName(@NotNull final IMessageReceiver sender) {
+    public String getName(@NonNull final IMessageReceiver sender) {
         if (sender instanceof PlayerRef player) {
             return player.getUsername();
         }
@@ -58,7 +57,7 @@ public class HytaleSenderAdapter extends ISenderAdapter<Message, IMessageReceive
     }
 
     @Override
-    public void sendMessage(@NotNull final IMessageReceiver sender, @NotNull final FusionKey id, @NotNull final Map<String, String> placeholders) {
+    public void sendMessage(@NonNull final IMessageReceiver sender, @NonNull final FusionKey id, @NonNull final Map<String, String> placeholders) {
         final Message component = getComponent(sender, id, placeholders);
 
         if (component.equals(Message.empty())) {
@@ -69,7 +68,7 @@ public class HytaleSenderAdapter extends ISenderAdapter<Message, IMessageReceive
     }
 
     @Override
-    public void broadcast(@NonNull final IMessageReceiver sender, @NotNull final FusionKey id, @NotNull final Map<String, String> placeholders) {
+    public void broadcast(@NonNull final IMessageReceiver sender, @NonNull final FusionKey id, @NonNull final Map<String, String> placeholders) {
         final Message component = getComponent(sender, id, placeholders);
 
         if (component.equals(Message.empty())) {
@@ -80,7 +79,7 @@ public class HytaleSenderAdapter extends ISenderAdapter<Message, IMessageReceive
     }
 
     @Override
-    public Message getComponent(@NotNull final IMessageReceiver sender, @NotNull final FusionKey id, @NotNull final Map<String, String> placeholders) {
+    public Message getComponent(@NonNull final IMessageReceiver sender, @NonNull final FusionKey id, @NonNull final Map<String, String> placeholders) {
         final Map<String, String> map = new HashMap<>(placeholders);
 
         final CommentedConfigurationNode configuration = FileKeys.config.getConfig();
@@ -115,7 +114,7 @@ public class HytaleSenderAdapter extends ISenderAdapter<Message, IMessageReceive
     }
 
     @Override
-    public String getMessage(@NotNull final IMessageReceiver sender, @NotNull final FusionKey id, @NotNull final Map<String, String> placeholders) {
+    public String getMessage(@NonNull final IMessageReceiver sender, @NonNull final FusionKey id, @NonNull final Map<String, String> placeholders) {
         final List<String> values = new ArrayList<>();
 
         this.messageRegistry.getMessage(id).ifPresent(value -> values.add(value.getValue()));
@@ -138,7 +137,7 @@ public class HytaleSenderAdapter extends ISenderAdapter<Message, IMessageReceive
     }
 
     @Override
-    public boolean isConsole(@NotNull final IMessageReceiver sender) {
+    public boolean isConsole(@NonNull final IMessageReceiver sender) {
         return sender instanceof ConsoleSender;
     }
 }

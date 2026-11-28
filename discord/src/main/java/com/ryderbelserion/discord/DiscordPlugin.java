@@ -9,7 +9,7 @@ import net.dv8tion.jda.api.JDABuilder;
 import net.dv8tion.jda.api.entities.Guild;
 import net.dv8tion.jda.api.requests.GatewayIntent;
 import net.dv8tion.jda.api.utils.cache.CacheFlag;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -22,12 +22,12 @@ public abstract class DiscordPlugin {
     protected final JDA jda;
 
     public DiscordPlugin(
-            @NotNull final FusionCore fusion,
+            @NonNull final FusionCore fusion,
 
             // discord only
-            @NotNull final List<GatewayIntent> intents,
-            @NotNull final List<CacheFlag> flags,
-            @NotNull final String token
+            @NonNull final List<GatewayIntent> intents,
+            @NonNull final List<CacheFlag> flags,
+            @NonNull final String token
     ) {
         this.fusion = fusion;
 
@@ -41,33 +41,33 @@ public abstract class DiscordPlugin {
     protected Environment environment = Environment.CONSTRUCTION;
     protected CommandHandler commandHandler;
 
-    public abstract void onGuildReady(@NotNull final Guild guild);
+    public abstract void onGuildReady(@NonNull final Guild guild);
 
-    public void onReady(@NotNull final JDA jda) {
+    public void onReady(@NonNull final JDA jda) {
         this.commandHandler = new CommandHandler(jda);
     }
 
-    public abstract void onReload(@NotNull final JDA jda);
+    public abstract void onReload(@NonNull final JDA jda);
 
-    public abstract void onStop(@NotNull final JDA jda);
+    public abstract void onStop(@NonNull final JDA jda);
 
-    public void addEventListener(@NotNull final Object... listeners) {
+    public void addEventListener(@NonNull final Object... listeners) {
         this.jda.addEventListener(listeners);
     }
 
-    public @NotNull final Environment getEnvironment() {
+    public @NonNull final Environment getEnvironment() {
         return this.environment;
     }
 
-    public @NotNull final Path getAddonDirectory() {
+    public @NonNull final Path getAddonDirectory() {
         return getDirectory().resolve("addons");
     }
 
-    public @NotNull final Path getCacheDirectory() {
+    public @NonNull final Path getCacheDirectory() {
         return getDirectory().resolve("cache");
     }
 
-    public @NotNull final Path getDirectory() {
+    public @NonNull final Path getDirectory() {
         return this.fusion.getDataPath().resolve("discord");
     }
 
@@ -101,7 +101,7 @@ public abstract class DiscordPlugin {
         }
     }
 
-    public @NotNull final JDA getJDA() {
+    public @NonNull final JDA getJDA() {
         return this.jda;
     }
 }

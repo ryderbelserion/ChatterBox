@@ -9,7 +9,7 @@ import org.bukkit.Server;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import java.util.List;
 
 public class ChatterBox extends JavaPlugin {
@@ -52,11 +52,11 @@ public class ChatterBox extends JavaPlugin {
         server.getAsyncScheduler().cancelTasks(this);
     }
 
-    public @NotNull final ChatterBoxPlatform getPlatform() {
+    public @NonNull final ChatterBoxPlatform getPlatform() {
         return this.platform;
     }
 
-    public @NotNull final FusionPaper getFusion() {
+    public @NonNull final FusionPaper getFusion() {
         return this.fusion;
     }
 

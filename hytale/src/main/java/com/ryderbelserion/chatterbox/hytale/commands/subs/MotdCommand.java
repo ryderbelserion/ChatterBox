@@ -10,7 +10,7 @@ import com.ryderbelserion.chatterbox.hytale.api.ChatterBoxHytale;
 import com.ryderbelserion.chatterbox.hytale.api.registry.HytaleUserRegistry;
 import com.ryderbelserion.chatterbox.hytale.api.registry.adapters.HytaleSenderAdapter;
 import com.ryderbelserion.chatterbox.common.api.adapters.GroupAdapter;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -31,7 +31,7 @@ public class MotdCommand extends CommandBase {
     }
 
     @Override
-    protected void executeSync(@NotNull final CommandContext context) {
+    protected void executeSync(@NonNull final CommandContext context) {
         final CommandSender sender = context.sender();
 
         final Map<String, String> placeholders = new HashMap<>();

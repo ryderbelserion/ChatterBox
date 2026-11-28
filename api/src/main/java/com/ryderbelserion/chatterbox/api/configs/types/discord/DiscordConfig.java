@@ -4,7 +4,7 @@ import com.ryderbelserion.chatterbox.api.configs.types.discord.features.Presence
 import com.ryderbelserion.chatterbox.api.configs.types.discord.features.ServerConfig;
 import com.ryderbelserion.chatterbox.api.configs.types.discord.features.alerts.PlayerAlertConfig;
 import com.ryderbelserion.chatterbox.api.enums.FileKeys;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.spongepowered.configurate.CommentedConfigurationNode;
 import java.util.Collections;
 import java.util.HashMap;
@@ -22,7 +22,7 @@ public class DiscordConfig {
 
     private final CommentedConfigurationNode config;
 
-    public DiscordConfig(@NotNull final String timezone) {
+    public DiscordConfig(@NonNull final String timezone) {
         final CommentedConfigurationNode config = FileKeys.discord.getConfig();
 
         this.isServerAlertsEnabled = config.node("root", "alerts", "server").getBoolean(true);
@@ -74,23 +74,23 @@ public class DiscordConfig {
         }
     }
 
-    public @NotNull final Map<String, ServerConfig> getServers() {
+    public @NonNull final Map<String, ServerConfig> getServers() {
         return Collections.unmodifiableMap(this.servers);
     }
 
-    public @NotNull final PresenceConfig getPresenceConfig() {
+    public @NonNull final PresenceConfig getPresenceConfig() {
         return this.presenceConfig;
     }
 
-    public @NotNull final PlayerAlertConfig getAlertConfig() {
+    public @NonNull final PlayerAlertConfig getAlertConfig() {
         return this.alertConfig;
     }
 
-    public @NotNull final ServerConfig getDefault() {
+    public @NonNull final ServerConfig getDefault() {
         return this.servers.get("default");
     }
 
-    public @NotNull final Optional<ServerConfig> getServer(@NotNull final String name) {
+    public @NonNull final Optional<ServerConfig> getServer(@NonNull final String name) {
         return Optional.ofNullable(this.servers.get(name));
     }
 
@@ -102,7 +102,7 @@ public class DiscordConfig {
         return this.isServerAlertsEnabled;
     }
 
-    public @NotNull final String getToken() {
+    public @NonNull final String getToken() {
         return this.token;
     }
 

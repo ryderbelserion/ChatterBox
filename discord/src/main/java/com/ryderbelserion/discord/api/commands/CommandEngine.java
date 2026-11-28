@@ -3,23 +3,23 @@ package com.ryderbelserion.discord.api.commands;
 import net.dv8tion.jda.api.entities.User;
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
 import net.dv8tion.jda.api.hooks.ListenerAdapter;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public abstract class CommandEngine extends ListenerAdapter {
 
     private final String name;
     private final String description;
 
-    public CommandEngine(@NotNull final String name,
-                         @NotNull final String description) {
+    public CommandEngine(@NonNull final String name,
+                         @NonNull final String description) {
         this.name = name;
         this.description = description;
     }
 
-    protected abstract void perform(@NotNull final CommandContext context);
+    protected abstract void perform(@NonNull final CommandContext context);
 
     @Override
-    public void onSlashCommandInteraction(@NotNull SlashCommandInteractionEvent event) {
+    public void onSlashCommandInteraction(@NonNull SlashCommandInteractionEvent event) {
         final CommandContext context = new CommandContext(event);
 
         if (!event.getName().equalsIgnoreCase(this.name)) return;
@@ -31,11 +31,11 @@ public abstract class CommandEngine extends ListenerAdapter {
         perform(context);
     }
 
-    public @NotNull final String getName() {
+    public @NonNull final String getName() {
         return this.name;
     }
 
-    public @NotNull final String getDescription() {
+    public @NonNull final String getDescription() {
         return this.description;
     }
 }

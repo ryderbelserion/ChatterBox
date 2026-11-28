@@ -11,7 +11,7 @@ import com.ryderbelserion.chatterbox.hytale.listeners.chat.ChatListener;
 import com.ryderbelserion.fusion.hytale.FusionHytale;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import java.nio.file.Path;
 import java.util.List;
 
@@ -53,11 +53,11 @@ public class ChatterBox extends JavaPlugin {
         getCommandRegistry().registerCommand(new BaseCommand());
     }
 
-    public @NotNull final ChatterBoxHytale getPlatform() {
+    public @NonNull final ChatterBoxHytale getPlatform() {
         return this.plugin;
     }
 
-    public @NotNull final FusionHytale getFusion() {
+    public @NonNull final FusionHytale getFusion() {
         return this.fusion;
     }
 

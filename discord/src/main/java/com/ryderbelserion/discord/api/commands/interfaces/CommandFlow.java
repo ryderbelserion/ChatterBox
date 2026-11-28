@@ -4,33 +4,33 @@ import com.ryderbelserion.discord.api.commands.CommandEngine;
 import net.dv8tion.jda.api.entities.Guild;
 import net.dv8tion.jda.api.interactions.commands.OptionType;
 import net.dv8tion.jda.api.interactions.commands.build.OptionData;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 
 public interface CommandFlow {
 
-    void addCommand(@NotNull final CommandEngine engine);
+    void addCommand(@NonNull final CommandEngine engine);
 
-    void addCommand(@NotNull final CommandEngine engine, @NotNull final OptionData optionData);
+    void addCommand(@NonNull final CommandEngine engine, @NonNull final OptionData optionData);
 
-    void addCommand(@NotNull final CommandEngine engine, @NotNull final List<OptionData> optionDataList);
+    void addCommand(@NonNull final CommandEngine engine, @NonNull final List<OptionData> optionDataList);
 
-    void addCommand(@NotNull final CommandEngine engine, @NotNull final OptionType type, @NotNull final String name, @NotNull final String description);
+    void addCommand(@NonNull final CommandEngine engine, @NonNull final OptionType type, @NonNull final String name, @NonNull final String description);
 
-    void addGuildCommand(@NotNull final Guild guild, @NotNull final CommandEngine engine);
+    void addGuildCommand(@NonNull final Guild guild, @NonNull final CommandEngine engine);
 
-    void addGuildCommand(@NotNull final Guild guild, @NotNull final CommandEngine engine, @NotNull final OptionData optionData);
+    void addGuildCommand(@NonNull final Guild guild, @NonNull final CommandEngine engine, @NonNull final OptionData optionData);
 
-    void addGuildCommand(@NotNull final Guild guild, @NotNull final CommandEngine engine, @NotNull final List<OptionData> optionDataList);
+    void addGuildCommand(@NonNull final Guild guild, @NonNull final CommandEngine engine, @NonNull final List<OptionData> optionDataList);
 
-    void addGuildCommand(@NotNull final Guild guild, @NotNull final CommandEngine engine, @NotNull final OptionType type, @NotNull final String name, @NotNull final String description);
+    void addGuildCommand(@NonNull final Guild guild, @NonNull final CommandEngine engine, @NonNull final OptionType type, @NonNull final String name, @NonNull final String description);
 
-    void addGuildCommands(@NotNull final Guild guild, @NotNull final CommandEngine... engines);
+    void addGuildCommands(@NonNull final Guild guild, @NonNull final CommandEngine... engines);
 
-    void addCommands(@NotNull final CommandEngine... engines);
+    void addCommands(@NonNull final CommandEngine... engines);
 
-    void purgeGuildCommands(@NotNull final Guild guild);
+    void purgeGuildCommands(@NonNull final Guild guild);
 
     void purgeGlobalCommands();
 }

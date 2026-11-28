@@ -3,21 +3,21 @@ package com.ryderbelserion.chatterbox.common.adapters.filter.types;
 import com.ryderbelserion.chatterbox.common.adapters.filter.FilterAdapter;
 import com.ryderbelserion.chatterbox.api.configs.types.FilterConfig;
 import org.apache.logging.log4j.Level;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import java.util.regex.Pattern;
 
 public class RegexFilterAdapter extends FilterAdapter {
 
     private final Pattern[] values;
 
-    public RegexFilterAdapter(@NotNull final FilterConfig config) {
+    public RegexFilterAdapter(@NonNull final FilterConfig config) {
         super(config.getLevel().intLevel());
 
         this.values = config.getMessages().stream().map(Pattern::compile).distinct().toArray(Pattern[]::new);
     }
 
     @Override
-    protected Result execute(@NotNull final String message, @NotNull final Level level) {
+    protected Result execute(@NonNull final String message, @NonNull final Level level) {
         if (level.intLevel() > this.minimumLevel) {
             return Result.DENY;
         }
