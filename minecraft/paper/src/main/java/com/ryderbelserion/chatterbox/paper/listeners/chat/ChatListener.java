@@ -10,7 +10,7 @@ import com.ryderbelserion.chatterbox.api.enums.messages.Message;
 import com.ryderbelserion.chatterbox.api.configs.ConfigManager;
 import com.ryderbelserion.chatterbox.common.storage.holder.StorageHolder;
 import com.ryderbelserion.chatterbox.paper.ChatterBox;
-import com.ryderbelserion.chatterbox.paper.api.ChatterBoxPlatform;
+import com.ryderbelserion.chatterbox.paper.api.ChatterBoxPaper;
 import com.ryderbelserion.chatterbox.paper.api.registry.PaperUserRegistry;
 import com.ryderbelserion.chatterbox.common.adapters.GroupAdapter;
 import com.ryderbelserion.chatterbox.api.enums.FileKeys;
@@ -33,7 +33,7 @@ public class ChatListener implements Listener {
 
     private final FusionPaper fusion = this.plugin.getFusion();
 
-    private final ChatterBoxPlatform platform = this.plugin.getPlatform();
+    private final ChatterBoxPaper platform = this.plugin.getPlatform();
 
     private final StorageHolder holder = this.platform.getStorageHolder();
 

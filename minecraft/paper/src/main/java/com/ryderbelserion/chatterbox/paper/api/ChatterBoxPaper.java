@@ -35,12 +35,12 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.function.Consumer;
 
-public class ChatterBoxPlatform extends ChatterBoxPlugin<FoliaScheduler, Audience, FusionPaper, PaperUserAdapter> {
+public class ChatterBoxPaper extends ChatterBoxPlugin<FoliaScheduler, Audience, FusionPaper, PaperUserAdapter> {
 
     private final ChatterBox plugin;
     private final Server server;
 
-    public ChatterBoxPlatform(@NonNull final ChatterBox plugin, @NonNull final FusionPaper fusion) {
+    public ChatterBoxPaper(@NonNull final ChatterBox plugin, @NonNull final FusionPaper fusion) {
         super(fusion);
 
         this.plugin = plugin;

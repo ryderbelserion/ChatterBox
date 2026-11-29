@@ -11,7 +11,7 @@ public abstract class ChatterBoxCommand extends PaperCommand {
 
     protected final ChatterBox instance = ChatterBox.getInstance();
 
-    protected final ChatterBoxPlatform platform = this.instance.getPlatform();
+    protected final ChatterBoxPaper platform = this.instance.getPlatform();
 
     protected final String serverName = this.platform.getServerName();
 

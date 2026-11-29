@@ -152,6 +152,10 @@ public abstract class SqlFactory extends FlatFactory {
     // server data
     @Override
     public void addServerData(final String serverName) {
+        if (hasServerData(serverName)) {
+            return;
+        }
+
         CompletableFuture.runAsync(() -> {
             try (final Connection connection = this.source.getConnection(); final PreparedStatement statement =
                     connection.prepareStatement("insert into chatterbox_servers(server_name, is_muted) values (?, ?)", Statement.RETURN_GENERATED_KEYS)) {
@@ -165,7 +169,7 @@ public abstract class SqlFactory extends FlatFactory {
                         return;
                     }
 
-                    final ServerAdapter adapter = new ServerAdapter(serverName, keys.getInt("is_muted"));
+                    final ServerAdapter adapter = new ServerAdapter(serverName, keys.getInt(1));
 
                     this.cacheManager.addServerAdapter(serverName, adapter);
                 }

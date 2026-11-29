@@ -4,7 +4,7 @@ import com.ryderbelserion.chatterbox.api.enums.messages.Message;
 import com.ryderbelserion.chatterbox.api.enums.server.ServerPermissions;
 import com.ryderbelserion.chatterbox.api.enums.user.UserState;
 import com.ryderbelserion.chatterbox.paper.ChatterBox;
-import com.ryderbelserion.chatterbox.paper.api.ChatterBoxPlatform;
+import com.ryderbelserion.chatterbox.paper.api.ChatterBoxPaper;
 import com.ryderbelserion.chatterbox.paper.api.registry.PaperUserRegistry;
 import io.papermc.paper.event.player.AsyncChatEvent;
 import org.bukkit.Server;
@@ -18,7 +18,7 @@ public class StaffListener implements Listener {
 
     private final ChatterBox plugin = ChatterBox.getInstance();
 
-    private final ChatterBoxPlatform platform = this.plugin.getPlatform();
+    private final ChatterBoxPaper platform = this.plugin.getPlatform();
 
     private final PaperUserRegistry userRegistry = this.platform.getUserRegistry();
 

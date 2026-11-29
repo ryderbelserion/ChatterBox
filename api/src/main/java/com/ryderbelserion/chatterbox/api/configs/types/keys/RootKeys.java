@@ -53,7 +53,7 @@ public class RootKeys implements IPropertyHolder {
             
             If you do not change it and add more servers to your network, there will be database complications.
             
-            After you change it, you better like it because you are stuck with it.
+            After you change it, you better like it because you are stuck with it, You must restart your server after changing this.
             """)
     public static final Property<String> server_name = newProperty("global", "root", "server-name");
 

@@ -23,7 +23,7 @@ public final class SqliteFactory extends SqlFactory {
     public SqliteFactory(final ChatterBoxPlugin plugin) {
         super(plugin, "SQLite");
 
-        this.path = plugin.getDataPath().resolve("crazyvouchers.db");
+        this.path = plugin.getDataPath().resolve("chatterbox.db");
     }
 
     @Override

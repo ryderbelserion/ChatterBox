@@ -4,8 +4,14 @@ import com.ryderbelserion.chatterbox.ChatterBoxProvider;
 import com.ryderbelserion.chatterbox.api.ChatterBox;
 import com.ryderbelserion.chatterbox.api.adapters.AbstractGroupAdapter;
 import com.ryderbelserion.chatterbox.api.adapters.AbstractSenderAdapter;
+import com.ryderbelserion.chatterbox.api.configs.types.FilterConfig;
+import com.ryderbelserion.chatterbox.api.configs.types.ServerConfig;
+import com.ryderbelserion.chatterbox.api.configs.types.discord.DiscordConfig;
 import com.ryderbelserion.chatterbox.api.enums.messages.Message;
+import com.ryderbelserion.chatterbox.api.enums.server.ServerPermissions;
 import com.ryderbelserion.chatterbox.api.enums.server.ServerPlatform;
+import com.ryderbelserion.chatterbox.common.adapters.filter.types.RegexFilterAdapter;
+import com.ryderbelserion.chatterbox.common.adapters.filter.types.SimpleFilterAdapter;
 import com.ryderbelserion.chatterbox.common.discord.DiscordManager;
 import com.ryderbelserion.chatterbox.api.configs.types.keys.DatabaseKeys;
 import com.ryderbelserion.chatterbox.api.configs.types.keys.RootKeys;
@@ -24,6 +30,7 @@ import com.ryderbelserion.fusion.kyori.FusionKyori;
 import com.ryderbelserion.fusion.kyori.api.mods.ModRegistry;
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.Component;
+import org.apache.logging.log4j.core.Logger;
 import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 import org.spongepowered.configurate.CommentedConfigurationNode;
@@ -111,7 +118,7 @@ public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKy
         final String jarFolder = platform.getJarFolder();
 
         this.fileManager
-                .addFile(this.path.resolve("server.json"), FileType.JSON)
+                .addFile(this.path.resolve("server.yml"), FileType.YAML)
                 .addFolder(this.path.resolve("discord"), FileType.YAML)
                 .addFolder(this.path.resolve("locale"), jarFolder, FileType.YAML);
 
@@ -121,10 +128,13 @@ public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKy
         ));
 
         switch (platform) {
-            case HYTALE, MINECRAFT -> files.add("chat.yml");
+            case HYTALE, MINECRAFT -> files.addAll(List.of("chat.yml", "traffic.yml"));
         }
 
         files.forEach(file -> this.fileManager.addFile(this.path.resolve(file), jarFolder, FileType.YAML));
+
+        this.configManager.init();
+        this.config = this.configManager.getConfig();
 
         List.of(
                 new LuckPermsSupport(platform)
@@ -132,6 +142,8 @@ public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKy
 
         this.cacheManager = new CacheManager(); // quick read cache for common values.
         this.holder = new StorageManager(this).init();
+
+        this.holder.addServerData(getServerName());
     }
 
     @Override
@@ -163,10 +175,6 @@ public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKy
 
     @Override
     public void post() {
-        /*this.configManager.init();
-
-        loadMessages();
-
         final DiscordConfig discordConfig = this.configManager.getDiscordConfig();
 
         if (discordConfig.isEnabled()) {
@@ -189,7 +197,7 @@ public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKy
 
         for (final ServerPermissions permission : ServerPermissions.values()) {
             permission.registerPermission();
-        }*/
+        }
     }
 
     @Override
