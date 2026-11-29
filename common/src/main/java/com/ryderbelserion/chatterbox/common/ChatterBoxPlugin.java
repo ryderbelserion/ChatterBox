@@ -217,7 +217,9 @@ public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKy
 
     @Override
     public void shutdown() {
-        this.discordManager.stop();
+        if (this.discordManager != null) {
+            this.discordManager.stop();
+        }
     }
 
     @Override
