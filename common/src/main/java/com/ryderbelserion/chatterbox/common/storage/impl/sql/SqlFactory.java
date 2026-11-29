@@ -1,6 +1,5 @@
 package com.ryderbelserion.chatterbox.common.storage.impl.sql;
 
-import com.ryderbelserion.chatterbox.api.adapters.AbstractServerAdapter;
 import com.ryderbelserion.chatterbox.api.enums.ResultKey;
 import com.ryderbelserion.chatterbox.common.ChatterBoxPlugin;
 import com.ryderbelserion.chatterbox.common.adapters.ServerAdapter;
@@ -151,62 +150,62 @@ public abstract class SqlFactory extends FlatFactory {
 
     // server data
     @Override
-    public void addServerData(final String serverName) {
-        if (hasServerData(serverName)) {
-            return;
-        }
+    public void addServerData(final String serverName, final boolean isQuery) {
+        getServerData(serverName, isQuery).ifPresentOrElse(adapter -> this.cacheManager.addServerAdapter(serverName, adapter), () -> {
+            CompletableFuture.runAsync(() -> {
+                try (final Connection connection = this.source.getConnection(); final PreparedStatement statement =
+                        connection.prepareStatement("insert into chatterbox_servers(server_name, is_muted) values (?, ?)", Statement.RETURN_GENERATED_KEYS)) {
+                    statement.setString(1, serverName);
+                    statement.setInt(2, 0);
 
-        CompletableFuture.runAsync(() -> {
-            try (final Connection connection = this.source.getConnection(); final PreparedStatement statement =
-                    connection.prepareStatement("insert into chatterbox_servers(server_name, is_muted) values (?, ?)", Statement.RETURN_GENERATED_KEYS)) {
-                statement.setString(1, serverName);
-                statement.setInt(2, 0);
+                    statement.executeUpdate();
 
-                statement.executeUpdate();
-
-                try (final ResultSet keys = statement.getGeneratedKeys()) {
-                    if (!keys.next()) {
-                        return;
+                    try (final ResultSet resultSet = statement.executeQuery()) {
+                        if (resultSet.next()) {
+                            this.cacheManager.addServerAdapter(serverName, new ServerAdapter(serverName, resultSet.getInt(1))); // add to read only cache
+                        }
                     }
-
-                    final ServerAdapter adapter = new ServerAdapter(serverName, keys.getInt(1));
-
-                    this.cacheManager.addServerAdapter(serverName, adapter);
+                } catch (final SQLException exception) {
+                    exception.printStackTrace();
                 }
-            } catch (final SQLException exception) {
-                exception.printStackTrace();
-            }
+            });
         });
     }
 
     @Override
-    public ResultKey updateServerMuteStatus(final String serverName, final int isMuted) {
-        return CompletableFuture.supplyAsync(() -> {
-            try (final Connection connection = this.source.getConnection(); final PreparedStatement statement = connection.prepareStatement("update chatterbox_servers set is_muted where server_name=?", Statement.RETURN_GENERATED_KEYS)) {
-                statement.setString(1, serverName);
-                statement.setInt(2, 0);
+    public boolean isMuted(final String serverName, final int isMuted, final boolean isQuery) {
+        final ResultKey resultKey = CompletableFuture.supplyAsync(() -> {
+            try (final Connection connection = this.source.getConnection(); final PreparedStatement statement =
+                    connection.prepareStatement("update chatterbox_servers set is_muted=? where server_name=?")) {
+                statement.setInt(1, isMuted);
+                statement.setString(2, serverName);
 
                 statement.executeUpdate();
 
-                try (final ResultSet keys = statement.getGeneratedKeys()) {
-                    if (keys.next()) {
-                        final ServerAdapter adapter = new ServerAdapter(serverName, keys.getInt("is_muted"));
-
-                        this.cacheManager.addServerAdapter(serverName, adapter);
-
-                        return ResultKey.success;
-                    }
-
-                    return ResultKey.failure;
-                }
+                return ResultKey.success;
             } catch (final SQLException exception) {
+                exception.printStackTrace();
+
                 return ResultKey.failure;
             }
         }).join();
+
+        final ServerAdapter adapter = getServerData(serverName, isQuery).orElse(new ServerAdapter(serverName, 0));
+
+        if (resultKey == ResultKey.success) {
+            adapter.setMuted(isMuted);
+        }
+
+        return adapter.isMuted();
     }
 
     @Override
-    public Optional<ServerAdapter> getServerData(final String serverName) {
+    public boolean isMuted(final String serverName, final boolean isQuery) {
+        return getServerData(serverName, isQuery).map(ServerAdapter::isMuted).orElse(false);
+    }
+
+    @Override
+    public Optional<ServerAdapter> getServerData(final String serverName, final boolean isQuery) {
         return Optional.of(this.cacheManager.getServerAdapter(serverName).orElseGet(() -> this.cacheManager.addServerAdapter(serverName, CompletableFuture.supplyAsync(() -> {
             ServerAdapter adapter = new ServerAdapter(serverName, 0);
 
@@ -217,26 +216,28 @@ public abstract class SqlFactory extends FlatFactory {
                 statement.setString(1, serverName);
 
                 try (final ResultSet resultSet = statement.executeQuery()) {
-                    adapter = new ServerAdapter(serverName, resultSet.getInt("is_muted"));
+                    if (resultSet.next()) {
+                        adapter.setMuted(resultSet.getInt("is_muted")); // update value.
+                    }
                 }
             } catch (final SQLException exception) {
                 exception.printStackTrace();
             }
 
-            return adapter;
+            return adapter; // return adapter.
         }).join())));
     }
 
     @Override
-    public ServerAdapter getServerData() {
+    public ServerAdapter getServerData(final boolean isQuery) {
         final String serverName = getServerName();
 
-        return getServerData(serverName).orElse(new ServerAdapter(serverName, 0));
+        return getServerData(serverName, isQuery).orElse(new ServerAdapter(serverName, 0));
     }
 
     @Override
-    public boolean hasServerData(final String serverName) {
-        if (this.cacheManager.hasServerData(serverName)) { // do not query the database, the map persists the entire time the plugin is available as it's a small object to store.
+    public boolean hasServerData(final String serverName, final boolean isQuery) {
+        if (!isQuery && this.cacheManager.hasServerData(serverName)) { // do not query the database, the map persists the entire time the plugin is available as it's a small object to store.
             return true;
         }
 

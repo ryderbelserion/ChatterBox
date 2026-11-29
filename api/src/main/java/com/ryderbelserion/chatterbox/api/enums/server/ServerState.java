@@ -2,9 +2,6 @@ package com.ryderbelserion.chatterbox.api.enums.server;
 
 public enum ServerState {
 
-    chat_muted(0);
+    chat_muted
 
-    ServerState(final Object value) {
-
-    }
 }

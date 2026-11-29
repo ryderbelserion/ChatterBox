@@ -1,6 +1,5 @@
 package com.ryderbelserion.chatterbox.common.storage.holder;
 
-import com.ryderbelserion.chatterbox.api.enums.ResultKey;
 import com.ryderbelserion.chatterbox.api.storage.AbstractStorageHolder;
 import com.ryderbelserion.chatterbox.common.adapters.ServerAdapter;
 import com.ryderbelserion.chatterbox.common.storage.impl.ConnectionFactory;
@@ -76,13 +75,48 @@ public class StorageHolder extends AbstractStorageHolder {
     }
 
     @Override
-    public ResultKey updateServerMuteStatus(final String serverName, final int isMuted) {
-        return this.factory.updateServerMuteStatus(serverName, isMuted);
+    public boolean isMuted(final String serverName, final int isMuted) {
+        return this.factory.isMuted(serverName, isMuted);
+    }
+
+    @Override
+    public boolean isMuted(String serverName) {
+        return this.factory.isMuted(serverName);
     }
 
     @Override
     public boolean hasServerData(final String serverName) {
         return this.factory.hasServerData(serverName);
+    }
+
+    @Override
+    public Optional<ServerAdapter> getServerData(final String serverName, final boolean isQuery) {
+        return this.factory.getServerData(serverName, isQuery);
+    }
+
+    @Override
+    public boolean isMuted(final String serverName, final int isMuted, final boolean isQuery) {
+        return this.factory.isMuted(serverName, isMuted, isQuery);
+    }
+
+    @Override
+    public boolean isMuted(final String serverName, final boolean isQuery) {
+        return this.factory.isMuted(serverName, isQuery);
+    }
+
+    @Override
+    public ServerAdapter getServerData(final boolean isQuery) {
+        return this.factory.getServerData(isQuery);
+    }
+
+    @Override
+    public boolean hasServerData(final String serverName, final boolean isQuery) {
+        return this.factory.hasServerData(serverName, isQuery);
+    }
+
+    @Override
+    public void addServerData(final String serverName, final boolean isQuery) {
+        this.factory.addServerData(serverName, isQuery);
     }
 
     @Override

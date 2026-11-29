@@ -221,7 +221,7 @@ public enum Message {
     }
 
     public void broadcast(final Audience audience, final Map<String, String> placeholders) {
-        this.platform.broadcast(getComponent(audience));
+        this.platform.broadcast(getComponent(audience, placeholders));
     }
 
     public String getMessage(final Audience audience, final Map<String, String> placeholders) {
@@ -236,8 +236,12 @@ public enum Message {
         return this.platform.getSenderAdapter(audience.getOrDefault(Identity.UUID, ChatterBox.CONSOLE_UUID)).getMessage(this.id);
     }
 
+    public Object getComponent(final Audience audience, final Map<String, String> placeholders) {
+        return this.platform.getSenderAdapter(audience.getOrDefault(Identity.UUID, ChatterBox.CONSOLE_UUID)).getComponent(this.id, placeholders);
+    }
+
     public Object getComponent(final Audience audience) {
-        return this.platform.getSenderAdapter(audience.getOrDefault(Identity.UUID, ChatterBox.CONSOLE_UUID)).getComponent(this.id);
+        return getComponent(audience, Map.of());
     }
 
     public String getMessage() {

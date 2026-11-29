@@ -140,6 +140,8 @@ public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKy
                 new LuckPermsSupport(platform)
         ).forEach(mod -> this.modRegistry.addMod(mod.getKey(), mod));
 
+        loadMessages();
+
         this.cacheManager = new CacheManager(); // quick read cache for common values.
         this.holder = new StorageManager(this).init();
 

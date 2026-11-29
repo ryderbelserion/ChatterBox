@@ -2,12 +2,13 @@ package com.ryderbelserion.chatterbox.common.storage.impl;
 
 import com.ryderbelserion.chatterbox.api.storage.AbstractServerHolder;
 import com.ryderbelserion.chatterbox.api.storage.AbstractUserHolder;
+import com.ryderbelserion.chatterbox.common.adapters.ServerAdapter;
 import org.jspecify.annotations.NullMarked;
 import java.sql.Connection;
 import java.sql.SQLException;
 
 @NullMarked
-public abstract class ConnectionFactory extends AbstractUserHolder implements AbstractServerHolder {
+public abstract class ConnectionFactory extends AbstractUserHolder implements AbstractServerHolder<ServerAdapter> {
 
     public abstract Connection getConnection() throws SQLException;
 

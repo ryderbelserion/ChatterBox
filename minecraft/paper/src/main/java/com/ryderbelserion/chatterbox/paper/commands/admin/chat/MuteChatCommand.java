@@ -22,20 +22,16 @@ public class MuteChatCommand extends ChatterBoxCommand {
     public void run(@NonNull final PaperCommandContext context) {
         final CommandSender sender = context.getSender();
 
-        final ServerAdapter adapter = this.holder.getServerData();
+        this.holder.getServerData(this.serverName).ifPresentOrElse(adapter -> {
+            final boolean isMuted = this.holder.isMuted(this.serverName, adapter.isMuted() ? 0 : 1);
 
-        final boolean isMuted = adapter.isMuted();
-
-        final ResultKey result = this.holder.updateServerMuteStatus(this.serverName, isMuted ? 0 : 1);
-
-        if (result.equals(ResultKey.success)) {
-            final Message broadcast = isMuted ? Message.server_unmuted_broadcast : Message.server_muted_broadcast;
-            final Message message = isMuted ? Message.server_unmuted_sender : Message.server_muted_sender;
+            final Message broadcast = isMuted ? Message.server_muted_broadcast : Message.server_unmuted_broadcast;
+            final Message message = isMuted ? Message.server_muted_sender : Message.server_unmuted_sender;
 
             broadcast.broadcast(sender, Map.of("{player}", sender.getName()));
 
             message.sendMessage(sender);
-        }
+        }, () -> sender.sendRichMessage("<red>Failed to fetch <gold>%s.".formatted(this.serverName)));
     }
 
     @Override

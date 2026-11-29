@@ -12,7 +12,7 @@ public final class ServerAdapter extends AbstractServerAdapter {
     private final List<ServerState> states = new ArrayList<>(ServerState.values().length);
 
     private final String serverName;
-    private final int isMuted;
+    private int isMuted;
 
     public ServerAdapter(final String serverName, final int isMuted) {
         this.serverName = serverName;
@@ -42,5 +42,16 @@ public final class ServerAdapter extends AbstractServerAdapter {
     @Override
     public boolean isMuted() { // 1 is muted, 0 is not.
         return this.isMuted == 1;
+    }
+
+    @Override
+    public void setMuted(int isMuted) {
+        this.isMuted = isMuted;
+
+        if (isMuted()) {
+            addState(ServerState.chat_muted);
+        } else {
+            removeState(ServerState.chat_muted);
+        }
     }
 }

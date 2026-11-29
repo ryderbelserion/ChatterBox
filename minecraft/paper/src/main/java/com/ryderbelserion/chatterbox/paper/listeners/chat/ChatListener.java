@@ -43,8 +43,6 @@ public class ChatListener implements Listener {
 
     private final ConfigManager configManager = this.platform.getConfigManager();
 
-    private final String serverName = this.platform.getServerName();
-
     @EventHandler(ignoreCancelled = true)
     public void onMuteChat(AsyncChatEvent event) {
         final Player player = event.getPlayer();

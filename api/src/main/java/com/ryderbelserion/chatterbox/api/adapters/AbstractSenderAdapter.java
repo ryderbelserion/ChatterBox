@@ -110,7 +110,7 @@ public abstract class AbstractSenderAdapter<C, S, F extends FusionKyori<S>> {
     public abstract boolean isConsole();
 
     public @NonNull final FusionKey getLocaleKey() {
-        return isConsole() ? ChatterBox.default_locale : this.locale;
+        return this.locale;
     }
 
     @ApiStatus.Internal
@@ -122,9 +122,7 @@ public abstract class AbstractSenderAdapter<C, S, F extends FusionKyori<S>> {
 
         final String value = "%s_%s.yml".formatted(language, country).toLowerCase();
 
-        if (!value.equalsIgnoreCase("en_us.yml")) {
-            this.locale = FusionKey.key(ChatterBox.namespace, value);
-        }
+        this.locale = isConsole() ? ChatterBox.default_locale : FusionKey.key(ChatterBox.namespace, value);
     }
 
     public String getLocale() {

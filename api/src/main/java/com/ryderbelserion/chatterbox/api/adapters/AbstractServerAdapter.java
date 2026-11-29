@@ -16,4 +16,6 @@ public abstract class AbstractServerAdapter {
 
     public abstract boolean isMuted();
 
+    public abstract void setMuted(final int isMuted);
+
 }
