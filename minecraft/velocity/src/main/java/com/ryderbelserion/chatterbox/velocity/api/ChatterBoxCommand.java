@@ -1,7 +1,7 @@
 package com.ryderbelserion.chatterbox.velocity.api;
 
+import com.ryderbelserion.chatterbox.common.storage.holder.StorageHolder;
 import com.ryderbelserion.chatterbox.velocity.ChatterBox;
-import com.ryderbelserion.chatterbox.velocity.api.registry.VelocityUserRegistry;
 import com.ryderbelserion.fusion.velocity.FusionVelocity;
 import com.ryderbelserion.fusion.velocity.commands.VelocityCommand;
 import com.velocitypowered.api.proxy.ProxyServer;
@@ -12,7 +12,7 @@ public abstract class ChatterBoxCommand extends VelocityCommand {
 
     protected final ChatterBoxVelocity platform = this.plugin.getPlatform();
 
-    protected final VelocityUserRegistry userRegistry = this.platform.getUserRegistry();
+    protected final StorageHolder holder = this.platform.getStorageHolder();
 
     protected final FusionVelocity fusion = this.plugin.getFusion();
 

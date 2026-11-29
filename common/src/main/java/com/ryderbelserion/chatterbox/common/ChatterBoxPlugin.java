@@ -57,7 +57,7 @@ public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKy
     public ChatterBoxPlugin(final F fusion) {
         super(fusion.getDataPath());
 
-        this.configManager = new ConfigManager(this.path);
+        this.configManager = new ConfigManager(this.path, getPlatform());
 
         this.fusion = fusion;
         this.messageRegistry = this.fusion.getMessageRegistry();

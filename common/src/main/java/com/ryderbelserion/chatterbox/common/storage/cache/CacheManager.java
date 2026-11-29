@@ -1,30 +1,27 @@
 package com.ryderbelserion.chatterbox.common.storage.cache;
 
-import com.github.benmanes.caffeine.cache.Cache;
-import com.github.benmanes.caffeine.cache.Caffeine;
 import com.ryderbelserion.chatterbox.common.adapters.ServerAdapter;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
-import java.util.concurrent.TimeUnit;
 
 public class CacheManager {
 
-    private final Cache<String, ServerAdapter> servers = Caffeine.newBuilder().expireAfterAccess(20, TimeUnit.MINUTES).build();
+    private final Map<String, ServerAdapter> servers = new HashMap<>();
 
-    public ServerAdapter addServerAdapter(final String name, final ServerAdapter adapter) {
-        this.servers.put(name, adapter);
-
-        return this.servers.getIfPresent(name);
+    public ServerAdapter addServerAdapter(final String serverName, final ServerAdapter adapter) {
+        return this.servers.computeIfAbsent(serverName, _ -> adapter);
     }
 
-    public Optional<ServerAdapter> getServerAdapter(final String name) {
-        return Optional.ofNullable(this.servers.getIfPresent(name));
+    public Optional<ServerAdapter> getServerAdapter(final String serverName) {
+        return Optional.ofNullable(this.servers.getOrDefault(serverName, new ServerAdapter(serverName, 0)));
     }
 
-    public void removeServerAdapter(final String name) {
-        this.servers.invalidate(name);
+    public void removeServerAdapter(final String serverName) {
+        this.servers.remove(serverName);
     }
 
-    public boolean hasServerData(final String name) {
-        return this.servers.getIfPresent(name) != null;
+    public boolean hasServerData(final String serverName) {
+        return this.servers.containsKey(serverName);
     }
 }

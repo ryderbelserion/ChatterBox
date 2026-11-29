@@ -1,4 +1,4 @@
-package com.ryderbelserion.chatterbox.velocity.commands.admin.staff;
+package com.ryderbelserion.chatterbox.velocity.commands.admin.chat;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;

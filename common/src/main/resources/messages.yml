@@ -32,6 +32,12 @@ messages:
     cannot-message-yourself: "{prefix}<red>You cannot message yourself!"
     # Available placeholders: {prefix}
     cannot-be-blank: "{prefix}<red>You cannot send a blank message!"
+  # All messages relating to server commands
+  server:
+    # Available placeholders: {prefix}
+    cannot-be-blank: "{prefix}<red>Server Name cannot be blank!"
+    # Available placeholders: {prefix}, {server}
+    cannot-find-server: "{prefix}<red>Cannot find the server named <gold>{server}</gold>. Does the server name in velocity.toml match the config.yml server-name on your backends?"
   # All messages relating to mute based commands.
   mute:
     # All messages related to /cb mutechat

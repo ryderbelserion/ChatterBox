@@ -6,6 +6,7 @@ import com.ryderbelserion.chatterbox.api.configs.types.keys.DatabaseKeys;
 import com.ryderbelserion.chatterbox.api.configs.types.keys.RootKeys;
 import com.ryderbelserion.chatterbox.api.enums.FileKeys;
 import com.ryderbelserion.chatterbox.api.configs.types.discord.DiscordConfig;
+import com.ryderbelserion.chatterbox.api.enums.server.ServerPlatform;
 import com.ryderbelserion.fusion.config.ConfigBuilder;
 import com.ryderbelserion.fusion.config.properties.PropertyManager;
 import org.jspecify.annotations.NonNull;
@@ -15,9 +16,11 @@ import java.nio.file.Path;
 
 public class ConfigManager {
 
+    private final ServerPlatform platform;
     private final Path path;
 
-    public ConfigManager(final Path path) {
+    public ConfigManager(final Path path, final ServerPlatform platform) {
+        this.platform = platform;
         this.path = path;
     }
 
@@ -39,7 +42,11 @@ public class ConfigManager {
 
         this.serverConfig = new ServerConfig();
 
-        this.trafficConfig = new TrafficConfig(FileKeys.traffic.getConfig());
+        switch (this.platform) {
+            case MINECRAFT, HYTALE -> {
+                this.trafficConfig = new TrafficConfig(FileKeys.traffic.getConfig());
+            }
+        }
     }
 
     public void reload() {
@@ -47,7 +54,11 @@ public class ConfigManager {
 
         this.serverConfig = new ServerConfig();
 
-        this.trafficConfig = new TrafficConfig(FileKeys.traffic.getConfig());
+        switch (this.platform) {
+            case MINECRAFT, HYTALE -> {
+                this.trafficConfig = new TrafficConfig(FileKeys.traffic.getConfig());
+            }
+        }
     }
 
     public @NonNull final TrafficConfig getTrafficConfig() {

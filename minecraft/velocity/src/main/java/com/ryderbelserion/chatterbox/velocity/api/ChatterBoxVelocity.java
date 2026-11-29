@@ -9,7 +9,8 @@ import com.ryderbelserion.chatterbox.velocity.api.registry.adapters.VelocityUser
 import com.ryderbelserion.chatterbox.velocity.commands.BaseCommand;
 import com.ryderbelserion.chatterbox.velocity.commands.admin.BroadcastCommand;
 import com.ryderbelserion.chatterbox.velocity.commands.admin.ReloadCommand;
-import com.ryderbelserion.chatterbox.velocity.commands.admin.staff.StaffChatCommand;
+import com.ryderbelserion.chatterbox.velocity.commands.admin.chat.MuteChatCommand;
+import com.ryderbelserion.chatterbox.velocity.commands.admin.chat.StaffChatCommand;
 import com.ryderbelserion.chatterbox.velocity.commands.player.HubCommand;
 import com.ryderbelserion.fusion.velocity.FusionVelocity;
 import com.velocitypowered.api.command.*;
@@ -69,6 +70,7 @@ public class ChatterBoxVelocity extends ChatterBoxPlugin<ScheduledTask, Audience
                 new BroadcastCommand(),
 
                 new StaffChatCommand(),
+                new MuteChatCommand(),
 
                 new ReloadCommand()
         ).forEach(key -> root.then(key.registerPermissions().literal()));

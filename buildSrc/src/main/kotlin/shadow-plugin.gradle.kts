@@ -8,5 +8,9 @@ tasks {
         duplicatesStrategy = DuplicatesStrategy.INCLUDE
 
         archiveClassifier.set("")
+
+        mergeServiceFiles()
+
+        exclude("META-INF/**")
     }
 }
