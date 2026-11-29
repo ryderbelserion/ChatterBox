@@ -33,6 +33,12 @@ public class MuteChatCommand extends ChatterBoxCommand {
                 return;
             }
 
+            if (server.equalsIgnoreCase("global")) {
+                //todo() mute all servers whether through mariadb or postgres, or plugin messaging if db type is sqlite
+
+                return;
+            }
+
             this.holder.getServerData(server).ifPresentOrElse(adapter -> {
                 final boolean isMuted = this.holder.isMuted(server, adapter.isMuted() ? 0 : 1, true);
 
@@ -64,6 +70,8 @@ public class MuteChatCommand extends ChatterBoxCommand {
 
                         builder.suggest(serverName);
                     }
+
+                    builder.suggest("global"); // add this to mute chat on all servers
 
                     return builder.buildFuture();
                 })
