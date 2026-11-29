@@ -5,7 +5,7 @@ plugins {
 
 tasks {
     shadowJar {
-        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+        duplicatesStrategy = DuplicatesStrategy.INCLUDE
 
         archiveClassifier.set("")
     }
