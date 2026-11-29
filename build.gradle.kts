@@ -22,29 +22,18 @@ tasks {
 
         listOf(
             "com.ryderbelserion.fusion",
+
+            "io.leangen.geantyref",
+
+            "dev.triumphteam.cmd",
             "org.spongepowered",
-            //"org.apache",
-            //"org.slf4j",
+            "com.zaxxer.hikari",
 
-            //"com.neovisionaries",
-            //"com.fasterxml",
-            "com.google",
-
-            //"google.protobuf",
-            "io.leangen",
-            //"gnu.trove",
-
-            //"org.jetbrains",
             "org.jspecify",
-            //"org.intellij",
-
-            //"net.dv8tion",
+            "org.tinylog",
+            "com.google",
             "org.bstats",
-
-            //"okhttp3",
-            //"kotlin",
-            //"javax",
-            //"okio"
+            "org.yaml"
         ).forEach { relocate(it, "libs.$it") }
     }
 

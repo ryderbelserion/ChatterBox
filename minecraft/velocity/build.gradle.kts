@@ -12,6 +12,14 @@ dependencies {
 }
 
 tasks {
+    shadowJar {
+        listOf(
+            "org.spongepowered",
+            "org.bstats",
+            "org.yaml"
+        ).forEach { relocate(it, "libs.$it") }
+    }
+
     runVelocity {
         velocityVersion(libs.versions.velocity.get())
     }
