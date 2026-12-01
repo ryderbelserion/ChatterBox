@@ -7,6 +7,8 @@ plugins {
 val libs = extensions.getByType(VersionCatalogsExtension::class.java).named("libs")
 
 repositories {
+    maven("https://central.sonatype.com/repository/maven-snapshots/")
+
     maven("https://repo.codemc.io/repository/maven-public/")
 
     maven("https://repo.opencollab.dev/maven-snapshots/")

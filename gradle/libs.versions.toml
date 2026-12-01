@@ -29,6 +29,9 @@ bstats = "3.2.1" # https://bstats.org/docs
 hikari = "7.1.0" # https://github.com/brettwooldridge/HikariCP
 postgres = "42.7.14" # https://github.com/postgres/postgres
 mariadb = "3.5.11" # https://mariadb.com
+sqlite = "3.54.1.0" # https://github.com/xerial/sqlite-jdbc
+
+libby = "2.0.0-SNAPSHOT"
 
 caffeine = "3.3.1" # https://github.com/ben-manes/caffeine
 
@@ -87,6 +90,8 @@ mariadb = { module = "org.mariadb.jdbc:mariadb-java-client", version.ref = "mari
 postgres = { module = "org.postgresql:postgresql", version.ref = "postgres" }
 # https://github.com/brettwooldridge/HikariCP
 hikari-cp = { module = "com.zaxxer:HikariCP", version.ref = "hikari" }
+# https://github.com/xerial/sqlite-jdbc
+sqlite = { module = "org.xerial:sqlite-jdbc", version.ref = "sqlite" }
 # https://github.com/ben-manes/caffeine
 caffeine = { module = "com.github.ben-manes.caffeine:caffeine", version.ref = "caffeine" }
 
@@ -95,6 +100,10 @@ fusion-velocity = { module = "com.ryderbelserion.fusion:fusion-velocity", versio
 fusion-paper = { module = "com.ryderbelserion.fusion:fusion-paper", version.ref = "fusion" }
 fusion-kyori = { module = "com.ryderbelserion.fusion:fusion-kyori", version.ref = "fusion" }
 fusion-core = { module = "com.ryderbelserion.fusion:fusion-kyori", version.ref = "fusion" }
+
+libby-velocity = { module = "com.alessiodp.libby:libby-velocity", version.ref = "libby" }
+libby-paper = { module = "com.alessiodp.libby:libby-paper", version.ref = "libby" }
+libby-core = { module = "com.alessiodp.libby:libby-core", version.ref = "libby" }
 
 # https://github.com/ryderbelserion/Fusion
 laser-paper = { module = "com.ryderbelserion.laser:laser-paper", version.ref = "laser" }
@@ -155,6 +164,7 @@ paper = [
 databases = [
     "postgres",
     "mariadb",
+    "sqlite",
 
     #"caffeine",
 

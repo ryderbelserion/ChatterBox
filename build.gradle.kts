@@ -8,43 +8,38 @@ plugins {
     `shadow-plugin`
 }
 
-dependencies {
-    implementation(project(":chatterbox-paper"))
-}
-
+// https://github.com/granny/Pl3xMap/blob/0547bbba3f0b7468db17983412e95bf59a1a0b7d/build.gradle.kts#L10
 tasks {
-    shadowJar {
-        exclude("META-INF/**")
+    jar {
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 
-        minimize {
-            exclude(dependency("com.ryderbelserion.fusion:.*"))
+        subprojects {
+            dependsOn(project.tasks.build)
         }
 
-        listOf(
-            "com.ryderbelserion.fusion",
+        archiveClassifier = ""
 
-            "io.leangen.geantyref",
+        val files = subprojects.filter { it.name != "common" && it.name != "api" }.mapNotNull {
+            val file = it.tasks.jar.get().archiveFile
 
-            "dev.triumphteam.cmd",
-            "org.spongepowered",
-            "com.zaxxer.hikari",
+            if (file.isPresent) {
+                zipTree(file.get().asFile)
+            } else {
+                null
+            }
+        }
 
-            "org.jspecify",
-            "org.tinylog",
-            "com.google",
-            "org.bstats",
-            "org.yaml"
-        ).forEach { relocate(it, "libs.$it") }
-    }
+        from(files) {
+            exclude("META-INF/MANIFEST.MF")
+        }
 
-    jar {
-        enabled = false
-
-        dependsOn(shadowJar)
-    }
-
-    build {
-        dependsOn(shadowJar)
+        doFirst {
+            files.forEach { file ->
+                file.matching { include("META-INF/MANIFEST.MF") }.files.forEach {
+                    manifest.from(it)
+                }
+            }
+        }
     }
 }
 
