@@ -13,6 +13,7 @@ jobs:
     uses: ryderbelerion/ryderbelserion/.github/workflows/notify.yml@main
 
     with:
+      webhook_toggle: true
       status: "release"
       branch: main
 

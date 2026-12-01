@@ -16,6 +16,7 @@ jobs:
     uses: ryderbelerion/ryderbelserion/.github/workflows/build.yml@main
 
     with:
+      webhook_toggle: true
       publish: modrinth
       status: "release"
       branch: main
