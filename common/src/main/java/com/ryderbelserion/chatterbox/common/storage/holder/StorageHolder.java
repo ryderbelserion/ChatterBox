@@ -1,5 +1,6 @@
 package com.ryderbelserion.chatterbox.common.storage.holder;
 
+import com.ryderbelserion.chatterbox.api.adapters.AbstractSenderAdapter;
 import com.ryderbelserion.chatterbox.api.storage.AbstractStorageHolder;
 import com.ryderbelserion.chatterbox.common.adapters.ServerAdapter;
 import com.ryderbelserion.chatterbox.common.storage.impl.ConnectionFactory;
@@ -8,7 +9,6 @@ import org.jetbrains.annotations.ApiStatus;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.Optional;
-import java.util.UUID;
 
 public class StorageHolder extends AbstractStorageHolder {
 
@@ -50,18 +50,23 @@ public class StorageHolder extends AbstractStorageHolder {
     }
 
     @Override
-    public void removeUser(final UUID uuid) {
-
+    public void populate(final AbstractSenderAdapter user) {
+        this.factory.populate(user);
     }
 
     @Override
-    public void addUser(final UUID uuid) {
-
+    public void removeUser(final AbstractSenderAdapter user) {
+        this.factory.removeUser(user);
     }
 
     @Override
-    public boolean hasUser(final UUID uuid) {
-        return false;
+    public void addUser(final AbstractSenderAdapter user) {
+        this.factory.addUser(user);
+    }
+
+    @Override
+    public boolean hasUser(final AbstractSenderAdapter user) {
+        return this.factory.hasUser(user);
     }
 
     @Override

@@ -13,6 +13,7 @@ import com.ryderbelserion.fusion.kyori.FusionKyori;
 import com.ryderbelserion.fusion.kyori.api.mods.ModRegistry;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NonNull;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -39,7 +40,9 @@ public abstract class AbstractSenderAdapter<C, S, F extends FusionKyori<S>> {
 
     protected final S sender;
 
+    protected String creationDate;
     protected FusionKey locale;
+    protected String timezone;
     protected String name;
     protected UUID uuid;
 
@@ -91,16 +94,22 @@ public abstract class AbstractSenderAdapter<C, S, F extends FusionKyori<S>> {
         return this.states.contains(state);
     }
 
+    public abstract void setCreationDate(final long date);
+
+    public abstract @NonNull String getCreationDate();
+
+    public abstract void setTimezone(@NonNull final String timezone);
+
+    public abstract @NonNull ZoneId getTimezone();
+
     public abstract AbstractGroupAdapter getGroupAdapter();
 
     public AbstractSenderAdapter<C, S, F> init() {
-        final UUID uuid = this.getUniqueId();
-
-        if (this.holder.hasUser(uuid)) {
+        if (this.holder.hasUser(this)) {
             return this;
         }
 
-        this.holder.addUser(uuid);
+        this.holder.addUser(this);
 
         return this;
     }

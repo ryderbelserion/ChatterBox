@@ -1,5 +1,6 @@
 package com.ryderbelserion.chatterbox.common.storage.impl.sql;
 
+import com.ryderbelserion.chatterbox.api.adapters.AbstractSenderAdapter;
 import com.ryderbelserion.chatterbox.api.enums.ResultKey;
 import com.ryderbelserion.chatterbox.common.ChatterBoxPlugin;
 import com.ryderbelserion.chatterbox.common.adapters.ServerAdapter;
@@ -14,6 +15,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.time.Instant;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -89,10 +91,31 @@ public abstract class SqlFactory extends FlatFactory {
     }
 
     @Override
-    public void addUser(final UUID uuid) {
-        if (hasUser(uuid)) {
-            return;
-        }
+    public void populate(final AbstractSenderAdapter user) {
+        final UUID uuid = user.getUniqueId();
+
+        CompletableFuture.runAsync(() -> {
+            try (final Connection connection = this.source.getConnection(); final PreparedStatement statement =
+                    connection.prepareStatement("select creation_date, timezone from chatterbox_players where uuid=?")) {
+
+                statement.setString(1, uuid.toString());
+
+                final ResultSet resultSet = statement.executeQuery();
+
+                while (resultSet.next()) {
+                    user.setTimezone(resultSet.getString("timezone"));
+
+                    user.setCreationDate(resultSet.getLong("creation_date"));
+                }
+            } catch (final SQLException exception) {
+                exception.printStackTrace();
+            }
+        }).orTimeout(timeout(), TimeUnit.SECONDS);
+    }
+
+    @Override
+    public void addUser(final AbstractSenderAdapter user) {
+        final UUID uuid = user.getUniqueId();
 
         CompletableFuture.runAsync(() -> {
             try (final Connection connection = this.source.getConnection(); final PreparedStatement statement =
@@ -100,6 +123,7 @@ public abstract class SqlFactory extends FlatFactory {
                 statement.setQueryTimeout(queryTimeout());
 
                 statement.setString(1, uuid.toString());
+                statement.setLong(2, Instant.now().getEpochSecond());
 
                 statement.executeUpdate();
             } catch (final SQLException exception) {
@@ -109,10 +133,8 @@ public abstract class SqlFactory extends FlatFactory {
     }
 
     @Override
-    public void removeUser(final UUID uuid) {
-        if (!hasUser(uuid)) {
-            return;
-        }
+    public void removeUser(final AbstractSenderAdapter user) {
+        final UUID uuid = user.getUniqueId();
 
         CompletableFuture.runAsync(() -> {
             try (final Connection connection = this.source.getConnection(); final PreparedStatement statement =
@@ -129,7 +151,9 @@ public abstract class SqlFactory extends FlatFactory {
     }
 
     @Override
-    public boolean hasUser(final UUID uuid) {
+    public boolean hasUser(final AbstractSenderAdapter user) {
+        final UUID uuid = user.getUniqueId();
+
         return CompletableFuture.supplyAsync(() -> {
             try (final Connection connection = this.source.getConnection(); final PreparedStatement statement =
                     connection.prepareStatement("select 1 from chatterbox_players where uuid=? limit 1")) {

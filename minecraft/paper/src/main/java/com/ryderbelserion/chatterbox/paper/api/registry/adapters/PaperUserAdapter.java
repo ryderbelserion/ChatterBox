@@ -12,6 +12,10 @@ import net.kyori.adventure.identity.Identity;
 import net.kyori.adventure.text.Component;
 import org.bukkit.command.ConsoleCommandSender;
 import org.jspecify.annotations.NonNull;
+
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -120,6 +124,27 @@ public class PaperUserAdapter extends AbstractSenderAdapter<Component, Audience,
         }
 
         return this.fusion.replacePlaceholders(this.fusion.papi(this.sender, value), map);
+    }
+
+    @Override
+    public void setCreationDate(final long date) {
+        this.creationDate = Instant.ofEpochSecond(date).atZone(getTimezone()).toLocalDateTime()
+                .format(DateTimeFormatter.ofPattern("yyyy-MM-dd hh:mm a"));
+    }
+
+    @Override
+    public @NonNull final String getCreationDate() {
+        return this.creationDate;
+    }
+
+    @Override
+    public void setTimezone(@NonNull final String timezone) {
+        this.timezone = timezone;
+    }
+
+    @Override
+    public @NonNull final ZoneId getTimezone() {
+        return this.timezone == null || this.timezone.isBlank() || this.timezone.equalsIgnoreCase("N/A") ? ZoneId.systemDefault() : ZoneId.of(this.timezone);
     }
 
     @Override
