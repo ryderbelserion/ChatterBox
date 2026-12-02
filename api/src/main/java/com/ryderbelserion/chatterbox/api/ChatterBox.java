@@ -1,7 +1,6 @@
 package com.ryderbelserion.chatterbox.api;
 
 import com.ryderbelserion.chatterbox.api.adapters.AbstractSenderAdapter;
-import com.ryderbelserion.chatterbox.api.adapters.AbstractServerAdapter;
 import com.ryderbelserion.chatterbox.api.configs.ConfigManager;
 import com.ryderbelserion.chatterbox.api.enums.server.ServerPlatform;
 import com.ryderbelserion.chatterbox.api.registry.AbstractUserRegistry;

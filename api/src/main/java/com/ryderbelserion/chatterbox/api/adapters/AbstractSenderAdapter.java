@@ -22,13 +22,13 @@ import java.util.UUID;
 
 public abstract class AbstractSenderAdapter<C, S, F extends FusionKyori<S>> {
 
-    protected final FusionKyori<S> fusion = (FusionKyori<S>) FusionProvider.api();
+    protected final ChatterBox<C, S, AbstractSenderAdapter<C, S, F>, F> instance = ChatterBoxProvider.getInstance();
+
+    protected final FusionKyori<S> fusion = (F) FusionProvider.api();
 
     protected final MessageRegistry registry = this.fusion.getMessageRegistry();
 
     protected final ModRegistry modRegistry = this.fusion.getModRegistry();
-
-    protected final ChatterBox<C, S, AbstractSenderAdapter<C, S, F>, F> instance = ChatterBoxProvider.getInstance();
 
     protected final ConfigManager configManager = this.instance.getConfigManager();
 

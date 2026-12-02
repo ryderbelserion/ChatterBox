@@ -19,7 +19,7 @@ fabric-api = "0.167.0+26.3" # https://fabricmc.net/develop/
 minecraft = "26.3" # https://minecraft.net
 
 ## Other API
-fusion = "4.72.0" # https://github.com/ryderbelserion/Fusion
+fusion = "4.73.0" # https://github.com/ryderbelserion/Fusion
 laser = "1.5.0" # https://github.com/ryderbelserion/Laser
 
 ## Metrics API
@@ -48,7 +48,7 @@ jda = "6.7.0" # https://github.com/discord-jda/JDA
 ## Gradle Plugins
 fix-javadoc = "1.19" # https://github.com/mfnalex/gradle-fix-javadoc-plugin
 curseforge = "1.1.26" # https://github.com/Darkhax/CurseForgeGradle
-minotaur = "2.9.0" # https://github.com/modrinth/minotaur
+minotaur = "2.10.0" # https://github.com/modrinth/minotaur
 feather = "0.10.0" # https://github.com/ryderbelserion/Feather
 hangar = "0.1.4" # https://github.com/HangarMC/hangar-publish-plugin
 shadow = "9.6.1" # https://github.com/GradleUp/shadow
