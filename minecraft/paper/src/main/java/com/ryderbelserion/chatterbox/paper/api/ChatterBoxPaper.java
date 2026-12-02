@@ -13,6 +13,7 @@ import com.ryderbelserion.chatterbox.paper.commands.admin.chat.MuteChatCommand;
 import com.ryderbelserion.chatterbox.paper.commands.admin.chat.StaffChatCommand;
 import com.ryderbelserion.chatterbox.paper.commands.player.MotdCommand;
 import com.ryderbelserion.chatterbox.paper.commands.player.social.MsgCommand;
+import com.ryderbelserion.chatterbox.paper.support.PlaceholderAPISupport;
 import com.ryderbelserion.fusion.paper.FusionPaper;
 import com.ryderbelserion.fusion.paper.builders.folia.FoliaScheduler;
 import com.ryderbelserion.fusion.paper.builders.folia.Scheduler;
@@ -83,6 +84,10 @@ public class ChatterBoxPaper extends ChatterBoxPlugin<FoliaScheduler, Audience, 
 
             event.registrar().register(root.build(), "The base command for ChatterBox");
         });
+
+        if (this.fusion.isModReady("PlaceholderAPI")) {
+            new PlaceholderAPISupport().register();
+        }
 
         new Metrics(this.plugin, 30926);
     }

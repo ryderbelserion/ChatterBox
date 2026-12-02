@@ -25,6 +25,9 @@ laser = "1.5.0" # https://github.com/ryderbelserion/Laser
 ## Metrics API
 bstats = "3.2.1" # https://bstats.org/docs
 
+## Plugin API
+placeholderapi = "2.12.2" # https://github.com/placeholderapi
+
 ## Database API
 hikari = "7.1.0" # https://github.com/brettwooldridge/HikariCP
 postgres = "42.7.14" # https://github.com/postgres/postgres
@@ -122,6 +125,9 @@ kyori-api = { module = "net.kyori:adventure-api", version.ref = "adventure" }
 
 # https://docs.papermc.io/velocity/dev/creating-your-first-plugin/
 velocity = { module = "com.velocitypowered:velocity-api", version.ref = "velocity" }
+
+# https://github.com/placeholderapi
+placeholderapi = { module = "me.clip:placeholderapi", version.ref = "placeholderapi" }
 
 # https://github.com/LuckPerms/LuckPerms
 luckperms = { module = "net.luckperms:api", version.ref = "luckperms" }
