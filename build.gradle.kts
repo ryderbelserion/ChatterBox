@@ -17,6 +17,8 @@ tasks {
             dependsOn(project.tasks.build)
         }
 
+        archiveFileName.set("chatterbox.jarinjar")
+        destinationDirectory.set(layout.buildDirectory.dir("jar"))
         archiveClassifier = ""
 
         val files = subprojects.filter { it.name != "common" && it.name != "api" }.mapNotNull {
@@ -40,6 +42,12 @@ tasks {
                 }
             }
         }
+    }
+
+    shadowJar {
+        from(jar.get())
+
+        dependsOn(jar)
     }
 }
 

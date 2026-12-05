@@ -20,7 +20,7 @@ minecraft = "26.3" # https://minecraft.net
 
 ## Ryder's API
 fusion = "4.74.0" # https://github.com/ryderbelserion/Fusion
-masher = "1.0.0" # https://github.com/ryderbelserion/Masher
+masher = "1.2.0" # https://github.com/ryderbelserion/Masher
 laser = "1.5.0" # https://github.com/ryderbelserion/Laser
 
 ## Metrics API
