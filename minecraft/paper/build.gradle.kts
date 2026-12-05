@@ -13,8 +13,6 @@ dependencies {
 
     implementation(libs.bstats.paper)
 
-    implementation(libs.libby.paper)
-
     compileOnly(libs.placeholderapi)
 }
 

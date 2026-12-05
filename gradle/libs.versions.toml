@@ -18,8 +18,9 @@ fabric-api = "0.167.0+26.3" # https://fabricmc.net/develop/
 ## Minecraft API
 minecraft = "26.3" # https://minecraft.net
 
-## Other API
-fusion = "4.73.0" # https://github.com/ryderbelserion/Fusion
+## Ryder's API
+fusion = "4.74.0" # https://github.com/ryderbelserion/Fusion
+masher = "1.0.0" # https://github.com/ryderbelserion/Masher
 laser = "1.5.0" # https://github.com/ryderbelserion/Laser
 
 ## Metrics API
@@ -33,10 +34,6 @@ hikari = "7.1.0" # https://github.com/brettwooldridge/HikariCP
 postgres = "42.7.14" # https://github.com/postgres/postgres
 mariadb = "3.5.11" # https://mariadb.com
 sqlite = "3.54.1.0" # https://github.com/xerial/sqlite-jdbc
-
-libby = "2.0.0-SNAPSHOT"
-
-caffeine = "3.3.1" # https://github.com/ben-manes/caffeine
 
 ## LuckPerms API
 luckperms = "5.4" # https://github.com/LuckPerms/LuckPerms
@@ -95,8 +92,6 @@ postgres = { module = "org.postgresql:postgresql", version.ref = "postgres" }
 hikari-cp = { module = "com.zaxxer:HikariCP", version.ref = "hikari" }
 # https://github.com/xerial/sqlite-jdbc
 sqlite = { module = "org.xerial:sqlite-jdbc", version.ref = "sqlite" }
-# https://github.com/ben-manes/caffeine
-caffeine = { module = "com.github.ben-manes.caffeine:caffeine", version.ref = "caffeine" }
 
 # https://github.com/ryderbelserion/Fusion
 fusion-velocity = { module = "com.ryderbelserion.fusion:fusion-velocity", version.ref = "fusion" }
@@ -104,9 +99,8 @@ fusion-paper = { module = "com.ryderbelserion.fusion:fusion-paper", version.ref 
 fusion-kyori = { module = "com.ryderbelserion.fusion:fusion-kyori", version.ref = "fusion" }
 fusion-core = { module = "com.ryderbelserion.fusion:fusion-kyori", version.ref = "fusion" }
 
-libby-velocity = { module = "com.alessiodp.libby:libby-velocity", version.ref = "libby" }
-libby-paper = { module = "com.alessiodp.libby:libby-paper", version.ref = "libby" }
-libby-core = { module = "com.alessiodp.libby:libby-core", version.ref = "libby" }
+# https://github.com/ryderbelserion/Masher
+masher-loader = { module = "com.ryderbelserion.masher:loader", version.ref = "masher" }
 
 # https://github.com/ryderbelserion/Fusion
 laser-paper = { module = "com.ryderbelserion.laser:laser-paper", version.ref = "laser" }
@@ -171,8 +165,6 @@ databases = [
     "postgres",
     "mariadb",
     "sqlite",
-
-    #"caffeine",
 
     "hikari-cp"
 ]

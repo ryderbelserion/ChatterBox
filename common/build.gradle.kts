@@ -7,7 +7,6 @@ dependencies {
     api(project(":chatterbox-api"))
 
     implementation(libs.bundles.databases)
-    implementation(libs.libby.core)
 
     compileOnly(libs.bundles.kyori)
     compileOnly(libs.fusion.kyori)
