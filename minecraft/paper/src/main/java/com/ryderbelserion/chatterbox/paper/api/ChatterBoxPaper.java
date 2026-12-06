@@ -64,7 +64,7 @@ public class ChatterBoxPaper extends ChatterBoxPlugin<FoliaScheduler, Audience, 
     public void post() {
         super.post();
 
-        final LifecycleEventManager<Plugin> eventManager = this.plugin.getLifecycleManager();
+        final LifecycleEventManager<Plugin> eventManager = this.plugin.getLoader().getLifecycleManager();
 
         // Register commands.
         eventManager.registerEventHandler(LifecycleEvents.COMMANDS, event -> {
@@ -89,7 +89,7 @@ public class ChatterBoxPaper extends ChatterBoxPlugin<FoliaScheduler, Audience, 
             new PlaceholderAPISupport().register();
         }
 
-        new Metrics(this.plugin, 30926);
+        new Metrics(this.plugin.getLoader(), 30926);
     }
 
     @Override
@@ -129,7 +129,7 @@ public class ChatterBoxPaper extends ChatterBoxPlugin<FoliaScheduler, Audience, 
     @Override
     public void runTask(@NonNull final Consumer<FoliaScheduler> consumer, final long seconds, final long delay) {
         if (seconds > 0) {
-            new FoliaScheduler(this.plugin, Scheduler.global_scheduler) {
+            new FoliaScheduler(this.plugin.getLoader(), Scheduler.global_scheduler) {
                 @Override
                 public void run() {
                     consumer.accept(this);
@@ -139,7 +139,7 @@ public class ChatterBoxPaper extends ChatterBoxPlugin<FoliaScheduler, Audience, 
             return;
         }
 
-        new FoliaScheduler(this.plugin, Scheduler.global_scheduler) {
+        new FoliaScheduler(this.plugin.getLoader(), Scheduler.global_scheduler) {
             @Override
             public void run() {
                 consumer.accept(this);

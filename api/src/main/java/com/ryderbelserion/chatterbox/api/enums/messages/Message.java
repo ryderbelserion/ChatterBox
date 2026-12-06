@@ -12,8 +12,8 @@ import com.ryderbelserion.fusion.core.api.registry.message.adapter.YamlMessageAd
 import com.ryderbelserion.fusion.core.utils.StringUtils;
 import com.ryderbelserion.fusion.files.types.YamlCustomFile;
 import com.ryderbelserion.fusion.kyori.FusionKyori;
-import com.ryderbelserion.fusion.paper.config.properties.PropertyManager;
-import com.ryderbelserion.fusion.paper.config.properties.objects.enums.PropertyType;
+import com.ryderbelserion.fusion.config.properties.PropertyManager;
+import com.ryderbelserion.fusion.config.properties.objects.enums.PropertyType;
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.identity.Identity;
 import org.jspecify.annotations.NullMarked;

@@ -1,7 +1,7 @@
 plugins {
     id("xyz.jpenilla.run-velocity")
 
-    id("shadow-plugin")
+    id("java-plugin")
 }
 
 val libs = extensions.getByType(VersionCatalogsExtension::class.java).named("libs")

@@ -5,25 +5,37 @@ import com.ryderbelserion.chatterbox.paper.listeners.TrafficListener;
 import com.ryderbelserion.chatterbox.paper.listeners.chat.ChatListener;
 import com.ryderbelserion.chatterbox.paper.listeners.staff.StaffListener;
 import com.ryderbelserion.fusion.paper.FusionPaper;
+import com.ryderbelserion.masher.loader.MasherBootstrap;
 import org.bukkit.Server;
-import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NonNull;
-import java.util.List;
 
-public class ChatterBox extends JavaPlugin {
+public class ChatterBox implements MasherBootstrap {
 
     private static ChatterBox instance;
 
+    private final JavaPlugin plugin;
+    private final Server server;
+
     private ChatterBoxPaper platform;
     private FusionPaper fusion;
+
+    public ChatterBox(final JavaPlugin plugin) {
+        this.plugin = plugin;
+        this.server = this.plugin.getServer();
+    }
+
+    @Override
+    public void onLoad() {
+
+    }
 
     @Override
     public void onEnable() {
         instance = this;
 
-        this.fusion = new FusionPaper(this);
+        /*this.fusion = new FusionPaper(this.plugin);
         this.fusion.init();
 
         this.platform = new ChatterBoxPaper(this, this.fusion);
@@ -37,7 +49,7 @@ public class ChatterBox extends JavaPlugin {
                 new StaffListener(),
 
                 new ChatListener()
-        ).forEach(event -> pluginManager.registerEvents(event, this));
+        ).forEach(event -> pluginManager.registerEvents(event, this.plugin));*/
     }
 
     @Override
@@ -48,8 +60,13 @@ public class ChatterBox extends JavaPlugin {
 
         final Server server = getServer();
 
-        server.getGlobalRegionScheduler().cancelTasks(this);
-        server.getAsyncScheduler().cancelTasks(this);
+        server.getGlobalRegionScheduler().cancelTasks(this.plugin);
+        server.getAsyncScheduler().cancelTasks(this.plugin);
+    }
+
+    @Override
+    public JavaPlugin getLoader() {
+        return this.plugin;
     }
 
     public @NonNull final ChatterBoxPaper getPlatform() {
@@ -63,5 +80,9 @@ public class ChatterBox extends JavaPlugin {
     @ApiStatus.Internal
     public static ChatterBox getInstance() {
         return instance;
+    }
+
+    public @NonNull final Server getServer() {
+        return this.server;
     }
 }

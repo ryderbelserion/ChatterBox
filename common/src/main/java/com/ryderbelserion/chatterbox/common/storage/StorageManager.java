@@ -7,7 +7,7 @@ import com.ryderbelserion.chatterbox.common.storage.holder.StorageHolder;
 import com.ryderbelserion.chatterbox.common.storage.impl.file.SqliteFactory;
 import com.ryderbelserion.chatterbox.common.storage.impl.sql.types.MariadbFactory;
 import com.ryderbelserion.chatterbox.common.storage.impl.sql.types.PostgresFactory;
-import com.ryderbelserion.fusion.paper.config.properties.PropertyManager;
+import com.ryderbelserion.fusion.config.properties.PropertyManager;
 import java.util.HashMap;
 import java.util.Map;
 

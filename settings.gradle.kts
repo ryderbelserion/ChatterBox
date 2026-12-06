@@ -9,10 +9,9 @@ pluginManagement {
 rootProject.name = "ChatterBox"
 
 listOf(
-    //"hytale" to "hytale",
-
     "minecraft/velocity" to "velocity",
-    //"minecraft/fabric" to "fabric",
+
+    "minecraft/paper/loader" to "paper-loader",
     "minecraft/paper" to "paper",
 
     "discord" to "discord",

@@ -1,6 +1,5 @@
 @file:Suppress("PackageDirectoryMismatch")
 
-
 plugins {
     id("com.modrinth.minotaur")
 

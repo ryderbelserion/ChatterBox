@@ -1,5 +1,5 @@
 plugins {
-    `java-plugin`
+    `shadow-plugin`
 }
 
 dependencies {

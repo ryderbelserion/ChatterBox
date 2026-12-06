@@ -44,7 +44,7 @@ public final class PlaceholderAPISupport extends PlaceholderExpansion {
 
     @Override
     public String getIdentifier() {
-        return this.plugin.getName().toLowerCase();
+        return this.plugin.getLoader().getName().toLowerCase();
     }
 
     @Override
@@ -54,6 +54,6 @@ public final class PlaceholderAPISupport extends PlaceholderExpansion {
 
     @Override
     public String getVersion() {
-        return this.plugin.getPluginMeta().getVersion();
+        return this.plugin.getLoader().getPluginMeta().getVersion();
     }
 }

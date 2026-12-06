@@ -1,48 +1,28 @@
 plugins {
+    id("shadow-plugin")
+
     `paper-plugin`
 }
 
 project.group = "${rootProject.group}.paper"
 
 dependencies {
-    implementation(project(":chatterbox-common"))
-
-    implementation(libs.fusion.paper)
-
     implementation(libs.laser.paper)
-
     implementation(libs.bstats.paper)
 
+    compileOnly(project(":chatterbox-common"))
     compileOnly(libs.placeholderapi)
+    compileOnly(libs.masher.loader)
+    compileOnly(libs.fusion.paper)
 }
 
 tasks {
     shadowJar {
+        archiveFileName.set("${project.name}.jarinjar")
+
         listOf(
-            "com.ryderbelserion.fusion",
-
-            "io.leangen.geantyref",
-
-            "dev.triumphteam.cmd",
-            "org.spongepowered",
-            "com.zaxxer.hikari",
-
-            "org.jspecify",
-            "org.tinylog",
-            "com.google",
-            "org.bstats",
-            "org.yaml"
-        ).forEach { relocate(it, "libs.$it") }
-    }
-
-    runPaper.folia.registerTask()
-
-    runServer {
-        jvmArgs("-Dnet.kyori.ansi.colorLevel=truecolor")
-        jvmArgs("-Dcom.mojang.eula.agree=true")
-
-        defaultCharacterEncoding = Charsets.UTF_8.name()
-
-        minecraftVersion(libs.versions.minecraft.get())
+            "com.ryderbelserion.laser",
+            "org.bstats"
+        ).forEach { id -> relocate(id, "libs.$id") }
     }
 }

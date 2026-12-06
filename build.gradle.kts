@@ -1,3 +1,4 @@
+import org.gradle.kotlin.dsl.invoke
 import utils.convertList
 import utils.updateMarkdown
 
@@ -8,46 +9,31 @@ plugins {
     `shadow-plugin`
 }
 
-// https://github.com/granny/Pl3xMap/blob/0547bbba3f0b7468db17983412e95bf59a1a0b7d/build.gradle.kts#L10
+dependencies {
+    implementation(project(":chatterbox-common"))
+
+    implementation(project(":chatterbox-paper-loader"))
+    implementation(project(":chatterbox-velocity"))
+}
+
 tasks {
-    jar {
-        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-
-        subprojects {
-            dependsOn(project.tasks.build)
-        }
-
-        archiveFileName.set("chatterbox.jarinjar")
-        destinationDirectory.set(layout.buildDirectory.dir("jar"))
-        archiveClassifier = ""
-
-        val files = subprojects.filter { it.name != "common" && it.name != "api" }.mapNotNull {
-            val file = it.tasks.jar.get().archiveFile
-
-            if (file.isPresent) {
-                zipTree(file.get().asFile)
-            } else {
-                null
-            }
-        }
-
-        from(files) {
-            exclude("META-INF/MANIFEST.MF")
-        }
-
-        doFirst {
-            files.forEach { file ->
-                file.matching { include("META-INF/MANIFEST.MF") }.files.forEach {
-                    manifest.from(it)
-                }
-            }
-        }
-    }
-
     shadowJar {
-        from(jar.get())
+        from(project(":chatterbox-paper").tasks.shadowJar.get())
 
-        dependsOn(jar)
+        listOf(
+            "com.ryderbelserion.fusion",
+            //"com.ryderbelserion.masher", // no relocation
+
+            "io.leangen.geantyref",
+
+            "dev.triumphteam.cmd",
+            "org.spongepowered",
+            "com.zaxxer.hikari",
+
+            "org.jspecify",
+            "org.bstats",
+            "org.yaml"
+        ).forEach { id -> relocate(id, "libs.$id") }
     }
 }
 

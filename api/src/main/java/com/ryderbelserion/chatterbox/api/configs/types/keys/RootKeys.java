@@ -1,16 +1,15 @@
 package com.ryderbelserion.chatterbox.api.configs.types.keys;
 
 import com.ryderbelserion.chatterbox.api.enums.messages.State;
-import com.ryderbelserion.fusion.paper.config.annotations.Comment;
-import com.ryderbelserion.fusion.paper.config.properties.builders.CommentsBuilder;
-import com.ryderbelserion.fusion.paper.config.properties.interfaces.IPropertyHolder;
-import com.ryderbelserion.fusion.paper.config.properties.objects.EnumProperty;
-import com.ryderbelserion.fusion.paper.config.properties.objects.interfaces.Property;
+import com.ryderbelserion.fusion.config.annotations.Comment;
+import com.ryderbelserion.fusion.config.properties.builders.CommentsBuilder;
+import com.ryderbelserion.fusion.config.properties.interfaces.IPropertyHolder;
+import com.ryderbelserion.fusion.config.properties.objects.EnumProperty;
+import com.ryderbelserion.fusion.config.properties.objects.interfaces.Property;
 import org.jspecify.annotations.NonNull;
 import java.util.List;
-
-import static com.ryderbelserion.fusion.paper.config.properties.PropertyBuilder.newEnumProperty;
-import static com.ryderbelserion.fusion.paper.config.properties.PropertyBuilder.newProperty;
+import static com.ryderbelserion.fusion.config.properties.PropertyBuilder.newEnumProperty;
+import static com.ryderbelserion.fusion.config.properties.PropertyBuilder.newProperty;
 
 public class RootKeys implements IPropertyHolder {
 

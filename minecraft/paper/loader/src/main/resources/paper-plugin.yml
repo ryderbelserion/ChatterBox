@@ -1,5 +1,5 @@
 name: '${artifact}'
-main: '${group}.${artifact}'
+main: '${group}.ChatterBoxPlugin'
 
 version: '${version}'
 api-version: '${minecraft}'
