@@ -8,6 +8,7 @@ import com.ryderbelserion.masher.loader.objects.RemoteRepository;
 import com.ryderbelserion.masher.loader.objects.reflection.CustomPathAppender;
 import com.ryderbelserion.masher.loader.objects.reflection.types.ClassPathAppender;
 import java.nio.file.Path;
+import java.util.List;
 
 public abstract class LibraryManager implements AbstractMasherLoader {
 
@@ -17,7 +18,10 @@ public abstract class LibraryManager implements AbstractMasherLoader {
     private final Path path;
 
     public LibraryManager(final Path path, final Object plugin) {
-        this.appender = new CustomPathAppender(getClass().getClassLoader());
+        this.appender = switch (getType()) {
+            case velocity -> null;
+            case generic, paper -> new CustomPathAppender(getClass().getClassLoader());
+        };
 
         this.path = path;
         this.cache = this.path.resolve(".libs");
@@ -36,7 +40,9 @@ public abstract class LibraryManager implements AbstractMasherLoader {
         final PlatformType type = getType();
 
         for (final LibraryEnum index : LibraryEnum.values()) {
-            if (index.getType() != type) { // do not load dependencies not meant for a specific platform.
+            final List<PlatformType> types = index.getTypes();
+
+            if (!types.contains(type)) { // do not load dependencies not meant for a specific platform.
                 continue;
             }
 

@@ -14,7 +14,7 @@ public abstract class ChatterBoxCommand extends VelocityCommand {
 
     protected final StorageHolder holder = this.platform.getStorageHolder();
 
-    protected final FusionVelocity fusion = this.plugin.getFusion();
+    protected final FusionVelocity fusion = this.platform.getFusion();
 
     protected final ProxyServer server = this.plugin.getServer();
 

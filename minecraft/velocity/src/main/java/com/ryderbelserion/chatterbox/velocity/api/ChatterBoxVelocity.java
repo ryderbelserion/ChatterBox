@@ -20,6 +20,7 @@ import com.velocitypowered.api.proxy.ProxyServer;
 import com.velocitypowered.api.scheduler.ScheduledTask;
 import com.velocitypowered.api.scheduler.Scheduler;
 import net.kyori.adventure.audience.Audience;
+import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import org.jspecify.annotations.NonNull;
 import java.util.List;
 import java.util.UUID;
@@ -30,18 +31,23 @@ public class ChatterBoxVelocity extends ChatterBoxPlugin<ScheduledTask, Audience
 
     private final ChatterBox instance;
     private final ProxyServer server;
+    private final ComponentLogger logger;
 
-    public ChatterBoxVelocity(@NonNull final FusionVelocity fusion, @NonNull final ChatterBox instance) {
-        super(fusion);
+    public ChatterBoxVelocity(@NonNull final ChatterBox instance) {
+        super(instance.getPath());
 
         this.instance = instance;
         this.server = this.instance.getServer();
+        this.logger = this.instance.getLogger();
     }
 
     private VelocityUserRegistry userRegistry;
 
     @Override
     public void init() {
+        this.fusion = new FusionVelocity(this.logger, "chatterbox", this.path);
+        this.fusion.init();
+
         super.init();
 
         this.userRegistry = new VelocityUserRegistry();

@@ -18,6 +18,14 @@ public enum LibraryEnum {
             "fusion-paper.jar",
             PlatformType.paper
     ),
+    /*kyori(
+            "com.ryderbelserion.fusion",
+            "fusion-kyori",
+            "4.75.0",
+            "6aa4cfdf0930a53b6cc617afaaa59e4f0ff6e62a304f0d5cf2b4817d8900ce64",
+            "fusion-kyori.jar",
+            List.of(PlatformType.velocity, PlatformType.paper)
+    ),*/
     velocity(
             "com.ryderbelserion.fusion",
             "fusion-velocity",
@@ -29,14 +37,14 @@ public enum LibraryEnum {
 
     private final List<Relocation> relocations;
     private final RemoteDependency dependency;
-    private final PlatformType type;
+    private final List<PlatformType> types;
 
     LibraryEnum(final String groupId,
                 final String artifactId,
                 final String version,
                 final String checksum,
                 final String artifactName,
-                final PlatformType type,
+                final List<PlatformType> types,
                 final Relocation... relocations
                 ) {
         this.dependency = new RemoteDependency(new DefaultArtifact(
@@ -55,7 +63,18 @@ public enum LibraryEnum {
                 this.relocations = List.of(relocations)
         ));
 
-        this.type = type;
+        this.types = types;
+    }
+
+    LibraryEnum(final String groupId,
+                final String artifactId,
+                final String version,
+                final String checksum,
+                final String artifactName,
+                final PlatformType type,
+                final Relocation... relocations
+    ) {
+        this(groupId, artifactId, version, checksum, artifactName, List.of(type), relocations);
     }
 
     public String replaceEscapes(final String value) {
@@ -74,7 +93,7 @@ public enum LibraryEnum {
         return this.dependency.getVersion();
     }
 
-    public PlatformType getType() {
-        return this.type;
+    public List<PlatformType> getTypes() {
+        return this.types;
     }
 }

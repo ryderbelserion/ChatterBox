@@ -42,10 +42,11 @@ public class ChatterBoxPaper extends ChatterBoxPlugin<FoliaScheduler, Audience, 
     private final Server server;
 
     public ChatterBoxPaper(@NonNull final ChatterBox plugin, @NonNull final FusionPaper fusion) {
-        super(fusion);
+        super(fusion.getDataPath());
 
         this.plugin = plugin;
         this.server = this.plugin.getServer();
+        this.fusion = fusion;
     }
 
     private PaperUserRegistry userRegistry;
