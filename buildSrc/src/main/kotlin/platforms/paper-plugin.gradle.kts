@@ -1,6 +1,6 @@
 plugins {
     id("io.papermc.paperweight.userdev")
-    id("xyz.jpenilla.run-paper")
+    id("xyz.jpenilla.run-velocity")
 
     id("java-plugin")
 }

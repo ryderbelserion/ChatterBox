@@ -3,6 +3,7 @@ package com.ryderbelserion.chatterbox.velocity;
 import com.google.inject.Inject;
 import com.ryderbelserion.chatterbox.velocity.api.ChatterBoxVelocity;
 import com.ryderbelserion.chatterbox.velocity.listeners.TrafficListener;
+import com.ryderbelserion.chatterbox.velocity.loader.VelocityLibraryManager;
 import com.ryderbelserion.fusion.velocity.FusionVelocity;
 import com.velocitypowered.api.event.EventManager;
 import com.velocitypowered.api.event.Subscribe;
@@ -42,10 +43,14 @@ public class ChatterBox {
         this.fusion.init();
     }
 
+    private VelocityLibraryManager libraryManager;
     private ChatterBoxVelocity platform;
 
     @Subscribe
     public void onProxyInitialization(ProxyInitializeEvent event) {
+        this.libraryManager = new VelocityLibraryManager(this.fusion.getDataPath(), this);
+        this.libraryManager.init();
+
         this.platform = new ChatterBoxVelocity(this.fusion, this);
         this.platform.init();
 

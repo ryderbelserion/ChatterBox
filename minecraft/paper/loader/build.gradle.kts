@@ -7,18 +7,11 @@ plugins {
 project.group = "${rootProject.group}.loader.paper"
 
 dependencies {
-    compileOnly(libs.masher.loader)
+    implementation(libs.masher.loader)
 }
 
 tasks {
-    runPaper.folia.registerTask()
-
-    runServer {
-        jvmArgs("-Dnet.kyori.ansi.colorLevel=truecolor")
-        jvmArgs("-Dcom.mojang.eula.agree=true")
-
-        defaultCharacterEncoding = Charsets.UTF_8.name()
-
-        minecraftVersion(libs.versions.minecraft.get())
+    shadowJar {
+        from(project(":chatterbox-paper").tasks.shadowJar.get())
     }
 }

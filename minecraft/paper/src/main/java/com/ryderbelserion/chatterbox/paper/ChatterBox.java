@@ -4,12 +4,15 @@ import com.ryderbelserion.chatterbox.paper.api.ChatterBoxPaper;
 import com.ryderbelserion.chatterbox.paper.listeners.TrafficListener;
 import com.ryderbelserion.chatterbox.paper.listeners.chat.ChatListener;
 import com.ryderbelserion.chatterbox.paper.listeners.staff.StaffListener;
+import com.ryderbelserion.chatterbox.paper.loader.PaperLibraryManager;
 import com.ryderbelserion.fusion.paper.FusionPaper;
 import com.ryderbelserion.masher.loader.MasherBootstrap;
 import org.bukkit.Server;
+import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NonNull;
+import java.util.List;
 
 public class ChatterBox implements MasherBootstrap {
 
@@ -18,6 +21,7 @@ public class ChatterBox implements MasherBootstrap {
     private final JavaPlugin plugin;
     private final Server server;
 
+    private PaperLibraryManager libraryManager;
     private ChatterBoxPaper platform;
     private FusionPaper fusion;
 
@@ -28,14 +32,15 @@ public class ChatterBox implements MasherBootstrap {
 
     @Override
     public void onLoad() {
-
+        this.libraryManager = new PaperLibraryManager(this.plugin.getDataPath(), this);
+        this.libraryManager.init();
     }
 
     @Override
     public void onEnable() {
         instance = this;
 
-        /*this.fusion = new FusionPaper(this.plugin);
+        this.fusion = new FusionPaper(this.plugin);
         this.fusion.init();
 
         this.platform = new ChatterBoxPaper(this, this.fusion);
@@ -49,7 +54,7 @@ public class ChatterBox implements MasherBootstrap {
                 new StaffListener(),
 
                 new ChatListener()
-        ).forEach(event -> pluginManager.registerEvents(event, this.plugin));*/
+        ).forEach(event -> pluginManager.registerEvents(event, this.plugin));
     }
 
     @Override

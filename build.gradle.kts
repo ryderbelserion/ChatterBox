@@ -1,8 +1,9 @@
-import org.gradle.kotlin.dsl.invoke
 import utils.convertList
 import utils.updateMarkdown
 
 plugins {
+    id("xyz.jpenilla.run-velocity")
+    id("xyz.jpenilla.run-paper")
     id("modrinth-plugin")
     id("hangar-plugin")
 
@@ -10,10 +11,9 @@ plugins {
 }
 
 dependencies {
-    implementation(project(":chatterbox-common"))
-
     implementation(project(":chatterbox-paper-loader"))
     implementation(project(":chatterbox-velocity"))
+    implementation(project(":chatterbox-common"))
 }
 
 tasks {
@@ -21,7 +21,7 @@ tasks {
         from(project(":chatterbox-paper").tasks.shadowJar.get())
 
         listOf(
-            "com.ryderbelserion.fusion",
+            //"com.ryderbelserion.fusion", // no longer shaded
             //"com.ryderbelserion.masher", // no relocation
 
             "io.leangen.geantyref",
@@ -34,6 +34,29 @@ tasks {
             "org.bstats",
             "org.yaml"
         ).forEach { id -> relocate(id, "libs.$id") }
+    }
+
+    runPaper.folia.registerTask()
+
+    runServer {
+        jvmArgs("-Dnet.kyori.ansi.colorLevel=truecolor")
+        jvmArgs("-Dcom.mojang.eula.agree=true")
+
+        defaultCharacterEncoding = Charsets.UTF_8.name()
+
+        minecraftVersion(libs.versions.minecraft.get())
+
+        pluginJars.setFrom(rootProject.tasks.shadowJar)
+
+        runDirectory(rootDir.resolve("run").resolve("paper"))
+    }
+
+    runVelocity {
+        velocityVersion(libs.versions.velocity.get())
+
+        pluginJars.setFrom(rootProject.tasks.shadowJar)
+
+        runDirectory(rootDir.resolve("run").resolve("velocity"))
     }
 }
 
