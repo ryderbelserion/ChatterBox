@@ -20,8 +20,8 @@ minecraft = "26.3" # https://minecraft.net
 
 ## Ryder's API
 fusion = "4.75.0" # https://github.com/ryderbelserion/Fusion
-masher = "1.2.0" # https://github.com/ryderbelserion/Masher
-laser = "1.5.0" # https://github.com/ryderbelserion/Laser
+masher = "1.2.1" # https://github.com/ryderbelserion/Masher
+laser = "1.8.0" # https://github.com/ryderbelserion/Laser
 
 ## Metrics API
 bstats = "3.2.1" # https://bstats.org/docs
@@ -46,7 +46,7 @@ jda = "6.7.0" # https://github.com/discord-jda/JDA
 fix-javadoc = "1.19" # https://github.com/mfnalex/gradle-fix-javadoc-plugin
 curseforge = "1.1.26" # https://github.com/Darkhax/CurseForgeGradle
 minotaur = "2.10.0" # https://github.com/modrinth/minotaur
-feather = "0.10.0" # https://github.com/ryderbelserion/Feather
+feather = "0.11.0" # https://github.com/ryderbelserion/Feather
 hangar = "0.1.4" # https://github.com/HangarMC/hangar-publish-plugin
 shadow = "9.6.1" # https://github.com/GradleUp/shadow
 

@@ -10,7 +10,15 @@ import java.util.List;
 @NullMarked
 public enum LibraryEnum {
 
-    paper(
+    laser_paper(
+            "com{}ryderbelserion{}laser",
+            "laser-paper",
+            "1.8.0",
+            "d07ef8b618b7b8eed46bea05c27013e85426c54a65635d9d488cc8a3b7159cfb",
+            "laser-paper-{version}.jar",
+            PlatformType.paper
+    ),
+    fusion_paper(
             "com.ryderbelserion.fusion",
             "fusion-paper",
             "4.75.0",
@@ -18,15 +26,15 @@ public enum LibraryEnum {
             "fusion-paper.jar",
             PlatformType.paper
     ),
-    /*kyori(
-            "com.ryderbelserion.fusion",
-            "fusion-kyori",
-            "4.75.0",
-            "6aa4cfdf0930a53b6cc617afaaa59e4f0ff6e62a304f0d5cf2b4817d8900ce64",
-            "fusion-kyori.jar",
-            List.of(PlatformType.velocity, PlatformType.paper)
-    ),*/
-    velocity(
+    laser_velocity(
+            "com{}ryderbelserion{}laser",
+            "laser-velocity",
+            "1.8.0",
+            "af1ffcce576740cc536df00b144dcc8a037a21155309ade336474c7a76f55d79",
+            "laser-velocity-{version}.jar",
+            PlatformType.velocity
+    ),
+    fusion_velocity(
             "com.ryderbelserion.fusion",
             "fusion-velocity",
             "4.75.0",

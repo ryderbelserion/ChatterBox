@@ -1,6 +1,6 @@
-package com.ryderbelserion.discord.api.embeds;
+package com.ryderbelserion.chatterbox.discord.api.embeds;
 
-import com.ryderbelserion.discord.api.utils.ColorUtils;
+import com.ryderbelserion.chatterbox.discord.api.utils.ColorUtils;
 import org.jspecify.annotations.NonNull;
 
 import java.awt.*;

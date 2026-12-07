@@ -1,6 +1,8 @@
 plugins {
-    `java-plugin`
+    `shadow-plugin`
 }
+
+project.group = "${rootProject.group}.api"
 
 dependencies {
     compileOnly(project(":chatterbox-discord"))

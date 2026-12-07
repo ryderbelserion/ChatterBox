@@ -1,5 +1,7 @@
 @file:Suppress("PackageDirectoryMismatch")
 
+import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
+
 plugins {
     id("com.modrinth.minotaur")
 
@@ -19,7 +21,7 @@ modrinth {
 
     gameVersions.addAll(rootProject.property("project_versions").toString().split(",").map { it.trim() })
 
-    uploadFile.set(tasks.named<Jar>("jar"))
+    uploadFile.set(tasks.named<ShadowJar>("shadowJar"))
 
     loaders.addAll(rootProject.property("project_platforms").toString().split(",").map { it.trim() })
 

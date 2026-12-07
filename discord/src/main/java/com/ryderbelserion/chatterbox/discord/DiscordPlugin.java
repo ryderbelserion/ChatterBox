@@ -1,8 +1,8 @@
-package com.ryderbelserion.discord;
+package com.ryderbelserion.chatterbox.discord;
 
-import com.ryderbelserion.discord.api.commands.CommandHandler;
-import com.ryderbelserion.discord.api.enums.Environment;
-import com.ryderbelserion.discord.api.listeners.StatusListener;
+import com.ryderbelserion.chatterbox.discord.api.commands.CommandHandler;
+import com.ryderbelserion.chatterbox.discord.api.enums.Environment;
+import com.ryderbelserion.chatterbox.discord.api.listeners.StatusListener;
 import com.ryderbelserion.fusion.core.FusionCore;
 import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.JDABuilder;

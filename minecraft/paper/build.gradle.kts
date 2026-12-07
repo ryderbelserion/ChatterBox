@@ -1,19 +1,17 @@
 plugins {
-    id("shadow-plugin")
-
     `paper-plugin`
 }
 
 project.group = "${rootProject.group}.paper"
 
 dependencies {
-    implementation(libs.laser.paper)
+    implementation(project(":chatterbox-common", configuration = "shadow"))
+
     implementation(libs.bstats.paper)
 
-    compileOnly(project(":chatterbox-common"))
     compileOnly(libs.placeholderapi)
-    compileOnly(libs.masher.loader)
     compileOnly(libs.fusion.paper)
+    compileOnly(libs.laser.paper)
 }
 
 tasks {

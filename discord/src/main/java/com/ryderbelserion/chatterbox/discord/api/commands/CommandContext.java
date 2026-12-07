@@ -1,6 +1,6 @@
-package com.ryderbelserion.discord.api.commands;
+package com.ryderbelserion.chatterbox.discord.api.commands;
 
-import com.ryderbelserion.discord.api.commands.interfaces.CommandActor;
+import com.ryderbelserion.chatterbox.discord.api.commands.interfaces.CommandActor;
 import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.entities.Guild;
 import net.dv8tion.jda.api.entities.MessageEmbed;

@@ -15,7 +15,6 @@ repositories {
 
     maven("https://repo.triumphteam.dev/snapshots/")
 
-    maven("https://repo.crazycrew.us/snapshots/")
     maven("https://repo.crazycrew.us/releases/")
 
     maven("https://jitpack.io/")
@@ -65,5 +64,9 @@ tasks {
                 expand(inputs.properties)
             }
         })
+    }
+
+    jar {
+        enabled = false
     }
 }

@@ -1,5 +1,6 @@
 @file:Suppress("PackageDirectoryMismatch")
 
+import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
 import io.papermc.hangarpublishplugin.model.Platforms
 import org.gradle.kotlin.dsl.support.uppercaseFirstChar
 
@@ -23,7 +24,7 @@ hangarPublish {
 
         platforms {
             register(Platforms.PAPER) {
-                jar.set(tasks.named<Jar>("jar").flatMap { it.archiveFile })
+                jar.set(tasks.named<ShadowJar>("shadowJar").flatMap { it.archiveFile })
 
                 platformVersions.set(rootProject.property("project_versions").toString().split(",").map { it.trim() })
 

@@ -7,7 +7,7 @@ import com.ryderbelserion.chatterbox.api.configs.types.discord.features.alerts.P
 import com.ryderbelserion.chatterbox.api.configs.ConfigManager;
 import com.ryderbelserion.chatterbox.common.adapters.ServerAdapter;
 import com.ryderbelserion.chatterbox.common.storage.holder.StorageHolder;
-import com.ryderbelserion.discord.api.enums.alerts.PlayerAlert;
+import com.ryderbelserion.chatterbox.discord.api.enums.alerts.PlayerAlert;
 import net.dv8tion.jda.api.entities.Member;
 import net.dv8tion.jda.api.entities.Message;
 import net.dv8tion.jda.api.entities.User;

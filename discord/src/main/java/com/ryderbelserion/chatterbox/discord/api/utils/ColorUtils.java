@@ -1,4 +1,4 @@
-package com.ryderbelserion.discord.api.utils;
+package com.ryderbelserion.chatterbox.discord.api.utils;
 
 import org.jspecify.annotations.NonNull;
 import java.awt.*;

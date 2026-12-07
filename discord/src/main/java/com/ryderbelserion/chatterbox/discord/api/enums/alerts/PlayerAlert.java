@@ -1,4 +1,4 @@
-package com.ryderbelserion.discord.api.enums.alerts;
+package com.ryderbelserion.chatterbox.discord.api.enums.alerts;
 
 public enum PlayerAlert {
 

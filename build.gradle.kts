@@ -4,36 +4,41 @@ import utils.updateMarkdown
 plugins {
     id("xyz.jpenilla.run-velocity")
     id("xyz.jpenilla.run-paper")
-    id("modrinth-plugin")
-    id("hangar-plugin")
 
+    `modrinth-plugin`
+    `hangar-plugin`
     `shadow-plugin`
-}
-
-dependencies {
-    implementation(project(":chatterbox-paper-loader"))
-    implementation(project(":chatterbox-velocity"))
-    implementation(project(":chatterbox-common"))
 }
 
 tasks {
     shadowJar {
-        from(project(":chatterbox-paper").tasks.shadowJar.get())
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 
-        listOf(
-            //"com.ryderbelserion.fusion", // no longer shaded
-            //"com.ryderbelserion.masher", // no relocation
+        subprojects {
+            dependsOn(project.tasks.build)
+        }
 
-            "io.leangen.geantyref",
+        val files = subprojects.filter { it.name == "chatterbox-paper-loader" || it.name == "chatterbox-velocity" }.mapNotNull {
+            val file = it.tasks.shadowJar.get().archiveFile
 
-            "dev.triumphteam.cmd",
-            "org.spongepowered",
-            "com.zaxxer.hikari",
+            if (file.isPresent) {
+                zipTree(file.get().asFile)
+            } else {
+                null
+            }
+        }
 
-            "org.jspecify",
-            "org.bstats",
-            "org.yaml"
-        ).forEach { id -> relocate(id, "libs.$id") }
+        from(files) {
+            exclude("META-INF/MANIFEST.MF")
+        }
+
+        doFirst {
+            files.forEach { file ->
+                file.matching { include("META-INF/MANIFEST.MF") }.files.forEach {
+                    manifest.from(it)
+                }
+            }
+        }
     }
 
     runPaper.folia.registerTask()

@@ -1,14 +1,13 @@
 package com.ryderbelserion.chatterbox.api.configs.types.discord.features;
 
-import com.ryderbelserion.discord.api.embeds.Embed;
-import com.ryderbelserion.discord.api.enums.Environment;
+import com.ryderbelserion.chatterbox.discord.api.embeds.Embed;
+import com.ryderbelserion.chatterbox.discord.api.enums.Environment;
 import com.ryderbelserion.fusion.api.FusionProvider;
 import com.ryderbelserion.fusion.core.utils.StringUtils;
 import com.ryderbelserion.fusion.kyori.FusionKyori;
 import net.dv8tion.jda.api.entities.Guild;
 import net.dv8tion.jda.api.entities.MessageEmbed;
 import net.dv8tion.jda.api.entities.channel.concrete.TextChannel;
-import org.apache.commons.collections4.map.HashedMap;
 import org.jspecify.annotations.NonNull;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.configurate.CommentedConfigurationNode;
@@ -17,6 +16,7 @@ import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.FormatStyle;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -60,7 +60,7 @@ public class ServerConfig {
             return;
         }
 
-        final Map<String, String> copy = new HashedMap<>(placeholders);
+        final Map<String, String> copy = new HashMap<>(placeholders);
 
         final ZonedDateTime time = LocalDateTime.now().atZone(ZoneId.of(this.timezone));
 

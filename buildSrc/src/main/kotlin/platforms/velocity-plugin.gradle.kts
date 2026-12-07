@@ -1,5 +1,5 @@
 plugins {
-    id("java-plugin")
+    id("shadow-plugin")
 }
 
 val libs = extensions.getByType(VersionCatalogsExtension::class.java).named("libs")

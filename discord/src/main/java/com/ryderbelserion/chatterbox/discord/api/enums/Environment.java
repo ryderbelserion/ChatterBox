@@ -1,4 +1,4 @@
-package com.ryderbelserion.discord.api.enums;
+package com.ryderbelserion.chatterbox.discord.api.enums;
 
 public enum Environment {
 

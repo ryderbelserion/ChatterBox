@@ -1,6 +1,6 @@
-package com.ryderbelserion.discord.api.listeners;
+package com.ryderbelserion.chatterbox.discord.api.listeners;
 
-import com.ryderbelserion.discord.DiscordPlugin;
+import com.ryderbelserion.chatterbox.discord.DiscordPlugin;
 import net.dv8tion.jda.api.events.guild.GuildReadyEvent;
 import net.dv8tion.jda.api.events.session.ReadyEvent;
 import net.dv8tion.jda.api.events.session.ShutdownEvent;

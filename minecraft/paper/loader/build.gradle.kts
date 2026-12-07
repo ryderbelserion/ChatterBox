@@ -1,6 +1,4 @@
 plugins {
-    id("shadow-plugin")
-
     `paper-plugin`
 }
 
