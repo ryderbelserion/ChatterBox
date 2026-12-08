@@ -5,7 +5,7 @@ plugins {
 project.group = "${rootProject.group}.paper"
 
 dependencies {
-    implementation(project(":chatterbox-common", configuration = "shadow"))
+    compileOnly(project(":chatterbox-common"))
 
     implementation(libs.bstats.paper)
 
@@ -19,7 +19,6 @@ tasks {
         archiveFileName.set("${project.name}.jarinjar")
 
         listOf(
-            "com.ryderbelserion.laser",
             "org.bstats"
         ).forEach { id -> relocate(id, "libs.$id") }
     }

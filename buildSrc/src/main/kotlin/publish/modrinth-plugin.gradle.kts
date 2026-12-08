@@ -9,7 +9,7 @@ plugins {
 }
 
 modrinth {
-    token = "mrp_rQCjGHWfpst4KBrJEf022BvqwrVScPeIN3n7w1Vckq4dUnLeFCJvjMGd6xuP"
+    token = System.getenv("MODRINTH_TOKEN")
 
     projectId = "${rootProject.property("project_id")}"
 

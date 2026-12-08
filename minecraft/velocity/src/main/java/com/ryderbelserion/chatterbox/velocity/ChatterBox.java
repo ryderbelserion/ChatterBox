@@ -3,7 +3,6 @@ package com.ryderbelserion.chatterbox.velocity;
 import com.google.inject.Inject;
 import com.ryderbelserion.chatterbox.velocity.api.ChatterBoxVelocity;
 import com.ryderbelserion.chatterbox.velocity.loader.VelocityLibraryManager;
-import com.ryderbelserion.fusion.api.objects.FusionKey;
 import com.velocitypowered.api.event.Subscribe;
 import com.velocitypowered.api.event.proxy.ProxyInitializeEvent;
 import com.velocitypowered.api.event.proxy.ProxyShutdownEvent;
@@ -13,6 +12,8 @@ import com.velocitypowered.api.proxy.ProxyServer;
 import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import org.bstats.velocity.Metrics;
 import org.jspecify.annotations.NonNull;
+import org.spongepowered.configurate.yaml.YamlConfigurationLoader;
+
 import java.nio.file.Path;
 
 @Plugin(id = "chatterbox", name = "ChatterBox", version = "1.0.0",
@@ -43,8 +44,6 @@ public class ChatterBox {
     public void onProxyInitialization(ProxyInitializeEvent event) {
         this.libraryManager = new VelocityLibraryManager(this.path, this);
         this.libraryManager.init();
-
-        this.logger.warn("Value: {}", FusionKey.key("alpha", "beans"));
 
         this.platform = new ChatterBoxVelocity(this);
         this.platform.init();

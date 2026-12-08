@@ -65,8 +65,4 @@ tasks {
             }
         })
     }
-
-    jar {
-        enabled = false
-    }
 }

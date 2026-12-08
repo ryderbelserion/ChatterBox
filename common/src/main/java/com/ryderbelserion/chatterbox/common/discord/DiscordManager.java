@@ -3,7 +3,7 @@ package com.ryderbelserion.chatterbox.common.discord;
 import com.ryderbelserion.chatterbox.common.ChatterBoxPlugin;
 import com.ryderbelserion.chatterbox.api.configs.ConfigManager;
 import com.ryderbelserion.chatterbox.common.discord.objects.DiscordBot;
-import com.ryderbelserion.chatterbox.discord.api.enums.Environment;
+import com.ryderbelserion.chatterbox.discord.enums.Environment;
 import com.ryderbelserion.chatterbox.api.configs.types.discord.DiscordConfig;
 import com.ryderbelserion.fusion.api.enums.Level;
 import com.ryderbelserion.fusion.kyori.FusionKyori;

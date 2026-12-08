@@ -14,7 +14,8 @@ listOf(
     "minecraft/paper/loader" to "paper-loader",
     "minecraft/paper" to "paper",
 
-    "discord" to "discord",
+    "modules/discord" to "discord",
+
     "common" to "common",
     "api" to "api"
 ).forEach {

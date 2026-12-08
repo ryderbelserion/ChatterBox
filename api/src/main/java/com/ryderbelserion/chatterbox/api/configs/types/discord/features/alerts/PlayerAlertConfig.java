@@ -2,9 +2,9 @@ package com.ryderbelserion.chatterbox.api.configs.types.discord.features.alerts;
 
 import com.ryderbelserion.chatterbox.ChatterBoxProvider;
 import com.ryderbelserion.chatterbox.api.ChatterBox;
-import com.ryderbelserion.chatterbox.discord.api.embeds.Embed;
-import com.ryderbelserion.chatterbox.discord.api.enums.alerts.PlayerAlert;
-import com.ryderbelserion.chatterbox.discord.api.utils.RoleUtils;
+import com.ryderbelserion.chatterbox.discord.embeds.Embed;
+import com.ryderbelserion.chatterbox.discord.enums.alerts.PlayerAlert;
+import com.ryderbelserion.chatterbox.discord.utils.RoleUtils;
 import com.ryderbelserion.fusion.api.FusionProvider;
 import com.ryderbelserion.fusion.core.utils.StringUtils;
 import com.ryderbelserion.fusion.kyori.FusionKyori;

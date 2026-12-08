@@ -6,7 +6,7 @@ import com.ryderbelserion.chatterbox.api.configs.types.discord.features.Presence
 import com.ryderbelserion.chatterbox.api.configs.types.discord.features.ServerConfig;
 import com.ryderbelserion.chatterbox.api.configs.ConfigManager;
 import com.ryderbelserion.chatterbox.discord.DiscordPlugin;
-import com.ryderbelserion.chatterbox.discord.api.enums.Environment;
+import com.ryderbelserion.chatterbox.discord.enums.Environment;
 import com.ryderbelserion.chatterbox.api.configs.types.discord.DiscordConfig;
 import com.ryderbelserion.fusion.kyori.FusionKyori;
 import net.dv8tion.jda.api.JDA;

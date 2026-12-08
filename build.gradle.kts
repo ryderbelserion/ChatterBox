@@ -5,8 +5,9 @@ plugins {
     id("xyz.jpenilla.run-velocity")
     id("xyz.jpenilla.run-paper")
 
-    `modrinth-plugin`
-    `hangar-plugin`
+    id("modrinth-plugin")
+    id("hangar-plugin")
+
     `shadow-plugin`
 }
 
@@ -18,7 +19,7 @@ tasks {
             dependsOn(project.tasks.build)
         }
 
-        val files = subprojects.filter { it.name == "chatterbox-paper-loader" || it.name == "chatterbox-velocity" }.mapNotNull {
+        val files = subprojects.filter { task -> task.name != "chatterbox-paper" }.mapNotNull {
             val file = it.tasks.shadowJar.get().archiveFile
 
             if (file.isPresent) {

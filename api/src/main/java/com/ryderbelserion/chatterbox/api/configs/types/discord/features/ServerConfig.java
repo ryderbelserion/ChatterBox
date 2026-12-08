@@ -1,7 +1,7 @@
 package com.ryderbelserion.chatterbox.api.configs.types.discord.features;
 
-import com.ryderbelserion.chatterbox.discord.api.embeds.Embed;
-import com.ryderbelserion.chatterbox.discord.api.enums.Environment;
+import com.ryderbelserion.chatterbox.discord.embeds.Embed;
+import com.ryderbelserion.chatterbox.discord.enums.Environment;
 import com.ryderbelserion.fusion.api.FusionProvider;
 import com.ryderbelserion.fusion.core.utils.StringUtils;
 import com.ryderbelserion.fusion.kyori.FusionKyori;

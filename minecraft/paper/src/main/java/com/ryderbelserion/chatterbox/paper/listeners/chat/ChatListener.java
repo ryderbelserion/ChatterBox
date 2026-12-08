@@ -9,13 +9,13 @@ import com.ryderbelserion.chatterbox.api.configs.types.discord.features.alerts.P
 import com.ryderbelserion.chatterbox.api.enums.messages.Message;
 import com.ryderbelserion.chatterbox.api.configs.ConfigManager;
 import com.ryderbelserion.chatterbox.common.storage.holder.StorageHolder;
+import com.ryderbelserion.chatterbox.discord.enums.alerts.PlayerAlert;
 import com.ryderbelserion.chatterbox.paper.ChatterBox;
 import com.ryderbelserion.chatterbox.paper.api.ChatterBoxPaper;
 import com.ryderbelserion.chatterbox.paper.api.registry.PaperUserRegistry;
 import com.ryderbelserion.chatterbox.common.adapters.GroupAdapter;
 import com.ryderbelserion.chatterbox.api.enums.FileKeys;
 import com.ryderbelserion.chatterbox.paper.listeners.chat.renderers.ChatRender;
-import com.ryderbelserion.discord.api.enums.alerts.PlayerAlert;
 import com.ryderbelserion.fusion.paper.FusionPaper;
 import io.papermc.paper.event.player.AsyncChatEvent;
 import org.bukkit.entity.Player;

@@ -2,14 +2,16 @@ plugins {
     `shadow-plugin`
 }
 
-dependencies {
-    api(project(":chatterbox-api"))
+project.group = "${rootProject.group}.common"
 
-    // this needs to be runtime loaded, and in the future. I want to move the configuration loading before this loads just to check whether to load certain dependencies.
-    implementation(libs.bundles.databases)
+dependencies {
+    compileOnlyApi(project(":chatterbox-api"))
 
     // shaded upstream in paper-loader
     compileOnlyApi(libs.masher.loader)
+
+    // this needs to be runtime loaded, and in the future. I want to move the configuration loading before this loads just to check whether to load certain dependencies.
+    compileOnly(libs.bundles.databases)
 
     // provided at runtime by me.
     compileOnly(libs.fusion.kyori)

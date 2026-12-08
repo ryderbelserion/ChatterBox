@@ -5,7 +5,7 @@ plugins {
 project.group = "${rootProject.group}.velocity"
 
 dependencies {
-    implementation(project(":chatterbox-common", configuration = "shadow"))
+    compileOnly(project(":chatterbox-common"))
 
     implementation(libs.bstats.velocity)
 

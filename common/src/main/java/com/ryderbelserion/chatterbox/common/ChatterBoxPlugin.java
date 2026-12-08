@@ -42,11 +42,10 @@ import java.util.function.Consumer;
 
 public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKyori<S>, A extends AbstractSenderAdapter<Component, S, F>> extends ChatterBox<Component, S, A, F> {
 
-    protected F fusion;
-
-    protected final MessageRegistry messageRegistry = this.fusion.getMessageRegistry();
-    protected final FileManager fileManager = this.fusion.getFileManager();
-    protected final ModRegistry modRegistry = this.fusion.getModRegistry();
+    protected final MessageRegistry messageRegistry;
+    protected final FileManager fileManager;
+    protected final ModRegistry modRegistry;
+    protected final F fusion;
 
     protected final ConfigManager configManager;
 
@@ -56,8 +55,13 @@ public abstract class ChatterBoxPlugin<R, S extends Audience, F extends FusionKy
     protected CacheManager cacheManager;
     protected StorageHolder holder;
 
-    public ChatterBoxPlugin(final Path path) {
+    public ChatterBoxPlugin(final Path path, final F fusion) {
         super(path);
+
+        this.fusion = fusion;
+        this.messageRegistry = this.fusion.getMessageRegistry();
+        this.fileManager = this.fusion.getFileManager();
+        this.modRegistry = this.fusion.getModRegistry();
 
         this.configManager = new ConfigManager(this.path, getPlatform());
     }
