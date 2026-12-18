@@ -11,7 +11,7 @@ dependencies {
     compileOnlyApi(libs.masher.loader)
 
     // this needs to be runtime loaded, and in the future. I want to move the configuration loading before this loads just to check whether to load certain dependencies.
-    compileOnly(libs.bundles.databases)
+    implementation(libs.bundles.databases)
 
     // provided at runtime by me.
     compileOnly(libs.fusion.kyori)
